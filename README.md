@@ -97,7 +97,7 @@ Progression dans le `localStorage` (`revisbiochim.v1`), notes personnelles et ca
 
 ```bash
 node --check app.js && node --check court.js && node --check server.mjs
-node verify/check.mjs && node verify/kb-check.mjs && node verify/court-check.mjs && node verify/chapter-check.mjs && node verify/auto-check.mjs && node verify/qcm-config-check.mjs && NODE_PATH=<chemin-playwright> node verify/atelier-check.cjs
+node verify/check.mjs && node verify/kb-check.mjs && node verify/court-check.mjs && node verify/chapter-check.mjs && node verify/auto-check.mjs && node verify/qcm-config-check.mjs && NODE_PATH=<chemin-playwright> node verify/quiz-click-check.cjs && NODE_PATH=<chemin-playwright> node verify/atelier-check.cjs
 node android/build.mjs && node android/export-bundle.mjs
 ```
 

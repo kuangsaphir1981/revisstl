@@ -62,3 +62,8 @@ ts	id	event	commit	hash	note	result
 2026-12-24T17:32:51Z	auto-qcm-and-videos	sync	710df5b	c82a0d01a70d29ce	No QCM generator change; atelier default language fix only	holds
 2026-12-24T17:32:52Z	atelier-discipline-games	run	710df5b	6d0e828b227b743c	exit 0, 4.2 s	holds
 2026-12-24T17:32:56Z	atelier-discipline-games	sync	710df5b	6d0e828b227b743c	Atelier defaults to French with optional Chinese toggle; E2E passes	holds
+2026-12-24T17:40:24Z	quiz-interaction-liveness	add	2b2155b	a4f3f2b015097a69	Every QCM option responds to click and keyboard 1-4 with feedback, and a failed answer never locks the session	unchecked
+2026-12-24T17:40:24Z	quiz-interaction-liveness	run	2b2155b	a4f3f2b015097a69	exit 0, 17.6 s	holds
+2026-12-24T17:40:42Z	quiz-interaction-liveness	sync	2b2155b	a4f3f2b015097a69	Added keyboard 1-4 answering and rollback guard on choose error; 450 click regression passes	holds
+2026-12-24T17:43:57Z	quiz-interaction-liveness	mutate	2b2155b	a4f3f2b015097a69	killed 0, survived 10, invalid 0. 10 planted of 2147 possible, seed 1. Report in verify/mutation/quiz-interaction-liveness.txt	killed 0 of 10
+2026-12-24T17:48:28Z	quiz-interaction-liveness	mutate	2b2155b	a4f3f2b015097a69	killed 4, survived 6, invalid 0. 10 planted of 36 possible, seed 1. Report in verify/mutation/quiz-interaction-liveness.txt	killed 4 of 10

@@ -1,0 +1,27 @@
+# made by 100x verify mutate
+# command: node verify/quiz-click-check.cjs
+# defect: app.js:911 word: 'choose' becomes 'next-question'
+# exit: 1
+# digest: c44a218f457885c1
+FAIL  quiz-interaction-liveness. a planted defect made the check fail at app.js:911: word: 'choose' becomes 'next-question' (exit 1)
+page.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#quiz-limit')[22m
+[2m    - locator resolved to <select id="quiz-limit">…</select>[22m
+[2m  - attempting select option action[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m      - waiting 100ms[22m
+[2m    59 × waiting for element to be visible and enabled[22m
+[2m       - element is not visible[22m
+[2m     - retrying select option action[22m
+[2m       - waiting 500ms[22m
+
+    at <project>\verify\quiz-click-check.cjs:72:14 {
+  name: 'TimeoutError'
+}

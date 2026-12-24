@@ -1,0 +1,35 @@
+$ node verify/quiz-click-check.cjs
+mutate quiz-interaction-liveness
+files app.js (lines 911 to 935)
+planted 10 of 36 possible edits (sampled, seed 1, at most 10).
+killed    4. The check failed on a planted defect.
+survived  6. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     4 of 10 caught of the defects that ran, 40%.
+
+survivors. Each is a defect the check did not notice.
+  app.js:914  condition: !q || !Number.isInteger(idx) || idx < 0 || idx >= q.options.length becomes false
+  app.js:914  operand: delete || idx >= q.options.length
+  app.js:914  logic: || becomes &&
+  app.js:914  logic: || becomes &&
+  app.js:914  logic: || becomes &&
+  app.js:933  operand: delete && session
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    app.js:911  word: 'choose' becomes 'next-question'. exit 1
+  survived  app.js:914  condition: !q || !Number.isInteger(idx) || idx < 0 || idx >= q.options.length becomes false
+  survived  app.js:914  operand: delete || idx >= q.options.length
+  survived  app.js:914  logic: || becomes &&
+  survived  app.js:914  logic: || becomes &&
+  survived  app.js:914  logic: || becomes &&
+  killed    app.js:933  operand: delete action === 'next-question' &&. exit 1
+  survived  app.js:933  operand: delete && session
+  killed    app.js:933  logic: && becomes ||. exit 1
+  killed    app.js:934  condition: session.index + 1 < session.list.length becomes true. exit 1

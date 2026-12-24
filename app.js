@@ -911,11 +911,24 @@ function handleAction(action, el) {
   else if (action === 'choose' && session && !session.answered) {
     const idx = Number(el.dataset.index);
     const q = session.list[session.index];
+    if (!q || !Number.isInteger(idx) || idx < 0 || idx >= q.options.length) return;
+    const prevChoice = session.choiceIndex;
+    const prevAnswered = session.answered;
+    const prevState = state;
     session.choiceIndex = idx;
     session.answered = true;
-    state = applyAnswer(state, q, idx);
-    save();
-    renderQuiz();
+    try {
+      state = applyAnswer(state, q, idx);
+      save();
+      renderQuiz();
+    } catch (err) {
+      // 任何异常都回滚，避免 answered=true 但界面未刷新导致后续所有选项点不动
+      session.choiceIndex = prevChoice;
+      session.answered = prevAnswered;
+      state = prevState;
+      toast('Réponse non enregistrée, réessayez.');
+      console.error('choose failed:', err);
+    }
   }
   else if (action === 'next-question' && session) {
     if (session.index + 1 < session.list.length) {
@@ -1030,6 +1043,16 @@ document.addEventListener('click', (e) => {
     $$('[data-court-track]').forEach((x) => x.classList.toggle('chip-active', x === crt));
     renderCourtSetup(); return;
   }
+});
+
+// 键盘 1–4 答题（与 README 一致）；不拦截 Enter/Espace，保留按钮原生激活
+document.addEventListener('keydown', (e) => {
+  if (view !== 'quiz' || !session || session.answered || session.done) return;
+  if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (!/^[1-4]$/.test(e.key)) return;
+  const btn = document.querySelector(`.options .option[data-index="${Number(e.key) - 1}"]`);
+  if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
 });
 
 document.addEventListener('change', (e) => {
