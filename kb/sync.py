@@ -10,6 +10,8 @@ Sorties:
   - kb/knowledge.json          catalogue structuré
   - kb/kb-data.js              module ES consommé par l'application
   - kb/sync-status.json        progression pour l'interface "1 clic"
+  - kb/qcm-auto.js             QCM générés automatiquement depuis la base
+  - kb/videos.json             index de vidéos YouTube francophones par chapitre
 """
 from __future__ import annotations
 
@@ -33,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 KB = ROOT / "kb"
 SOURCES = KB / "sources"
 STATUS = KB / "sync-status.json"
+VIDEOS = KB / "videos.json"
 UA = "Mozilla/5.0 (compatible; RevisSTL/1.0; educational offline revision)"
 TIMEOUT = 30
 
@@ -428,6 +431,208 @@ def build_flashcards(fiches, chapters):
     return cards
 
 
+def build_auto_questions(fiches, chapters, cards):
+    """Génère de façon déterministe des QCM sourcés depuis la base (notions ↔ modules officiels, notes personnelles)."""
+    cmap = {c["id"]: c for c in chapters}
+    track_of = {c["id"]: c.get("track", "") for c in chapters}
+    out, seen = [], set()
+
+    def norm(s):
+        return re.sub(r"\s+", " ", str(s or "")).strip()
+
+    def clean_academic(s):
+        """Exclut le bruit des pages web (tweets, commentaires, liens, consignes)."""
+        s = norm(s)
+        if not s or re.search(r"https?://|www\.|pic\.twitter|[@#]|©|\btwitter\b|\bfacebook\b", s, re.I):
+            return ""
+        return s.rstrip(" *·")
+
+    def rotate(options, key):
+        shift = int(hashlib.sha1(key.encode("utf-8")).hexdigest()[:2], 16) % 4
+        return options[shift:] + options[:shift]
+
+    def add(qid, chapter_id, fiche_id, prompt, options, answer, explanation, difficulty="moyen"):
+        if chapter_id not in cmap:
+            return
+        options = [norm(o) for o in options]
+        prompt = norm(prompt)
+        if len(options) != 4 or len(set(options)) != 4 or any(not o or len(o) > 320 for o in options):
+            return
+        if len(prompt) < 12 or (chapter_id, prompt.lower()) in seen:
+            return
+        seen.add((chapter_id, prompt.lower()))
+        out.append({
+            "id": qid, "chapterId": chapter_id, "ficheId": fiche_id,
+            "difficulty": difficulty, "prompt": prompt, "options": options,
+            "answer": answer, "explanation": norm(explanation),
+            "auto": True, "origin": "kb-auto",
+        })
+
+    # Notions extraites des fiches des modules officiels S1-S4, T1-T10, L1-L4
+    modules = [c for c in chapters if re.match(r"^stl-[stl]\d+\.\d+$", c["id"])]
+    notions_by_ch = {}
+    for c in modules:
+        found = []
+        for f in [x for x in fiches if x["chapterId"] == c["id"]]:
+            title = clean_academic(re.sub(r"^[STLTP]\d+(?:\.\d+)?\s*[·.—–-]?\s*", "", f["title"]))
+            title = re.sub(r"^\d+\s*[·.—–-]?\s*", "", title)
+            if 6 <= len(title) <= 85:
+                found.append((title, f["id"]))
+            for pt in f["points"]:
+                pt = clean_academic(pt)
+                if 8 <= len(pt) <= 70 and not re.search(r"[.?!;:]", pt):
+                    found.append((pt, f["id"]))
+        notions_by_ch[c["id"]] = list(dict.fromkeys(found))[:6]
+
+    for c in modules:
+        notions = notions_by_ch.get(c["id"]) or []
+        if not notions:
+            continue
+        same_track = [x for x in modules if x["id"] != c["id"] and track_of.get(x["id"]) == track_of.get(c["id"])]
+        if len(same_track) < 3:
+            same_track = [x for x in modules if x["id"] != c["id"]]
+        if len(same_track) < 3:
+            continue
+        dis_ch = sorted(same_track, key=lambda x: (abs(len(x["title"]) - len(c["title"])), x["id"]))[:3]
+
+        # 1. Notion -> module officiel
+        notion, fiche_id = notions[0]
+        opts = rotate([c["title"]] + [x["title"] for x in dis_ch], c["id"] + "|mod")
+        add("auto-mod-" + hashlib.sha1(c["id"].encode("utf-8")).hexdigest()[:10],
+            c["id"], fiche_id,
+            f"À quel module du programme Terminale STL appartient la notion « {notion} » ?",
+            opts, opts.index(c["title"]),
+            f"« {notion} » relève du module {c['title']} — Source : {c.get('source', '')}", "facile")
+
+        # 2. Module officiel -> notion associée
+        others = []
+        for x in dis_ch:
+            ns = notions_by_ch.get(x["id"]) or []
+            if ns:
+                others.append(ns[0][0])
+        if len(others) == 3:
+            opts = rotate([notion] + others, c["id"] + "|rev")
+            add("auto-rev-" + hashlib.sha1(c["id"].encode("utf-8")).hexdigest()[:10],
+                c["id"], fiche_id,
+                f"Quelle notion relève du module « {c['title']} » ?",
+                opts, opts.index(notion),
+                f"Le module {c['title']} couvre notamment « {notion} » — Source : {c.get('source', '')}", "facile")
+
+    # 3. Notes personnelles de l'élève -> QCM automatiques dès la prochaine synchro
+    personal = [f for f in fiches if f.get("origin") == "personnel"]
+    perso_pool = []
+    for f in personal:
+        for pt in f["points"]:
+            pt = norm(pt)
+            if 35 <= len(pt) <= 240 and not re.search(r"https?://|www\.|[@#]", pt):
+                perso_pool.append((pt, f["chapterId"], f["id"]))
+    for pt, ch_id, f_id in perso_pool:
+        ch = cmap.get(ch_id, {})
+        dis = [t for t, c_id, _ in perso_pool if c_id != ch_id and abs(len(t) - len(pt)) <= max(100, len(pt) * 0.8)]
+        if len(set(dis)) < 3:
+            dis = [c["title"] for c in chapters if c["id"] != ch_id and c.get("track") == ch.get("track")]
+        dis = list(dict.fromkeys(dis))[:3]
+        if len(dis) < 3:
+            continue
+        opts = rotate([pt] + dis, f_id + "|" + pt[:40])
+        qid = "auto-perso-" + hashlib.sha1(f"{f_id}|{pt[:50]}".encode("utf-8")).hexdigest()[:10]
+        add(qid, ch_id, f_id,
+            f"D’après ma note « {ch.get('title', 'Ma base')[:70]} », quelle affirmation est exacte ?",
+            opts, opts.index(pt), f"Note personnelle : {pt}")
+    return out
+
+
+def _yt_search(query: str, limit: int = 3):
+    """Récupère des vidéos pédagogiques francophones publiques (métadonnées uniquement)."""
+    res = requests.get(
+        "https://www.youtube.com/results",
+        params={"search_query": query, "hl": "fr"},
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
+                 "Accept-Language": "fr-FR,fr;q=0.9"},
+        timeout=TIMEOUT,
+    )
+    res.raise_for_status()
+    m = re.search(r"var ytInitialData = (\{.*?\});</script>", res.text, re.S)
+    if not m:
+        return []
+    found = []
+    def walk(o):
+        if isinstance(o, dict):
+            if "videoRenderer" in o:
+                v = o["videoRenderer"]
+                title = "".join(r.get("text", "") for r in v.get("title", {}).get("runs", []))
+                channel = "".join(r.get("text", "") for r in v.get("ownerText", {}).get("runs", []))
+                vid = v.get("videoId")
+                if vid and title:
+                    found.append({"id": vid, "title": title[:140], "channel": channel[:80],
+                                  "duration": v.get("lengthText", {}).get("simpleText", "")})
+            for x in o.values():
+                walk(x)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x)
+    walk(json.loads(m.group(1)))
+    return found[:limit]
+
+
+def refresh_videos(chapters, force: bool = False):
+    """Indexe les vidéos YouTube par chapitre (cache 14 jours, extensible à la demande)."""
+    cache = {}
+    if VIDEOS.exists():
+        try:
+            cache = json.loads(VIDEOS.read_text(encoding="utf-8"))
+        except Exception:
+            cache = {}
+    index = cache.get("chapters", {})
+    ts = cache.get("generatedAt")
+    stale = force or not ts
+    if not stale:
+        try:
+            stale = (datetime.now(timezone.utc) - datetime.fromisoformat(ts)).days >= 14
+        except Exception:
+            stale = True
+    targets = [c for c in chapters if re.match(r"^stl-[stl]\d+\.\d+$", c["id"])]
+    targets += [c for c in chapters if c["id"].startswith("web-") and 12 <= len(c["title"]) <= 90][:12]
+    known = {c["id"] for c in targets}
+    extra_titles = {
+        "stl-svt": "Compléments SVT — génétique, biodiversité, immunité et métabolisme",
+        "stl-ch": "Chimie pour la STL — pH, cinétique et équilibres",
+        "stl-p1": "Prérequis Première STL — biochimie et physiologie",
+    }
+    for eid, title in extra_titles.items():
+        if eid not in known:
+            targets.append({"id": eid, "title": title})
+            known.add(eid)
+    data_js = ROOT / "data.js"
+    if data_js.exists():
+        for m in re.finditer(r"id:\s*'([^']+)'[^}]*?title:\s*'([^']+)'", data_js.read_text(encoding="utf-8"), re.S):
+            if m.group(1) not in known:
+                targets.append({"id": m.group(1), "title": m.group(2)})
+                known.add(m.group(1))
+    for c in targets:
+        if not stale and len(index.get(c["id"], [])) >= 2:
+            continue
+        title = re.sub(r"^[STLTP]\d+(?:\.\d+)?\s*[·.—–-]?\s*", "", c["title"])
+        query = f"{title} cours Terminale STL SVT"
+        try:
+            vids = _yt_search(query)
+            if vids:
+                index[c["id"]] = [{"query": query, **v} for v in vids]
+        except Exception as exc:
+            print(f"WARN youtube {c['id']}: {exc}", flush=True)
+    payload = {
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "searchUrl": "https://www.youtube.com/results?search_query=",
+        "chapters": index,
+    }
+    VIDEOS.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    (KB / "videos-data.js").write_text(
+        "// Index de vidéos YouTube francophones généré par kb/sync.py. Ne pas éditer à la main.\n"
+        + "export const VIDEO_INDEX = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8")
+    return len(index)
+
+
 def main():
     t0 = time.time()
     STATUS.parent.mkdir(parents=True, exist_ok=True)
@@ -543,11 +748,17 @@ def main():
     fiches = [f for f in fiches if any(c["id"] == f["chapterId"] for c in chapters)]
     fiches = list({f["id"]: f for f in fiches}.values())
     cards = build_flashcards(fiches, chapters)
+    auto_questions = build_auto_questions(fiches, chapters, cards)
     stats["chapters"] = len(chapters)
     stats["fiches"] = len(fiches)
     stats["cards"] = len(cards)
+    stats["autoQuestions"] = len(auto_questions)
 
     save_status("running", "Génération du catalogue hors-ligne", 92, stats)
+    (KB / "qcm-auto.json").write_text(json.dumps(auto_questions, ensure_ascii=False, indent=1), encoding="utf-8")
+    auto_js = "// Généré par kb/sync.py depuis les fiches et définitions de la base. Ne pas éditer à la main.\n"
+    auto_js += "export const AUTO_QUESTIONS = " + json.dumps(auto_questions, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    (KB / "qcm-auto.js").write_text(auto_js, encoding="utf-8")
     payload = {
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "sources": registry,
@@ -560,6 +771,9 @@ def main():
     js = "// Généré par kb/sync.py depuis les sources autorisées (eduscol + Vive les SVT). Ne pas éditer à la main.\n"
     js += "export const KNOWLEDGE_BASE = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (KB / "kb-data.js").write_text(js, encoding="utf-8")
+
+    save_status("running", "Indexation des vidéos de révision", 96, stats)
+    stats["videoChapters"] = refresh_videos(chapters, force="--refresh-videos" in sys.argv)
 
     save_status("done", "Knowledge base à jour", 100, stats)
     print(f"DONE in {time.time() - t0:.1f}s — {stats}", flush=True)

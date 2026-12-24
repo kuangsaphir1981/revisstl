@@ -1,0 +1,8 @@
+[
+  {
+    "file": "kb/qcm-auto.js",
+    "find": "\"id\":\"auto-rev-7b511d2f66\"",
+    "replace": "\"id\":\"auto-mod-7b511d2f66\"",
+    "why": "Simulate a duplicated auto-generated QCM id that breaks the mistake notebook key"
+  }
+]

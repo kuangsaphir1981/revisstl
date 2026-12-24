@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T15:57:31+00:00",
+ "generatedAt": "2026-12-24T16:48:56+00:00",
  "sources": [
   {
    "title": "Programme officiel de biochimie-biologie-biotechnologies de terminale STL",
@@ -326,6 +326,24 @@
    "type": "html"
   },
   {
+   "title": "l Qu’est-ce que la maladie de Lyme ?",
+   "url": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "local": "kb/sources/vivelessvt/fiche-lyme-frfrpub12159-pdf.pdf",
+   "group": "vivelessvt",
+   "origin": "vivelessvt",
+   "track": "svt-web",
+   "type": "pdf"
+  },
+  {
+   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+   "url": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
+   "local": "kb/sources/vivelessvt/fiche-programme-d-e2-80-99enseignement-scientifique-de-terminale-p.pdf",
+   "group": "vivelessvt",
+   "origin": "vivelessvt",
+   "track": "svt-web",
+   "type": "pdf"
+  },
+  {
    "title": "ambiance thermique ambiance thermique",
    "url": "https://www.vivelessvt.com/wp-content/uploads/2022/01/diaporama-echanges-thermiques.pdf",
    "local": "kb/sources/vivelessvt/fiche-diaporama-echanges-thermiques-pdf.pdf",
@@ -344,27 +362,9 @@
    "type": "pdf"
   },
   {
-   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "url": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
-   "local": "kb/sources/vivelessvt/fiche-programme-d-e2-80-99enseignement-scientifique-de-terminale-p.pdf",
-   "group": "vivelessvt",
-   "origin": "vivelessvt",
-   "track": "svt-web",
-   "type": "pdf"
-  },
-  {
    "title": "Bulletin officiel n° 25 du 22 juin 2023",
    "url": "https://www.vivelessvt.com/wp-content/uploads/2020/09/Enseignement-scientifique-Terminale-BO-2023.pdf",
    "local": "kb/sources/vivelessvt/fiche-enseignement-scientifique-terminale-bo-2023-pdf.pdf",
-   "group": "vivelessvt",
-   "origin": "vivelessvt",
-   "track": "svt-web",
-   "type": "pdf"
-  },
-  {
-   "title": "l Qu’est-ce que la maladie de Lyme ?",
-   "url": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "local": "kb/sources/vivelessvt/fiche-lyme-frfrpub12159-pdf.pdf",
    "group": "vivelessvt",
    "origin": "vivelessvt",
    "track": "svt-web",
@@ -535,7 +535,7 @@
   {
    "id": "stl-t1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T1 — Observer la diversité du vivant",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -543,7 +543,7 @@
   {
    "id": "stl-t2.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T2.1 — Analyse d’un produit polymicrobien – culture sélective du micro-organisme",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -551,7 +551,7 @@
   {
    "id": "stl-t2.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T2.2 — Modélisation de la croissance en milieu non renouvelé",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -559,7 +559,7 @@
   {
    "id": "stl-t2.3",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T2.3 — Les agents antimicrobiens inhibiteurs de la croissance",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -567,7 +567,7 @@
   {
    "id": "stl-t3.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T3.1 — Exploration des caractères morphologiques des micro-organismes utiles à",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -575,7 +575,7 @@
   {
    "id": "stl-t3.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T3.2 — Exploration du métabolisme microbien utile à l’identification",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -583,7 +583,7 @@
   {
    "id": "stl-t3.3",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T3.3 — Démarche d’identification d’une souche à partir de ses caractères",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -591,7 +591,7 @@
   {
    "id": "stl-t4.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T4.1 — Réaliser un dénombrement par numération directe au microscope",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -599,7 +599,7 @@
   {
    "id": "stl-t4.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T4.2 — Réaliser un dénombrement après culture en milieu solide",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -607,7 +607,7 @@
   {
    "id": "stl-t5.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T5.1 — Calculer et manipuler des micro-volumes",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -615,7 +615,7 @@
   {
    "id": "stl-t5.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T5.2 — Étiqueter et stocker des solutions",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -623,7 +623,7 @@
   {
    "id": "stl-t6",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T6 — Détecter et caractériser les biomolécules",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -631,7 +631,7 @@
   {
    "id": "stl-t7.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T7.1 — Fractionnement d’un mélange hétérogène",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -639,7 +639,7 @@
   {
    "id": "stl-t7.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T7.2 — Séparation des biomolécules par électrophorèse",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -647,7 +647,7 @@
   {
    "id": "stl-t7.3",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T7.3 — Séparation des biomolécules par chromatographie d’exclusion moléculaire dans",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -655,7 +655,7 @@
   {
    "id": "stl-t7.4",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T7.4 — Démarche spécifique à l’extraction et la purification d’une enzyme",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -663,7 +663,7 @@
   {
    "id": "stl-t8.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T8.1 — Dosage d’un substrat par une méthode enzymatique en point final",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -671,7 +671,7 @@
   {
    "id": "stl-t8.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T8.2 — Dosage d’une activité enzymatique (z) et de sa concentration d’activité (b)",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -679,7 +679,7 @@
   {
    "id": "stl-t8.3",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T8.3 — Dosage d’une molécule par une réaction antigène-anticorps",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -687,7 +687,7 @@
   {
    "id": "stl-t9.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T9.1 — Préparation d’une solution d’ADN utilisable au laboratoire",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -695,7 +695,7 @@
   {
    "id": "stl-t9.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T9.2 — Amplification d’un fragment d’ADN par une technique de PCR",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -703,7 +703,7 @@
   {
    "id": "stl-t9.3",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T9.3 — Digestion d’une molécule d’ADN par une enzyme de restriction",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -711,7 +711,7 @@
   {
    "id": "stl-t9.4",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T9.4 — Clonage d’un fragment d’ADN",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -719,7 +719,7 @@
   {
    "id": "stl-t9.5",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T9.5 — Enjeux des technologies de l’ADN pour la société",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -727,7 +727,7 @@
   {
    "id": "stl-t10.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T10.1 — Manipulation d’explants végétaux",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -735,7 +735,7 @@
   {
    "id": "stl-t10.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-T",
    "title": "T10.2 — Applications des biotechnologies végétales",
    "subtitle": "Programme officiel Terminale STL · Technologies et laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -743,7 +743,7 @@
   {
    "id": "stl-l1.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L1.1 — Enjeux des activités en biotechnologies",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -751,7 +751,7 @@
   {
    "id": "stl-l1.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L1.2 — Conduite d’un projet de recherche au laboratoire de biotechnologies",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -759,7 +759,7 @@
   {
    "id": "stl-l2.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L2.1 — Dangers",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -767,7 +767,7 @@
   {
    "id": "stl-l2.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L2.2 — Démarche d’analyse des risques et proposition de mesures de prévention pour le",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -775,7 +775,7 @@
   {
    "id": "stl-l2.3",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L2.3 — Démarche d’analyse des risques et proposition de mesures de prévention pour",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -783,7 +783,7 @@
   {
    "id": "stl-l2.4",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L2.4 — Mise en œuvre des mesures de prévention dans une situation de travail",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -791,7 +791,7 @@
   {
    "id": "stl-l3.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L3.1 — Établissement du modèle de mesure de la procédure opératoire",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -799,7 +799,7 @@
   {
    "id": "stl-l3.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L3.2 — Analyse de la fidélité et de la justesse d’une procédure de mesure ou d’un",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -807,7 +807,7 @@
   {
    "id": "stl-l3.3",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L3.3 — Analyse de l’acceptabilité d’une valeur mesurée",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -815,7 +815,7 @@
   {
    "id": "stl-l3.4",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L3.4 — Analyse de la compatibilité de deux valeurs mesurées",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -823,7 +823,7 @@
   {
    "id": "stl-l3.5",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L3.5 — Repérer et limiter les sources d’incertitude associées à une valeur mesurée",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -831,7 +831,7 @@
   {
    "id": "stl-l3.6",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L3.6 — Exprimer et critiquer le résultat de mesure",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -839,7 +839,7 @@
   {
    "id": "stl-l4.1",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L4.1 — Bioinformatique",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -847,7 +847,7 @@
   {
    "id": "stl-l4.2",
    "subject": "svt",
-   "track": "stl-S",
+   "track": "stl-L",
    "title": "L4.2 — Éthique et numérique",
    "subtitle": "Programme officiel Terminale STL · Démarche au laboratoire",
    "source": "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf"
@@ -1157,6 +1157,22 @@
    "source": "https://www.vivelessvt.com/lycee/la-biodiversite-resultat-et-etape-de-l’evolution/"
   },
   {
+   "id": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "subject": "svt",
+   "track": "svt-web",
+   "title": "l Qu’est-ce que la maladie de Lyme ?",
+   "subtitle": "Document Vive les SVT",
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf"
+  },
+  {
+   "id": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
+   "subject": "svt",
+   "track": "svt-web",
+   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+   "subtitle": "Document Vive les SVT",
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf"
+  },
+  {
    "id": "pdf-fiche-diaporama-echanges-thermiques-pdf",
    "subject": "svt",
    "track": "svt-web",
@@ -1173,28 +1189,12 @@
    "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf"
   },
   {
-   "id": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
-   "subject": "svt",
-   "track": "svt-web",
-   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "subtitle": "Document Vive les SVT",
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf"
-  },
-  {
    "id": "pdf-fiche-enseignement-scientifique-terminale-bo-2023-pdf",
    "subject": "svt",
    "track": "svt-web",
    "title": "Bulletin officiel n° 25 du 22 juin 2023",
    "subtitle": "Document Vive les SVT",
    "source": "https://www.vivelessvt.com/wp-content/uploads/2020/09/Enseignement-scientifique-Terminale-BO-2023.pdf"
-  },
-  {
-   "id": "pdf-fiche-lyme-frfrpub12159-pdf",
-   "subject": "svt",
-   "track": "svt-web",
-   "title": "l Qu’est-ce que la maladie de Lyme ?",
-   "subtitle": "Document Vive les SVT",
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf"
   }
  ],
  "fiches": [
@@ -5610,6 +5610,146 @@
    "origin": "vivelessvt"
   },
   {
+   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-1",
+   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "title": "l Qu’est-ce que la maladie de Lyme ?",
+   "summary": "l Qu’est-ce que la maladie de Lyme ?",
+   "points": [
+    "l Qu’est-ce que la maladie de Lyme ?",
+    "La maladie de Lyme est une maladie infectieuse due à une bactérie (Borrelia, dont il existe",
+    "plusieurs espèces) transmise à l’homme par l’intermédiaire d’une piqûre de tique."
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-2",
+   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "title": "Cette maladie peut toucher plusieurs organes, principalement la peau, les articu",
+   "summary": "Cette maladie peut toucher plusieurs organes, principalement la peau, les articulations et",
+   "points": [
+    "Cette maladie peut toucher plusieurs organes, principalement la peau, les articulations et",
+    "Bien que déjà observée depuis de très nombreuses années en Europe, cette maladie a été",
+    "décrite en 1975 suite à de nombreux cas d’arthrite (inflammation des articulations) chez"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-3",
+   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "title": "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
+   "summary": "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
+   "points": [
+    "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
+    "l Combien de personnes sont atteintes de la maladie ?",
+    "La prévalence (nombre de personnes atteintes dans une population donnée) et l’incidence"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-4",
+   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "title": "(nombre de nouveaux cas par an dans une population donnée) sont différentes suiv",
+   "summary": "(nombre de nouveaux cas par an dans une population donnée) sont différentes suivant",
+   "points": [
+    "(nombre de nouveaux cas par an dans une population donnée) sont différentes suivant",
+    "les régions du monde. Aux Etats-Unis, la prévalence se situe entre 1 personne atteinte sur",
+    "En France, l’incidence est mal connue et varie d’une région à l’autre. L’incidence moyenne"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-5",
+   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "title": "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
+   "summary": "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
+   "points": [
+    "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
+    "Il semblerait toutefois que de nombreux cas ne soient pas diagnostiqués.",
+    "l Qui peut en être atteint ? Est-elle présente partout en"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi-1",
+   "chapterId": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
+   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+   "summary": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+   "points": [
+    "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+    "Programme d’enseignement scientifique de terminale",
+    "L’ensemble des disciplines scientifiques concourt à la compréhension du monde, de son"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
+   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi-2",
+   "chapterId": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
+   "title": "organisation, de son fonctionnement et des lois qui le régissent, ainsi qu’à la",
+   "summary": "organisation, de son fonctionnement et des lois qui le régissent, ainsi qu’à la maîtrise des",
+   "points": [
+    "organisation, de son fonctionnement et des lois qui le régissent, ainsi qu’à la maîtrise des",
+    "outils et des technologies. L’histoire des sciences raconte une aventure de l’esprit humain,",
+    "lancé dans une exploration du monde (la science pour savoir) et dans une action sur le"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
+   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi-3",
+   "chapterId": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
+   "title": "Le développement des sciences et des technologies a profondément modifié les co",
+   "summary": "Le développement des sciences et des technologies a profondément modifié les conditions",
+   "points": [
+    "Le développement des sciences et des technologies a profondément modifié les conditions",
+    "de vie des êtres humains et les sociétés dans lesquelles ils vivent. Cela s’est traduit par",
+    "d’importants progrès, dans les domaines de l’alimentation, de la santé, de la communication,"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
+   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi-4",
+   "chapterId": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
+   "title": "des transports, etc. Grâce à ses inventions, l’être humain a désormais les moye",
+   "summary": "des transports, etc. Grâce à ses inventions, l’être humain a désormais les moyens d’agir sur",
+   "points": [
+    "des transports, etc. Grâce à ses inventions, l’être humain a désormais les moyens d’agir sur",
+    "son environnement immédiat. Par son impact, l’espèce humaine modifie également les",
+    "équilibres à l’échelle globale de la planète. La présence humaine modifie le climat ; ses"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
+   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi-5",
+   "chapterId": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
+   "title": "déchets s’accumulent et son utilisation des ressources naturelles est massive. S",
+   "summary": "déchets s’accumulent et son utilisation des ressources naturelles est massive. Si l’espèce",
+   "points": [
+    "déchets s’accumulent et son utilisation des ressources naturelles est massive. Si l’espèce",
+    "humaine n’est pas la première forme de vie à transformer la planète, c’est sans aucun doute",
+    "la première qui s’en préoccupe."
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
+   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+   "origin": "vivelessvt-pdf"
+  },
+  {
    "id": "k-pdf-fiche-diaporama-echanges-thermiques-pdf-1",
    "chapterId": "pdf-fiche-diaporama-echanges-thermiques-pdf",
    "title": "ambiance thermique ambiance thermique",
@@ -5750,76 +5890,6 @@
    "origin": "vivelessvt-pdf"
   },
   {
-   "id": "k-pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi-1",
-   "chapterId": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
-   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "summary": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "points": [
-    "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-    "Programme d’enseignement scientifique de terminale",
-    "L’ensemble des disciplines scientifiques concourt à la compréhension du monde, de son"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
-   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi-2",
-   "chapterId": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
-   "title": "organisation, de son fonctionnement et des lois qui le régissent, ainsi qu’à la",
-   "summary": "organisation, de son fonctionnement et des lois qui le régissent, ainsi qu’à la maîtrise des",
-   "points": [
-    "organisation, de son fonctionnement et des lois qui le régissent, ainsi qu’à la maîtrise des",
-    "outils et des technologies. L’histoire des sciences raconte une aventure de l’esprit humain,",
-    "lancé dans une exploration du monde (la science pour savoir) et dans une action sur le"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
-   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi-3",
-   "chapterId": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
-   "title": "Le développement des sciences et des technologies a profondément modifié les co",
-   "summary": "Le développement des sciences et des technologies a profondément modifié les conditions",
-   "points": [
-    "Le développement des sciences et des technologies a profondément modifié les conditions",
-    "de vie des êtres humains et les sociétés dans lesquelles ils vivent. Cela s’est traduit par",
-    "d’importants progrès, dans les domaines de l’alimentation, de la santé, de la communication,"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
-   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi-4",
-   "chapterId": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
-   "title": "des transports, etc. Grâce à ses inventions, l’être humain a désormais les moye",
-   "summary": "des transports, etc. Grâce à ses inventions, l’être humain a désormais les moyens d’agir sur",
-   "points": [
-    "des transports, etc. Grâce à ses inventions, l’être humain a désormais les moyens d’agir sur",
-    "son environnement immédiat. Par son impact, l’espèce humaine modifie également les",
-    "équilibres à l’échelle globale de la planète. La présence humaine modifie le climat ; ses"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
-   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi-5",
-   "chapterId": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
-   "title": "déchets s’accumulent et son utilisation des ressources naturelles est massive. S",
-   "summary": "déchets s’accumulent et son utilisation des ressources naturelles est massive. Si l’espèce",
-   "points": [
-    "déchets s’accumulent et son utilisation des ressources naturelles est massive. Si l’espèce",
-    "humaine n’est pas la première forme de vie à transformer la planète, c’est sans aucun doute",
-    "la première qui s’en préoccupe."
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
-   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "origin": "vivelessvt-pdf"
-  },
-  {
    "id": "k-pdf-fiche-enseignement-scientifique-terminale-bo-2023-pdf-1",
    "chapterId": "pdf-fiche-enseignement-scientifique-terminale-bo-2023-pdf",
    "title": "Bulletin officiel n° 25 du 22 juin 2023",
@@ -5887,76 +5957,6 @@
    ],
    "source": "https://www.vivelessvt.com/wp-content/uploads/2020/09/Enseignement-scientifique-Terminale-BO-2023.pdf",
    "sourceTitle": "Bulletin officiel n° 25 du 22 juin 2023",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-1",
-   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
-   "title": "l Qu’est-ce que la maladie de Lyme ?",
-   "summary": "l Qu’est-ce que la maladie de Lyme ?",
-   "points": [
-    "l Qu’est-ce que la maladie de Lyme ?",
-    "La maladie de Lyme est une maladie infectieuse due à une bactérie (Borrelia, dont il existe",
-    "plusieurs espèces) transmise à l’homme par l’intermédiaire d’une piqûre de tique."
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-2",
-   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
-   "title": "Cette maladie peut toucher plusieurs organes, principalement la peau, les articu",
-   "summary": "Cette maladie peut toucher plusieurs organes, principalement la peau, les articulations et",
-   "points": [
-    "Cette maladie peut toucher plusieurs organes, principalement la peau, les articulations et",
-    "Bien que déjà observée depuis de très nombreuses années en Europe, cette maladie a été",
-    "décrite en 1975 suite à de nombreux cas d’arthrite (inflammation des articulations) chez"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-3",
-   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
-   "title": "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
-   "summary": "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
-   "points": [
-    "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
-    "l Combien de personnes sont atteintes de la maladie ?",
-    "La prévalence (nombre de personnes atteintes dans une population donnée) et l’incidence"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-4",
-   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
-   "title": "(nombre de nouveaux cas par an dans une population donnée) sont différentes suiv",
-   "summary": "(nombre de nouveaux cas par an dans une population donnée) sont différentes suivant",
-   "points": [
-    "(nombre de nouveaux cas par an dans une population donnée) sont différentes suivant",
-    "les régions du monde. Aux Etats-Unis, la prévalence se situe entre 1 personne atteinte sur",
-    "En France, l’incidence est mal connue et varie d’une région à l’autre. L’incidence moyenne"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-5",
-   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
-   "title": "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
-   "summary": "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
-   "points": [
-    "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
-    "Il semblerait toutefois que de nombreux cas ne soient pas diagnostiqués.",
-    "l Qui peut en être atteint ? Est-elle présente partout en"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
    "origin": "vivelessvt-pdf"
   }
  ],
@@ -6455,6 +6455,7 @@
   "chapters": 103,
   "fiches": 315,
   "cards": 61,
-  "downloadedFiles": 15
+  "downloadedFiles": 15,
+  "autoQuestions": 116
  }
 }

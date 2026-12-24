@@ -1,6 +1,6 @@
 # RévisSTL — Biochimie · Biologie · Biotechnologies (Terminale STL)
 
-Application de révision en français pour la **série STL (Sciences et Technologies de Laboratoire)**, spécialité **Biochimie-biologie-biotechnologies** : QCM corrigés, **⚖️ Le Procès de la Biochimie (mode « Objection ! »)**, cartes mémoire, fiches issues des programmes officiels, carnet d’erreurs et carte des lacunes. Une base de connaissances locale peut être complétée **en un clic** depuis les sources autorisées, et enrichie avec vos propres notes. Licence MIT.
+Application de révision en français pour la **série STL (Sciences et Technologies de Laboratoire)**, spécialité **Biochimie-biologie-biotechnologies** : QCM corrigés (dont des QCM **générés automatiquement depuis la base**), **⚖️ Le Procès de la Biochimie (salle d’audience illustrée, mode « Objection ! »)**, cartes mémoire, fiches issues des programmes officiels, **vidéos YouTube de remédiation proposées après chaque erreur**, carnet d’erreurs et carte des lacunes. Une base de connaissances locale peut être complétée **en un clic** depuis les sources autorisées, et enrichie avec vos propres notes (qui génèrent aussi leurs QCM). Licence MIT.
 
 Le mode « Procès » adapte la mécanique `courtroom-reaction` du projet [Game-Anything](https://github.com/HKUDS/Game-Anything) (HKUDS, MIT) : l’accusation dépose une affirmation, l’élève la confronte à une pièce à conviction sourcée, puis valide le dossier ou crie « Objection ! » en citant le motif scientifique exact (définition, mécanisme, valeur/condition, méthode).
 
@@ -19,11 +19,11 @@ node server.mjs
 ## Par où commencer
 
 1. **Tableau de bord** → « Réviser mes faiblesses » lance une séance ciblée sur vos modules faibles et erreurs ouvertes.
-2. **QCM** → filtrez par parcours (STL · S Concepts, STL · T Labo, STL · L Projet & risques, 1re STL, Vive les SVT, Tronc commun), par module et par nombre de questions. Les sections officielles fines (ex. `S3.2 — Réplication`) héritent des QCM de leur module ; seules les sections ayant des questions sont listées, les autres restent consultables dans « Fiches & sources ».
-3. **⚖️ Procès** → mode « preuve → objection » : choisissez parcours, cadence (Libre, Standard 25 s, Live wire 12 s), nombre de dossiers et tirage (`seed`) pour rejouer exactement la même audience. Chaque dossier montre une déposition à vérifier contre une pièce à conviction sourcée ; validez le dossier ou objectez avec le bon motif. Objection juste : +12 jury ; erreur : −8 jury et 1 avertissement ; objectif 60 points avant 3 avertissements. Chaque décision alimente le carnet d’erreurs.
+2. **QCM** → filtrez par parcours (STL · S Concepts, STL · T Labo, STL · L Projet & risques, 1re STL, Vive les SVT, Tronc commun), par module et par nombre de questions. Les sections officielles fines (ex. `S3.2 — Réplication`) héritent des QCM de leur module ; seules les sections ayant des questions sont listées, les autres restent consultables dans « Fiches & sources ». **À chaque erreur**, 2 vidéos YouTube ciblées + un lien de recherche sont proposés pour comprendre le point faible.
+3. **⚖️ Procès** → salle d’audience illustrée (juge, accusation, défense, jury, bulles de dialogue, pièce à conviction) : choisissez parcours, cadence (Libre, Standard 25 s, Live wire 12 s), nombre de dossiers et tirage (`seed`) pour rejouer exactement la même audience. Chaque dossier montre une déposition à vérifier contre une pièce à conviction sourcée ; validez le dossier ou criez « Objection ! » avec le bon motif. Objection juste : +12 jury ; erreur : −8 jury et 1 avertissement ; objectif 60 points avant 3 avertissements. Chaque décision alimente le carnet d’erreurs et propose les vidéos de remédiation.
 4. **Cartes mémoire** → définitions et notions clés ; « À revoir » marque la fiche correspondante dans le tableau de bord.
 5. **Fiches & sources** → fiches recherchables, avec lien vers la source officielle ou le cours d’origine.
-6. **Ma base** → bouton « ⚡ 1 clic : actualiser », ajout/suppression de notes personnelles, consultation des PDF téléchargés.
+6. **Ma base** → bouton « ⚡ 1 clic : actualiser », ajout/suppression de notes personnelles (converties automatiquement en QCM à la prochaine syncro), consultation des PDF téléchargés.
 
 Pendant un QCM, les touches **1 à 4** permettent de répondre au clavier.
 
@@ -33,13 +33,16 @@ Pendant un QCM, les touches **1 à 4** permettent de répondre au clavier.
 |---|---|
 | Sources | `eduscol.education.gouv.fr` (programmes officiels STL Première/Terminale, sujets specimens, glossaire) + `www.vivelessvt.com` (cours de SVT, fiches PDF) |
 | Modules | 100+ modules : S1–S4, T1–T10, L1–L3 (Terminale BBB), M01–M08 (1re STL), cours SVT, tronc commun |
-| QCM | 135 questions corrigées et expliquées, alignées sur le programme officiel ; chaque section S/T/L (S3.2, T9.2, L4.1…) dispose de QCM |
-| ⚖️ Procès | 135 dossiers rejouables (tirage déterministe), 4 motifs d’objection, 3 cadences, pièces à conviction sourcées |
+| QCM | **251 questions** corrigées : 135 QCM ciblés + **116 QCM générés automatiquement** depuis les concepts officiels (notion ↔ module, 2 par section S/T/L) ; chaque section dispose de QCM |
+| ⚖️ Procès | 251 dossiers rejouables (tirage déterministe) dans une salle d’audience illustrée, 4 motifs d’objection, 3 cadences, pièces à conviction sourcées |
+| Vidéos | **309 vidéos YouTube francophones** indexées sur 103 chapitres + recherche ciblée, proposées automatiquement après une erreur |
 | Fiches | 315 fiches de notions avec attribution de source |
-| Cartes mémoire | 194 cartes (définitions sourcées + QCM reconvertis) |
-| Hors ligne | Programmes PDF et cours HTML conservés dans `kb/sources/` ; l’application fonctionne sans internet une fois la base générée |
+| Cartes mémoire | 312 cartes (définitions sourcées + QCM reconvertis) |
+| Hors ligne | Programmes PDF et cours HTML conservés dans `kb/sources/` ; l’application fonctionne sans internet une fois la base générée (les liens YouTube nécessitent internet) |
 
-**Mise à jour automatique** : `POST /api/sync` lance `kb/sync.py`, qui télécharge/actualise uniquement les sources autorisées (allowlist), extrait les modules et notions, déduplique, puis régénère `kb/knowledge.json` et `kb/kb-data.js` sans recharger la page. Une note personnelle ajoutée dans l’onglet « Ma base » est intégrée de la même façon.
+**Mise à jour automatique** : `POST /api/sync` lance `kb/sync.py`, qui télécharge/actualise uniquement les sources autorisées (allowlist), extrait les modules et notions, **régénère les QCM automatiques** (`kb/qcm-auto.js`) et l’index vidéo (`kb/videos-data.js`, cache 14 jours, `--refresh-videos` pour forcer), sans recharger la page. Une note personnelle ajoutée dans « Ma base » est intégrée et génère aussi ses propres QCM à la prochaine synchronisation.
+
+> Vive les SVT est un site de ressources pédagogiques (cours, fiches PDF, sujets de Bac) : il ne publie pas de banque de QCM corrigés. Les QCM automatiques sont donc construits localement à partir des **concepts extraits des programmes officiels eduscol** et de vos notes personnelles, avec source et explication sur chaque question.
 
 ## Vos données
 
@@ -56,9 +59,10 @@ Progression dans le `localStorage` (`revisbiochim.v1`), notes personnelles et ca
 | `data.js`, `logic.js` | Tronc commun SVT/Chimie + fonctions pures de score/erreurs (vérifiées par `verify/check.mjs`) |
 | `court.js`, `app.js` | Règles pures du mode « Procès » (tirage, motifs, jury, verdict) et interface |
 | `verify/court-check.mjs` | 4 propriétés du mode « Procès » (déterminisme, sources, jugement, barème) |
-| `kb/stl-questions.js` | QCM ciblés Terminale STL (programme officiel) |
-| `kb/sync.py` | Collecte et extraction allowlist → `kb/knowledge.json` + `kb/kb-data.js` |
-| `kb/kb-data.js` | Catalogue généré (modules, fiches, cartes, sources) |
+| `verify/chapter-check.mjs`, `verify/auto-check.mjs` | 3 propriétés de correspondance chapitre ↔ QCM + 3 propriétés du contenu généré (QCM auto + index vidéo) |
+| `kb/stl-questions.js` | 135 QCM ciblés Terminale STL (programme officiel) |
+| `kb/sync.py` | Collecte allowlist, génération QCM auto et index vidéo → `kb/knowledge.json`, `kb/kb-data.js`, `kb/qcm-auto.js`, `kb/videos-data.js` |
+| `kb/kb-data.js`, `kb/qcm-auto.js`, `kb/videos-data.js` | Catalogue, QCM générés et index vidéo (générés, ne pas éditer à la main) |
 | `server.mjs` | Serveur local zéro-dépendance + API `/api/sync`, `/api/personal`, `/api/status` |
 | `一键启动.bat` | Lancement Windows en un double-clic |
 
@@ -66,12 +70,13 @@ Progression dans le `localStorage` (`revisbiochim.v1`), notes personnelles et ca
 
 ```bash
 node --check app.js && node --check court.js && node --check server.mjs
-node verify/check.mjs && node verify/kb-check.mjs && node verify/court-check.mjs
+node verify/check.mjs && node verify/kb-check.mjs && node verify/court-check.mjs && node verify/chapter-check.mjs && node verify/auto-check.mjs
 python kb/sync.py
 ```
 
 ## 中文速览（老板 / 女儿）
 1. 双击 `一键启动.bat`，浏览器自动打开 `http://127.0.0.1:4173`（不要直接双击 `index.html`）。
-2. 点顶部「⚖️ Procès」进入法庭模式：先读左侧「Pièce à conviction」（官方课程证据），再判断右侧「Déposition de l’accusation」是否属实。
-3. 属实 →「✓ Confirmer le dossier」；有错 → 选「Objection : …」四项中的**正确反驳理由**（定义 / 机制 / 数值条件 / 实验方法）。答错自动进「Mes erreurs」，首页查漏看板同步更新。
+2. 点顶部「⚖️ Procès」进入**卡通法庭游戏界面**：法官、证人、控辩双方与陪审团同屏，气泡显示指控证词，下方「Pièce à conviction」是官方课程证据。
+3. 属实 →「✓ Confirmer le dossier」；有错 → 选「Objection : …」四项中的**正确反驳理由**（定义 / 机制 / 数值条件 / 实验方法），法官会落槌裁决。答错自动进「Mes erreurs」，首页查漏看板同步更新。
 4. 可切换「Libre / 25 s / 12 s」节奏、5/8/12 份卷宗与 `seed` 编号（同 seed 可复现同一套卷宗）。
+5. **QCM 或法庭答错时**会自动推送 2 条对应知识点的 YouTube 法语讲解视频 + 精准搜索链接；点「⚡ Actualiser la base」会一并刷新自动生成的 QCM 与视频索引。

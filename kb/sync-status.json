@@ -7,10 +7,12 @@
     "chapters": 103,
     "fiches": 315,
     "cards": 61,
-    "downloadedFiles": 15
+    "downloadedFiles": 15,
+    "autoQuestions": 116,
+    "videoChapters": 103
   },
   "startedAt": "",
   "finishedAt": "",
   "error": "",
-  "updatedAt": "2026-12-24T15:57:31+00:00"
+  "updatedAt": "2026-12-24T16:48:56+00:00"
 }

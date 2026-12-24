@@ -1,0 +1,1974 @@
+[
+ {
+  "id": "auto-mod-7b511d2f66",
+  "chapterId": "stl-s1.1",
+  "ficheId": "k-s1.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Voie métabolique » ?",
+  "options": [
+   "S1.6 — Cycles du carbone et de l’azote, micro-organismes et environnement",
+   "S1.1 — Les principes généraux du métabolisme et rôle de l’adénosine triphosphate (ATP)",
+   "S4.2 — Structure des micro-organismes eucaryotes : levures, moisissures, microalgues",
+   "S1.5 — Bilans moléculaires comparés des respirations et des fermentations"
+  ],
+  "answer": 1,
+  "explanation": "« Voie métabolique » relève du module S1.1 — Les principes généraux du métabolisme et rôle de l’adénosine triphosphate (ATP) — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-7b511d2f66",
+  "chapterId": "stl-s1.1",
+  "ficheId": "k-s1.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S1.1 — Les principes généraux du métabolisme et rôle de l’adénosine triphosphate (ATP) » ?",
+  "options": [
+   "Échelle",
+   "Accepteur final d’électrons",
+   "Source d’énergie",
+   "Voie métabolique"
+  ],
+  "answer": 3,
+  "explanation": "Le module S1.1 — Les principes généraux du métabolisme et rôle de l’adénosine triphosphate (ATP) couvre notamment « Voie métabolique » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-2efa191c3d",
+  "chapterId": "stl-s1.2",
+  "ficheId": "k-s1.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Système ouvert » ?",
+  "options": [
+   "S1.2 — La respiration",
+   "S2.1 — Soi et non-soi",
+   "S1.4 — La fermentation",
+   "S1.3 — La photosynthèse"
+  ],
+  "answer": 0,
+  "explanation": "« Système ouvert » relève du module S1.2 — La respiration — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-2efa191c3d",
+  "chapterId": "stl-s1.2",
+  "ficheId": "k-s1.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S1.2 — La respiration » ?",
+  "options": [
+   "Cellule photosynthétique",
+   "Système ouvert",
+   "Non-soi",
+   "Coenzyme d’oxydo-réduction"
+  ],
+  "answer": 1,
+  "explanation": "Le module S1.2 — La respiration couvre notamment « Système ouvert » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-d2ac822f78",
+  "chapterId": "stl-s1.3",
+  "ficheId": "k-s1.3-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Cellule photosynthétique » ?",
+  "options": [
+   "S1.3 — La photosynthèse",
+   "S1.4 — La fermentation",
+   "S1.2 — La respiration",
+   "S2.1 — Soi et non-soi"
+  ],
+  "answer": 0,
+  "explanation": "« Cellule photosynthétique » relève du module S1.3 — La photosynthèse — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-d2ac822f78",
+  "chapterId": "stl-s1.3",
+  "ficheId": "k-s1.3-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S1.3 — La photosynthèse » ?",
+  "options": [
+   "Cellule photosynthétique",
+   "Coenzyme d’oxydo-réduction",
+   "Système ouvert",
+   "Non-soi"
+  ],
+  "answer": 0,
+  "explanation": "Le module S1.3 — La photosynthèse couvre notamment « Cellule photosynthétique » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-c4844a1f40",
+  "chapterId": "stl-s1.4",
+  "ficheId": "k-s1.4-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Coenzyme d’oxydo-réduction » ?",
+  "options": [
+   "S2.1 — Soi et non-soi",
+   "S1.4 — La fermentation",
+   "S1.2 — La respiration",
+   "S1.3 — La photosynthèse"
+  ],
+  "answer": 1,
+  "explanation": "« Coenzyme d’oxydo-réduction » relève du module S1.4 — La fermentation — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-c4844a1f40",
+  "chapterId": "stl-s1.4",
+  "ficheId": "k-s1.4-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S1.4 — La fermentation » ?",
+  "options": [
+   "Non-soi",
+   "Coenzyme d’oxydo-réduction",
+   "Système ouvert",
+   "Cellule photosynthétique"
+  ],
+  "answer": 1,
+  "explanation": "Le module S1.4 — La fermentation couvre notamment « Coenzyme d’oxydo-réduction » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-d96be58f0f",
+  "chapterId": "stl-s1.5",
+  "ficheId": "k-s1.5-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Accepteur final d’électrons » ?",
+  "options": [
+   "S1.6 — Cycles du carbone et de l’azote, micro-organismes et environnement",
+   "S4.2 — Structure des micro-organismes eucaryotes : levures, moisissures, microalgues",
+   "S1.1 — Les principes généraux du métabolisme et rôle de l’adénosine triphosphate (ATP)",
+   "S1.5 — Bilans moléculaires comparés des respirations et des fermentations"
+  ],
+  "answer": 3,
+  "explanation": "« Accepteur final d’électrons » relève du module S1.5 — Bilans moléculaires comparés des respirations et des fermentations — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-d96be58f0f",
+  "chapterId": "stl-s1.5",
+  "ficheId": "k-s1.5-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S1.5 — Bilans moléculaires comparés des respirations et des fermentations » ?",
+  "options": [
+   "Accepteur final d’électrons",
+   "Source d’énergie",
+   "Échelle",
+   "Voie métabolique"
+  ],
+  "answer": 0,
+  "explanation": "Le module S1.5 — Bilans moléculaires comparés des respirations et des fermentations couvre notamment « Accepteur final d’électrons » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-d85e08eca0",
+  "chapterId": "stl-s1.6",
+  "ficheId": "k-s1.6-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Source d’énergie » ?",
+  "options": [
+   "S1.1 — Les principes généraux du métabolisme et rôle de l’adénosine triphosphate (ATP)",
+   "S1.6 — Cycles du carbone et de l’azote, micro-organismes et environnement",
+   "S1.5 — Bilans moléculaires comparés des respirations et des fermentations",
+   "S4.2 — Structure des micro-organismes eucaryotes : levures, moisissures, microalgues"
+  ],
+  "answer": 1,
+  "explanation": "« Source d’énergie » relève du module S1.6 — Cycles du carbone et de l’azote, micro-organismes et environnement — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-d85e08eca0",
+  "chapterId": "stl-s1.6",
+  "ficheId": "k-s1.6-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S1.6 — Cycles du carbone et de l’azote, micro-organismes et environnement » ?",
+  "options": [
+   "Voie métabolique",
+   "Source d’énergie",
+   "Accepteur final d’électrons",
+   "Échelle"
+  ],
+  "answer": 1,
+  "explanation": "Le module S1.6 — Cycles du carbone et de l’azote, micro-organismes et environnement couvre notamment « Source d’énergie » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-04434842cd",
+  "chapterId": "stl-s1.7",
+  "ficheId": "k-s1.7-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Spécificité* de substrat » ?",
+  "options": [
+   "S1.7 — Les enzymes du métabolisme et la régulation",
+   "S4.3 — Interactions hôte humain - micro-organismes",
+   "S3.3 — Cycle cellulaire, cancer et cellules souches",
+   "S4.1 — Structure des micro-organismes procaryotes"
+  ],
+  "answer": 0,
+  "explanation": "« Spécificité* de substrat » relève du module S1.7 — Les enzymes du métabolisme et la régulation — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-04434842cd",
+  "chapterId": "stl-s1.7",
+  "ficheId": "k-s1.7-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S1.7 — Les enzymes du métabolisme et la régulation » ?",
+  "options": [
+   "Commensalisme",
+   "Cycle cellulaire",
+   "Coques / bacilles",
+   "Spécificité* de substrat"
+  ],
+  "answer": 3,
+  "explanation": "Le module S1.7 — Les enzymes du métabolisme et la régulation couvre notamment « Spécificité* de substrat » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-e2dd6eaad2",
+  "chapterId": "stl-s2.1",
+  "ficheId": "k-s2.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Non-soi » ?",
+  "options": [
+   "S2.1 — Soi et non-soi",
+   "S1.2 — La respiration",
+   "S1.4 — La fermentation",
+   "S1.3 — La photosynthèse"
+  ],
+  "answer": 0,
+  "explanation": "« Non-soi » relève du module S2.1 — Soi et non-soi — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-e2dd6eaad2",
+  "chapterId": "stl-s2.1",
+  "ficheId": "k-s2.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S2.1 — Soi et non-soi » ?",
+  "options": [
+   "Non-soi",
+   "Système ouvert",
+   "Coenzyme d’oxydo-réduction",
+   "Cellule photosynthétique"
+  ],
+  "answer": 0,
+  "explanation": "Le module S2.1 — Soi et non-soi couvre notamment « Non-soi » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-a5a10e5c29",
+  "chapterId": "stl-s2.2",
+  "ficheId": "k-s2.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Immunité innée » ?",
+  "options": [
+   "S2.2 — Réponse immunitaire innée",
+   "S2.3 — Réponse immunitaire adaptative",
+   "S1.3 — La photosynthèse",
+   "S4.4 — Micro-organismes et bio-industries"
+  ],
+  "answer": 0,
+  "explanation": "« Immunité innée » relève du module S2.2 — Réponse immunitaire innée — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-a5a10e5c29",
+  "chapterId": "stl-s2.2",
+  "ficheId": "k-s2.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S2.2 — Réponse immunitaire innée » ?",
+  "options": [
+   "Biomasse",
+   "Immunité innée",
+   "Récepteur des cellules B (BCR)",
+   "Cellule photosynthétique"
+  ],
+  "answer": 1,
+  "explanation": "Le module S2.2 — Réponse immunitaire innée couvre notamment « Immunité innée » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-509c67a50a",
+  "chapterId": "stl-s2.3",
+  "ficheId": "k-s2.3-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Récepteur des cellules B (BCR) » ?",
+  "options": [
+   "S4.1 — Structure des micro-organismes procaryotes",
+   "S2.3 — Réponse immunitaire adaptative",
+   "S4.4 — Micro-organismes et bio-industries",
+   "S2.2 — Réponse immunitaire innée"
+  ],
+  "answer": 1,
+  "explanation": "« Récepteur des cellules B (BCR) » relève du module S2.3 — Réponse immunitaire adaptative — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-509c67a50a",
+  "chapterId": "stl-s2.3",
+  "ficheId": "k-s2.3-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S2.3 — Réponse immunitaire adaptative » ?",
+  "options": [
+   "Biomasse",
+   "Immunité innée",
+   "Coques / bacilles",
+   "Récepteur des cellules B (BCR)"
+  ],
+  "answer": 3,
+  "explanation": "Le module S2.3 — Réponse immunitaire adaptative couvre notamment « Récepteur des cellules B (BCR) » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-47e9f00427",
+  "chapterId": "stl-s2.4",
+  "ficheId": "k-s2.4-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Vaccins vivants atténués » ?",
+  "options": [
+   "S3.1 — Propriétés et structure des acides nucléiques",
+   "S2.4 — Vaccins et immunothérapies : enjeux de santé publique",
+   "S4.6 — Le VIH, pathologies associées et moyens de prévention",
+   "S4.5 — Les virus, parasites obligatoires de la cellule"
+  ],
+  "answer": 1,
+  "explanation": "« Vaccins vivants atténués » relève du module S2.4 — Vaccins et immunothérapies : enjeux de santé publique — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-47e9f00427",
+  "chapterId": "stl-s2.4",
+  "ficheId": "k-s2.4-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S2.4 — Vaccins et immunothérapies : enjeux de santé publique » ?",
+  "options": [
+   "Vaccins vivants atténués",
+   "Séropositivité",
+   "Capside Matériel génétique",
+   "Polymère de nucléotides"
+  ],
+  "answer": 0,
+  "explanation": "Le module S2.4 — Vaccins et immunothérapies : enjeux de santé publique couvre notamment « Vaccins vivants atténués » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-09f2877529",
+  "chapterId": "stl-s3.1",
+  "ficheId": "k-s3.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Polymère de nucléotides » ?",
+  "options": [
+   "S4.3 — Interactions hôte humain - micro-organismes",
+   "S3.1 — Propriétés et structure des acides nucléiques",
+   "S3.3 — Cycle cellulaire, cancer et cellules souches",
+   "S1.7 — Les enzymes du métabolisme et la régulation"
+  ],
+  "answer": 1,
+  "explanation": "« Polymère de nucléotides » relève du module S3.1 — Propriétés et structure des acides nucléiques — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-09f2877529",
+  "chapterId": "stl-s3.1",
+  "ficheId": "k-s3.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S3.1 — Propriétés et structure des acides nucléiques » ?",
+  "options": [
+   "Polymère de nucléotides",
+   "Cycle cellulaire",
+   "Spécificité* de substrat",
+   "Commensalisme"
+  ],
+  "answer": 0,
+  "explanation": "Le module S3.1 — Propriétés et structure des acides nucléiques couvre notamment « Polymère de nucléotides » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-fd280e3530",
+  "chapterId": "stl-s3.2",
+  "ficheId": "k-s3.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Semi-conservation » ?",
+  "options": [
+   "S2.1 — Soi et non-soi",
+   "S1.4 — La fermentation",
+   "S3.2 — Réplication",
+   "S1.2 — La respiration"
+  ],
+  "answer": 2,
+  "explanation": "« Semi-conservation » relève du module S3.2 — Réplication — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-fd280e3530",
+  "chapterId": "stl-s3.2",
+  "ficheId": "k-s3.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S3.2 — Réplication » ?",
+  "options": [
+   "Non-soi",
+   "Coenzyme d’oxydo-réduction",
+   "Semi-conservation",
+   "Système ouvert"
+  ],
+  "answer": 2,
+  "explanation": "Le module S3.2 — Réplication couvre notamment « Semi-conservation » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-688464c1cc",
+  "chapterId": "stl-s3.3",
+  "ficheId": "k-s3.3-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Cycle cellulaire » ?",
+  "options": [
+   "S3.1 — Propriétés et structure des acides nucléiques",
+   "S4.3 — Interactions hôte humain - micro-organismes",
+   "S3.3 — Cycle cellulaire, cancer et cellules souches",
+   "S1.7 — Les enzymes du métabolisme et la régulation"
+  ],
+  "answer": 2,
+  "explanation": "« Cycle cellulaire » relève du module S3.3 — Cycle cellulaire, cancer et cellules souches — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-688464c1cc",
+  "chapterId": "stl-s3.3",
+  "ficheId": "k-s3.3-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S3.3 — Cycle cellulaire, cancer et cellules souches » ?",
+  "options": [
+   "Polymère de nucléotides",
+   "Commensalisme",
+   "Cycle cellulaire",
+   "Spécificité* de substrat"
+  ],
+  "answer": 2,
+  "explanation": "Le module S3.3 — Cycle cellulaire, cancer et cellules souches couvre notamment « Cycle cellulaire » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-5954c14cf6",
+  "chapterId": "stl-s4.1",
+  "ficheId": "k-s4.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Coques / bacilles » ?",
+  "options": [
+   "S3.3 — Cycle cellulaire, cancer et cellules souches",
+   "S4.1 — Structure des micro-organismes procaryotes",
+   "S1.7 — Les enzymes du métabolisme et la régulation",
+   "S4.3 — Interactions hôte humain - micro-organismes"
+  ],
+  "answer": 1,
+  "explanation": "« Coques / bacilles » relève du module S4.1 — Structure des micro-organismes procaryotes — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-5954c14cf6",
+  "chapterId": "stl-s4.1",
+  "ficheId": "k-s4.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S4.1 — Structure des micro-organismes procaryotes » ?",
+  "options": [
+   "Commensalisme",
+   "Cycle cellulaire",
+   "Coques / bacilles",
+   "Spécificité* de substrat"
+  ],
+  "answer": 2,
+  "explanation": "Le module S4.1 — Structure des micro-organismes procaryotes couvre notamment « Coques / bacilles » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-75b509b5c2",
+  "chapterId": "stl-s4.2",
+  "ficheId": "k-s4.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Échelle » ?",
+  "options": [
+   "S1.1 — Les principes généraux du métabolisme et rôle de l’adénosine triphosphate (ATP)",
+   "S1.5 — Bilans moléculaires comparés des respirations et des fermentations",
+   "S1.6 — Cycles du carbone et de l’azote, micro-organismes et environnement",
+   "S4.2 — Structure des micro-organismes eucaryotes : levures, moisissures, microalgues"
+  ],
+  "answer": 3,
+  "explanation": "« Échelle » relève du module S4.2 — Structure des micro-organismes eucaryotes : levures, moisissures, microalgues — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-75b509b5c2",
+  "chapterId": "stl-s4.2",
+  "ficheId": "k-s4.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S4.2 — Structure des micro-organismes eucaryotes : levures, moisissures, microalgues » ?",
+  "options": [
+   "Source d’énergie",
+   "Échelle",
+   "Voie métabolique",
+   "Accepteur final d’électrons"
+  ],
+  "answer": 1,
+  "explanation": "Le module S4.2 — Structure des micro-organismes eucaryotes : levures, moisissures, microalgues couvre notamment « Échelle » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-ddfeaf4646",
+  "chapterId": "stl-s4.3",
+  "ficheId": "k-s4.3-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Commensalisme » ?",
+  "options": [
+   "S1.7 — Les enzymes du métabolisme et la régulation",
+   "S3.3 — Cycle cellulaire, cancer et cellules souches",
+   "S4.1 — Structure des micro-organismes procaryotes",
+   "S4.3 — Interactions hôte humain - micro-organismes"
+  ],
+  "answer": 3,
+  "explanation": "« Commensalisme » relève du module S4.3 — Interactions hôte humain - micro-organismes — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-ddfeaf4646",
+  "chapterId": "stl-s4.3",
+  "ficheId": "k-s4.3-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S4.3 — Interactions hôte humain - micro-organismes » ?",
+  "options": [
+   "Coques / bacilles",
+   "Commensalisme",
+   "Spécificité* de substrat",
+   "Cycle cellulaire"
+  ],
+  "answer": 1,
+  "explanation": "Le module S4.3 — Interactions hôte humain - micro-organismes couvre notamment « Commensalisme » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-caf1221857",
+  "chapterId": "stl-s4.4",
+  "ficheId": "k-s4.4-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Biomasse » ?",
+  "options": [
+   "S4.4 — Micro-organismes et bio-industries",
+   "S2.3 — Réponse immunitaire adaptative",
+   "S4.1 — Structure des micro-organismes procaryotes",
+   "S1.7 — Les enzymes du métabolisme et la régulation"
+  ],
+  "answer": 0,
+  "explanation": "« Biomasse » relève du module S4.4 — Micro-organismes et bio-industries — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-caf1221857",
+  "chapterId": "stl-s4.4",
+  "ficheId": "k-s4.4-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S4.4 — Micro-organismes et bio-industries » ?",
+  "options": [
+   "Récepteur des cellules B (BCR)",
+   "Coques / bacilles",
+   "Spécificité* de substrat",
+   "Biomasse"
+  ],
+  "answer": 3,
+  "explanation": "Le module S4.4 — Micro-organismes et bio-industries couvre notamment « Biomasse » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-9e169a9fe3",
+  "chapterId": "stl-s4.5",
+  "ficheId": "k-s4.5-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Capside Matériel génétique » ?",
+  "options": [
+   "S3.3 — Cycle cellulaire, cancer et cellules souches",
+   "S1.7 — Les enzymes du métabolisme et la régulation",
+   "S4.5 — Les virus, parasites obligatoires de la cellule",
+   "S3.1 — Propriétés et structure des acides nucléiques"
+  ],
+  "answer": 2,
+  "explanation": "« Capside Matériel génétique » relève du module S4.5 — Les virus, parasites obligatoires de la cellule — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-9e169a9fe3",
+  "chapterId": "stl-s4.5",
+  "ficheId": "k-s4.5-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S4.5 — Les virus, parasites obligatoires de la cellule » ?",
+  "options": [
+   "Capside Matériel génétique",
+   "Polymère de nucléotides",
+   "Cycle cellulaire",
+   "Spécificité* de substrat"
+  ],
+  "answer": 0,
+  "explanation": "Le module S4.5 — Les virus, parasites obligatoires de la cellule couvre notamment « Capside Matériel génétique » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-cce214417c",
+  "chapterId": "stl-s4.6",
+  "ficheId": "k-s4.6-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Séropositivité » ?",
+  "options": [
+   "S4.6 — Le VIH, pathologies associées et moyens de prévention",
+   "S2.4 — Vaccins et immunothérapies : enjeux de santé publique",
+   "S4.5 — Les virus, parasites obligatoires de la cellule",
+   "S3.1 — Propriétés et structure des acides nucléiques"
+  ],
+  "answer": 0,
+  "explanation": "« Séropositivité » relève du module S4.6 — Le VIH, pathologies associées et moyens de prévention — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-cce214417c",
+  "chapterId": "stl-s4.6",
+  "ficheId": "k-s4.6-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « S4.6 — Le VIH, pathologies associées et moyens de prévention » ?",
+  "options": [
+   "Séropositivité",
+   "Vaccins vivants atténués",
+   "Capside Matériel génétique",
+   "Polymère de nucléotides"
+  ],
+  "answer": 0,
+  "explanation": "Le module S4.6 — Le VIH, pathologies associées et moyens de prévention couvre notamment « Séropositivité » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-390037a4dc",
+  "chapterId": "stl-t2.1",
+  "ficheId": "k-t2.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Caractère d’intérêt » ?",
+  "options": [
+   "T3.1 — Exploration des caractères morphologiques des micro-organismes utiles à",
+   "T8.2 — Dosage d’une activité enzymatique (z) et de sa concentration d’activité (b)",
+   "T7.3 — Séparation des biomolécules par chromatographie d’exclusion moléculaire dans",
+   "T2.1 — Analyse d’un produit polymicrobien – culture sélective du micro-organisme"
+  ],
+  "answer": 3,
+  "explanation": "« Caractère d’intérêt » relève du module T2.1 — Analyse d’un produit polymicrobien – culture sélective du micro-organisme — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-390037a4dc",
+  "chapterId": "stl-t2.1",
+  "ficheId": "k-t2.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T2.1 — Analyse d’un produit polymicrobien – culture sélective du micro-organisme » ?",
+  "options": [
+   "Chromatographie",
+   "Caractère d’intérêt",
+   "Caractères microscopiques morphologiques",
+   "Cinétique enzymatique"
+  ],
+  "answer": 1,
+  "explanation": "Le module T2.1 — Analyse d’un produit polymicrobien – culture sélective du micro-organisme couvre notamment « Caractère d’intérêt » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-cf6e2e462a",
+  "chapterId": "stl-t2.2",
+  "ficheId": "k-t2.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Courbe de croissance » ?",
+  "options": [
+   "T2.2 — Modélisation de la croissance en milieu non renouvelé",
+   "T2.3 — Les agents antimicrobiens inhibiteurs de la croissance",
+   "T4.2 — Réaliser un dénombrement après culture en milieu solide",
+   "T8.3 — Dosage d’une molécule par une réaction antigène-anticorps"
+  ],
+  "answer": 0,
+  "explanation": "« Courbe de croissance » relève du module T2.2 — Modélisation de la croissance en milieu non renouvelé — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-cf6e2e462a",
+  "chapterId": "stl-t2.2",
+  "ficheId": "k-t2.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T2.2 — Modélisation de la croissance en milieu non renouvelé » ?",
+  "options": [
+   "Unité Formant",
+   "Diffusion",
+   "Courbe de croissance",
+   "Microbicide / microbiostatique"
+  ],
+  "answer": 2,
+  "explanation": "Le module T2.2 — Modélisation de la croissance en milieu non renouvelé couvre notamment « Courbe de croissance » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-7b076c04a8",
+  "chapterId": "stl-t2.3",
+  "ficheId": "k-t2.3-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Microbicide / microbiostatique » ?",
+  "options": [
+   "T4.2 — Réaliser un dénombrement après culture en milieu solide",
+   "T8.3 — Dosage d’une molécule par une réaction antigène-anticorps",
+   "T2.3 — Les agents antimicrobiens inhibiteurs de la croissance",
+   "T2.2 — Modélisation de la croissance en milieu non renouvelé"
+  ],
+  "answer": 2,
+  "explanation": "« Microbicide / microbiostatique » relève du module T2.3 — Les agents antimicrobiens inhibiteurs de la croissance — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-7b076c04a8",
+  "chapterId": "stl-t2.3",
+  "ficheId": "k-t2.3-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T2.3 — Les agents antimicrobiens inhibiteurs de la croissance » ?",
+  "options": [
+   "Microbicide / microbiostatique",
+   "Courbe de croissance",
+   "Unité Formant",
+   "Diffusion"
+  ],
+  "answer": 0,
+  "explanation": "Le module T2.3 — Les agents antimicrobiens inhibiteurs de la croissance couvre notamment « Microbicide / microbiostatique » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-bf7f516a86",
+  "chapterId": "stl-t3.1",
+  "ficheId": "k-t3.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Caractères microscopiques morphologiques » ?",
+  "options": [
+   "T7.3 — Séparation des biomolécules par chromatographie d’exclusion moléculaire dans",
+   "T3.1 — Exploration des caractères morphologiques des micro-organismes utiles à",
+   "T2.1 — Analyse d’un produit polymicrobien – culture sélective du micro-organisme",
+   "T8.2 — Dosage d’une activité enzymatique (z) et de sa concentration d’activité (b)"
+  ],
+  "answer": 1,
+  "explanation": "« Caractères microscopiques morphologiques » relève du module T3.1 — Exploration des caractères morphologiques des micro-organismes utiles à — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-bf7f516a86",
+  "chapterId": "stl-t3.1",
+  "ficheId": "k-t3.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T3.1 — Exploration des caractères morphologiques des micro-organismes utiles à » ?",
+  "options": [
+   "Caractère d’intérêt",
+   "Cinétique enzymatique",
+   "Chromatographie",
+   "Caractères microscopiques morphologiques"
+  ],
+  "answer": 3,
+  "explanation": "Le module T3.1 — Exploration des caractères morphologiques des micro-organismes utiles à couvre notamment « Caractères microscopiques morphologiques » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-09e292c3c3",
+  "chapterId": "stl-t3.2",
+  "ficheId": "k-t3.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Métabolisme énergétique » ?",
+  "options": [
+   "T8.1 — Dosage d’un substrat par une méthode enzymatique en point final",
+   "T3.2 — Exploration du métabolisme microbien utile à l’identification",
+   "T4.1 — Réaliser un dénombrement par numération directe au microscope",
+   "T9.3 — Digestion d’une molécule d’ADN par une enzyme de restriction"
+  ],
+  "answer": 1,
+  "explanation": "« Métabolisme énergétique » relève du module T3.2 — Exploration du métabolisme microbien utile à l’identification — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-09e292c3c3",
+  "chapterId": "stl-t3.2",
+  "ficheId": "k-t3.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T3.2 — Exploration du métabolisme microbien utile à l’identification » ?",
+  "options": [
+   "Réactions enzymatiques couplées",
+   "Métabolisme énergétique",
+   "Cellule de comptage",
+   "Endonucléase"
+  ],
+  "answer": 1,
+  "explanation": "Le module T3.2 — Exploration du métabolisme microbien utile à l’identification couvre notamment « Métabolisme énergétique » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-929429de63",
+  "chapterId": "stl-t3.3",
+  "ficheId": "k-t3.3-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Souche pure » ?",
+  "options": [
+   "T7.4 — Démarche spécifique à l’extraction et la purification d’une enzyme",
+   "T8.1 — Dosage d’un substrat par une méthode enzymatique en point final",
+   "T3.2 — Exploration du métabolisme microbien utile à l’identification",
+   "T3.3 — Démarche d’identification d’une souche à partir de ses caractères"
+  ],
+  "answer": 3,
+  "explanation": "« Souche pure » relève du module T3.3 — Démarche d’identification d’une souche à partir de ses caractères — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-929429de63",
+  "chapterId": "stl-t3.3",
+  "ficheId": "k-t3.3-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T3.3 — Démarche d’identification d’une souche à partir de ses caractères » ?",
+  "options": [
+   "Critère de séparation",
+   "Réactions enzymatiques couplées",
+   "Métabolisme énergétique",
+   "Souche pure"
+  ],
+  "answer": 3,
+  "explanation": "Le module T3.3 — Démarche d’identification d’une souche à partir de ses caractères couvre notamment « Souche pure » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-807f7093d0",
+  "chapterId": "stl-t4.1",
+  "ficheId": "k-t4.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Cellule de comptage » ?",
+  "options": [
+   "T4.1 — Réaliser un dénombrement par numération directe au microscope",
+   "T3.2 — Exploration du métabolisme microbien utile à l’identification",
+   "T9.3 — Digestion d’une molécule d’ADN par une enzyme de restriction",
+   "T8.1 — Dosage d’un substrat par une méthode enzymatique en point final"
+  ],
+  "answer": 0,
+  "explanation": "« Cellule de comptage » relève du module T4.1 — Réaliser un dénombrement par numération directe au microscope — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-807f7093d0",
+  "chapterId": "stl-t4.1",
+  "ficheId": "k-t4.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T4.1 — Réaliser un dénombrement par numération directe au microscope » ?",
+  "options": [
+   "Endonucléase",
+   "Réactions enzymatiques couplées",
+   "Cellule de comptage",
+   "Métabolisme énergétique"
+  ],
+  "answer": 2,
+  "explanation": "Le module T4.1 — Réaliser un dénombrement par numération directe au microscope couvre notamment « Cellule de comptage » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-ae3786d52a",
+  "chapterId": "stl-t4.2",
+  "ficheId": "k-t4.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Unité Formant » ?",
+  "options": [
+   "T8.3 — Dosage d’une molécule par une réaction antigène-anticorps",
+   "T4.2 — Réaliser un dénombrement après culture en milieu solide",
+   "T2.3 — Les agents antimicrobiens inhibiteurs de la croissance",
+   "T2.2 — Modélisation de la croissance en milieu non renouvelé"
+  ],
+  "answer": 1,
+  "explanation": "« Unité Formant » relève du module T4.2 — Réaliser un dénombrement après culture en milieu solide — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-ae3786d52a",
+  "chapterId": "stl-t4.2",
+  "ficheId": "k-t4.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T4.2 — Réaliser un dénombrement après culture en milieu solide » ?",
+  "options": [
+   "Microbicide / microbiostatique",
+   "Courbe de croissance",
+   "Diffusion",
+   "Unité Formant"
+  ],
+  "answer": 3,
+  "explanation": "Le module T4.2 — Réaliser un dénombrement après culture en milieu solide couvre notamment « Unité Formant » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-578b2ff310",
+  "chapterId": "stl-t5.1",
+  "ficheId": "k-t5.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Micro-volume » ?",
+  "options": [
+   "T7.1 — Fractionnement d’un mélange hétérogène",
+   "T10.2 — Applications des biotechnologies végétales",
+   "T5.2 — Étiqueter et stocker des solutions",
+   "T5.1 — Calculer et manipuler des micro-volumes"
+  ],
+  "answer": 3,
+  "explanation": "« Micro-volume » relève du module T5.1 — Calculer et manipuler des micro-volumes — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-578b2ff310",
+  "chapterId": "stl-t5.1",
+  "ficheId": "k-t5.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T5.1 — Calculer et manipuler des micro-volumes » ?",
+  "options": [
+   "Transgenèse",
+   "Traçabilité",
+   "Micro-volume",
+   "Filtration"
+  ],
+  "answer": 2,
+  "explanation": "Le module T5.1 — Calculer et manipuler des micro-volumes couvre notamment « Micro-volume » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-5590d6d3f8",
+  "chapterId": "stl-t5.2",
+  "ficheId": "k-t5.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Traçabilité » ?",
+  "options": [
+   "T5.1 — Calculer et manipuler des micro-volumes",
+   "T5.2 — Étiqueter et stocker des solutions",
+   "T10.1 — Manipulation d’explants végétaux",
+   "T7.1 — Fractionnement d’un mélange hétérogène"
+  ],
+  "answer": 1,
+  "explanation": "« Traçabilité » relève du module T5.2 — Étiqueter et stocker des solutions — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-5590d6d3f8",
+  "chapterId": "stl-t5.2",
+  "ficheId": "k-t5.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T5.2 — Étiqueter et stocker des solutions » ?",
+  "options": [
+   "Filtration",
+   "Micro-volume",
+   "Traçabilité",
+   "Totipotence"
+  ],
+  "answer": 2,
+  "explanation": "Le module T5.2 — Étiqueter et stocker des solutions couvre notamment « Traçabilité » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-4b6d0d88cb",
+  "chapterId": "stl-t7.1",
+  "ficheId": "k-t7.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Filtration » ?",
+  "options": [
+   "T5.1 — Calculer et manipuler des micro-volumes",
+   "T5.2 — Étiqueter et stocker des solutions",
+   "T10.1 — Manipulation d’explants végétaux",
+   "T7.1 — Fractionnement d’un mélange hétérogène"
+  ],
+  "answer": 3,
+  "explanation": "« Filtration » relève du module T7.1 — Fractionnement d’un mélange hétérogène — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-4b6d0d88cb",
+  "chapterId": "stl-t7.1",
+  "ficheId": "k-t7.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T7.1 — Fractionnement d’un mélange hétérogène » ?",
+  "options": [
+   "Micro-volume",
+   "Traçabilité",
+   "Totipotence",
+   "Filtration"
+  ],
+  "answer": 3,
+  "explanation": "Le module T7.1 — Fractionnement d’un mélange hétérogène couvre notamment « Filtration » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-2c872d7106",
+  "chapterId": "stl-t7.2",
+  "ficheId": "k-t7.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Champ électrique » ?",
+  "options": [
+   "T10.2 — Applications des biotechnologies végétales",
+   "T2.2 — Modélisation de la croissance en milieu non renouvelé",
+   "T7.2 — Séparation des biomolécules par électrophorèse",
+   "T9.5 — Enjeux des technologies de l’ADN pour la société"
+  ],
+  "answer": 2,
+  "explanation": "« Champ électrique » relève du module T7.2 — Séparation des biomolécules par électrophorèse — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-2c872d7106",
+  "chapterId": "stl-t7.2",
+  "ficheId": "k-t7.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T7.2 — Séparation des biomolécules par électrophorèse » ?",
+  "options": [
+   "Bioéthique",
+   "Transgenèse",
+   "Courbe de croissance",
+   "Champ électrique"
+  ],
+  "answer": 3,
+  "explanation": "Le module T7.2 — Séparation des biomolécules par électrophorèse couvre notamment « Champ électrique » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-56c51a0073",
+  "chapterId": "stl-t7.3",
+  "ficheId": "k-t7.3-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Chromatographie » ?",
+  "options": [
+   "T3.1 — Exploration des caractères morphologiques des micro-organismes utiles à",
+   "T7.3 — Séparation des biomolécules par chromatographie d’exclusion moléculaire dans",
+   "T8.2 — Dosage d’une activité enzymatique (z) et de sa concentration d’activité (b)",
+   "T2.1 — Analyse d’un produit polymicrobien – culture sélective du micro-organisme"
+  ],
+  "answer": 1,
+  "explanation": "« Chromatographie » relève du module T7.3 — Séparation des biomolécules par chromatographie d’exclusion moléculaire dans — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-56c51a0073",
+  "chapterId": "stl-t7.3",
+  "ficheId": "k-t7.3-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T7.3 — Séparation des biomolécules par chromatographie d’exclusion moléculaire dans » ?",
+  "options": [
+   "Caractères microscopiques morphologiques",
+   "Chromatographie",
+   "Cinétique enzymatique",
+   "Caractère d’intérêt"
+  ],
+  "answer": 1,
+  "explanation": "Le module T7.3 — Séparation des biomolécules par chromatographie d’exclusion moléculaire dans couvre notamment « Chromatographie » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-a6aba8ddb9",
+  "chapterId": "stl-t7.4",
+  "ficheId": "k-t7.4-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Critère de séparation » ?",
+  "options": [
+   "T7.4 — Démarche spécifique à l’extraction et la purification d’une enzyme",
+   "T3.3 — Démarche d’identification d’une souche à partir de ses caractères",
+   "T8.1 — Dosage d’un substrat par une méthode enzymatique en point final",
+   "T3.1 — Exploration des caractères morphologiques des micro-organismes utiles à"
+  ],
+  "answer": 0,
+  "explanation": "« Critère de séparation » relève du module T7.4 — Démarche spécifique à l’extraction et la purification d’une enzyme — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-a6aba8ddb9",
+  "chapterId": "stl-t7.4",
+  "ficheId": "k-t7.4-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T7.4 — Démarche spécifique à l’extraction et la purification d’une enzyme » ?",
+  "options": [
+   "Réactions enzymatiques couplées",
+   "Caractères microscopiques morphologiques",
+   "Critère de séparation",
+   "Souche pure"
+  ],
+  "answer": 2,
+  "explanation": "Le module T7.4 — Démarche spécifique à l’extraction et la purification d’une enzyme couvre notamment « Critère de séparation » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-7aab2ea395",
+  "chapterId": "stl-t8.1",
+  "ficheId": "k-t8.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Réactions enzymatiques couplées » ?",
+  "options": [
+   "T8.1 — Dosage d’un substrat par une méthode enzymatique en point final",
+   "T3.2 — Exploration du métabolisme microbien utile à l’identification",
+   "T3.3 — Démarche d’identification d’une souche à partir de ses caractères",
+   "T4.1 — Réaliser un dénombrement par numération directe au microscope"
+  ],
+  "answer": 0,
+  "explanation": "« Réactions enzymatiques couplées » relève du module T8.1 — Dosage d’un substrat par une méthode enzymatique en point final — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-7aab2ea395",
+  "chapterId": "stl-t8.1",
+  "ficheId": "k-t8.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T8.1 — Dosage d’un substrat par une méthode enzymatique en point final » ?",
+  "options": [
+   "Métabolisme énergétique",
+   "Souche pure",
+   "Cellule de comptage",
+   "Réactions enzymatiques couplées"
+  ],
+  "answer": 3,
+  "explanation": "Le module T8.1 — Dosage d’un substrat par une méthode enzymatique en point final couvre notamment « Réactions enzymatiques couplées » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-68063b13cc",
+  "chapterId": "stl-t8.2",
+  "ficheId": "k-t8.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Cinétique enzymatique » ?",
+  "options": [
+   "T8.2 — Dosage d’une activité enzymatique (z) et de sa concentration d’activité (b)",
+   "T7.3 — Séparation des biomolécules par chromatographie d’exclusion moléculaire dans",
+   "T2.1 — Analyse d’un produit polymicrobien – culture sélective du micro-organisme",
+   "T3.1 — Exploration des caractères morphologiques des micro-organismes utiles à"
+  ],
+  "answer": 0,
+  "explanation": "« Cinétique enzymatique » relève du module T8.2 — Dosage d’une activité enzymatique (z) et de sa concentration d’activité (b) — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-68063b13cc",
+  "chapterId": "stl-t8.2",
+  "ficheId": "k-t8.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T8.2 — Dosage d’une activité enzymatique (z) et de sa concentration d’activité (b) » ?",
+  "options": [
+   "Caractères microscopiques morphologiques",
+   "Cinétique enzymatique",
+   "Chromatographie",
+   "Caractère d’intérêt"
+  ],
+  "answer": 1,
+  "explanation": "Le module T8.2 — Dosage d’une activité enzymatique (z) et de sa concentration d’activité (b) couvre notamment « Cinétique enzymatique » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-d16a6d2a73",
+  "chapterId": "stl-t8.3",
+  "ficheId": "k-t8.3-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Diffusion » ?",
+  "options": [
+   "T9.1 — Préparation d’une solution d’ADN utilisable au laboratoire",
+   "T9.2 — Amplification d’un fragment d’ADN par une technique de PCR",
+   "T4.2 — Réaliser un dénombrement après culture en milieu solide",
+   "T8.3 — Dosage d’une molécule par une réaction antigène-anticorps"
+  ],
+  "answer": 3,
+  "explanation": "« Diffusion » relève du module T8.3 — Dosage d’une molécule par une réaction antigène-anticorps — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-d16a6d2a73",
+  "chapterId": "stl-t8.3",
+  "ficheId": "k-t8.3-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T8.3 — Dosage d’une molécule par une réaction antigène-anticorps » ?",
+  "options": [
+   "Lyse cellulaire",
+   "Gène d’intérêt",
+   "Unité Formant",
+   "Diffusion"
+  ],
+  "answer": 3,
+  "explanation": "Le module T8.3 — Dosage d’une molécule par une réaction antigène-anticorps couvre notamment « Diffusion » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-a661034be7",
+  "chapterId": "stl-t9.1",
+  "ficheId": "k-t9.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Lyse cellulaire » ?",
+  "options": [
+   "T9.1 — Préparation d’une solution d’ADN utilisable au laboratoire",
+   "T9.2 — Amplification d’un fragment d’ADN par une technique de PCR",
+   "T8.3 — Dosage d’une molécule par une réaction antigène-anticorps",
+   "T9.3 — Digestion d’une molécule d’ADN par une enzyme de restriction"
+  ],
+  "answer": 0,
+  "explanation": "« Lyse cellulaire » relève du module T9.1 — Préparation d’une solution d’ADN utilisable au laboratoire — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-a661034be7",
+  "chapterId": "stl-t9.1",
+  "ficheId": "k-t9.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T9.1 — Préparation d’une solution d’ADN utilisable au laboratoire » ?",
+  "options": [
+   "Diffusion",
+   "Endonucléase",
+   "Lyse cellulaire",
+   "Gène d’intérêt"
+  ],
+  "answer": 2,
+  "explanation": "Le module T9.1 — Préparation d’une solution d’ADN utilisable au laboratoire couvre notamment « Lyse cellulaire » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-34eed059b0",
+  "chapterId": "stl-t9.2",
+  "ficheId": "k-t9.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Gène d’intérêt » ?",
+  "options": [
+   "T9.2 — Amplification d’un fragment d’ADN par une technique de PCR",
+   "T9.1 — Préparation d’une solution d’ADN utilisable au laboratoire",
+   "T8.3 — Dosage d’une molécule par une réaction antigène-anticorps",
+   "T9.3 — Digestion d’une molécule d’ADN par une enzyme de restriction"
+  ],
+  "answer": 0,
+  "explanation": "« Gène d’intérêt » relève du module T9.2 — Amplification d’un fragment d’ADN par une technique de PCR — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-34eed059b0",
+  "chapterId": "stl-t9.2",
+  "ficheId": "k-t9.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T9.2 — Amplification d’un fragment d’ADN par une technique de PCR » ?",
+  "options": [
+   "Endonucléase",
+   "Gène d’intérêt",
+   "Lyse cellulaire",
+   "Diffusion"
+  ],
+  "answer": 1,
+  "explanation": "Le module T9.2 — Amplification d’un fragment d’ADN par une technique de PCR couvre notamment « Gène d’intérêt » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-6a5c9d99b2",
+  "chapterId": "stl-t9.3",
+  "ficheId": "k-t9.3-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Endonucléase » ?",
+  "options": [
+   "T3.2 — Exploration du métabolisme microbien utile à l’identification",
+   "T4.1 — Réaliser un dénombrement par numération directe au microscope",
+   "T9.1 — Préparation d’une solution d’ADN utilisable au laboratoire",
+   "T9.3 — Digestion d’une molécule d’ADN par une enzyme de restriction"
+  ],
+  "answer": 3,
+  "explanation": "« Endonucléase » relève du module T9.3 — Digestion d’une molécule d’ADN par une enzyme de restriction — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-6a5c9d99b2",
+  "chapterId": "stl-t9.3",
+  "ficheId": "k-t9.3-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T9.3 — Digestion d’une molécule d’ADN par une enzyme de restriction » ?",
+  "options": [
+   "Métabolisme énergétique",
+   "Cellule de comptage",
+   "Lyse cellulaire",
+   "Endonucléase"
+  ],
+  "answer": 3,
+  "explanation": "Le module T9.3 — Digestion d’une molécule d’ADN par une enzyme de restriction couvre notamment « Endonucléase » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-81a7ffa8ae",
+  "chapterId": "stl-t9.4",
+  "ficheId": "k-t9.4-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Plasmide Origine de réplication » ?",
+  "options": [
+   "T10.1 — Manipulation d’explants végétaux",
+   "T5.2 — Étiqueter et stocker des solutions",
+   "T7.1 — Fractionnement d’un mélange hétérogène",
+   "T9.4 — Clonage d’un fragment d’ADN"
+  ],
+  "answer": 3,
+  "explanation": "« Plasmide Origine de réplication » relève du module T9.4 — Clonage d’un fragment d’ADN — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-81a7ffa8ae",
+  "chapterId": "stl-t9.4",
+  "ficheId": "k-t9.4-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T9.4 — Clonage d’un fragment d’ADN » ?",
+  "options": [
+   "Plasmide Origine de réplication",
+   "Totipotence",
+   "Traçabilité",
+   "Filtration"
+  ],
+  "answer": 0,
+  "explanation": "Le module T9.4 — Clonage d’un fragment d’ADN couvre notamment « Plasmide Origine de réplication » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-2b6edccfb6",
+  "chapterId": "stl-t9.5",
+  "ficheId": "k-t9.5-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Bioéthique » ?",
+  "options": [
+   "T10.2 — Applications des biotechnologies végétales",
+   "T2.2 — Modélisation de la croissance en milieu non renouvelé",
+   "T9.5 — Enjeux des technologies de l’ADN pour la société",
+   "T7.2 — Séparation des biomolécules par électrophorèse"
+  ],
+  "answer": 2,
+  "explanation": "« Bioéthique » relève du module T9.5 — Enjeux des technologies de l’ADN pour la société — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-2b6edccfb6",
+  "chapterId": "stl-t9.5",
+  "ficheId": "k-t9.5-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T9.5 — Enjeux des technologies de l’ADN pour la société » ?",
+  "options": [
+   "Bioéthique",
+   "Champ électrique",
+   "Transgenèse",
+   "Courbe de croissance"
+  ],
+  "answer": 0,
+  "explanation": "Le module T9.5 — Enjeux des technologies de l’ADN pour la société couvre notamment « Bioéthique » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-bda8a84d24",
+  "chapterId": "stl-t10.1",
+  "ficheId": "k-t10.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Totipotence » ?",
+  "options": [
+   "T5.2 — Étiqueter et stocker des solutions",
+   "T7.1 — Fractionnement d’un mélange hétérogène",
+   "T5.1 — Calculer et manipuler des micro-volumes",
+   "T10.1 — Manipulation d’explants végétaux"
+  ],
+  "answer": 3,
+  "explanation": "« Totipotence » relève du module T10.1 — Manipulation d’explants végétaux — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-bda8a84d24",
+  "chapterId": "stl-t10.1",
+  "ficheId": "k-t10.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T10.1 — Manipulation d’explants végétaux » ?",
+  "options": [
+   "Traçabilité",
+   "Filtration",
+   "Micro-volume",
+   "Totipotence"
+  ],
+  "answer": 3,
+  "explanation": "Le module T10.1 — Manipulation d’explants végétaux couvre notamment « Totipotence » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-532cbd614d",
+  "chapterId": "stl-t10.2",
+  "ficheId": "k-t10.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Transgenèse » ?",
+  "options": [
+   "T10.2 — Applications des biotechnologies végétales",
+   "T7.2 — Séparation des biomolécules par électrophorèse",
+   "T5.1 — Calculer et manipuler des micro-volumes",
+   "T7.1 — Fractionnement d’un mélange hétérogène"
+  ],
+  "answer": 0,
+  "explanation": "« Transgenèse » relève du module T10.2 — Applications des biotechnologies végétales — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-532cbd614d",
+  "chapterId": "stl-t10.2",
+  "ficheId": "k-t10.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « T10.2 — Applications des biotechnologies végétales » ?",
+  "options": [
+   "Filtration",
+   "Transgenèse",
+   "Champ électrique",
+   "Micro-volume"
+  ],
+  "answer": 1,
+  "explanation": "Le module T10.2 — Applications des biotechnologies végétales couvre notamment « Transgenèse » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-35f09baf71",
+  "chapterId": "stl-l1.1",
+  "ficheId": "k-l1.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Formulation d’un questionnement » ?",
+  "options": [
+   "L3.4 — Analyse de la compatibilité de deux valeurs mesurées",
+   "L1.1 — Enjeux des activités en biotechnologies",
+   "L3.6 — Exprimer et critiquer le résultat de mesure",
+   "L3.3 — Analyse de l’acceptabilité d’une valeur mesurée"
+  ],
+  "answer": 1,
+  "explanation": "« Formulation d’un questionnement » relève du module L1.1 — Enjeux des activités en biotechnologies — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-35f09baf71",
+  "chapterId": "stl-l1.1",
+  "ficheId": "k-l1.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L1.1 — Enjeux des activités en biotechnologies » ?",
+  "options": [
+   "Logigramme de compatibilité",
+   "Formulation d’un questionnement",
+   "Incertitude Chiffre significatif",
+   "Exactitude* de la procédure dans les"
+  ],
+  "answer": 1,
+  "explanation": "Le module L1.1 — Enjeux des activités en biotechnologies couvre notamment « Formulation d’un questionnement » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-d37ac11dee",
+  "chapterId": "stl-l1.2",
+  "ficheId": "k-l1.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Diagnostic » ?",
+  "options": [
+   "L3.1 — Établissement du modèle de mesure de la procédure opératoire",
+   "L3.2 — Analyse de la fidélité et de la justesse d’une procédure de mesure ou d’un",
+   "L1.2 — Conduite d’un projet de recherche au laboratoire de biotechnologies",
+   "L2.4 — Mise en œuvre des mesures de prévention dans une situation de travail"
+  ],
+  "answer": 2,
+  "explanation": "« Diagnostic » relève du module L1.2 — Conduite d’un projet de recherche au laboratoire de biotechnologies — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-d37ac11dee",
+  "chapterId": "stl-l1.2",
+  "ficheId": "k-l1.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L1.2 — Conduite d’un projet de recherche au laboratoire de biotechnologies » ?",
+  "options": [
+   "Principe de mesure",
+   "Erreur évitable",
+   "Diagnostic",
+   "Gestuelle préventive"
+  ],
+  "answer": 2,
+  "explanation": "Le module L1.2 — Conduite d’un projet de recherche au laboratoire de biotechnologies couvre notamment « Diagnostic » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-c5fd3adf0b",
+  "chapterId": "stl-l2.1",
+  "ficheId": "k-l2.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Danger » ?",
+  "options": [
+   "L1.1 — Enjeux des activités en biotechnologies",
+   "L2.1 — Dangers",
+   "L4.1 — Bioinformatique",
+   "L4.2 — Éthique et numérique"
+  ],
+  "answer": 1,
+  "explanation": "« Danger » relève du module L2.1 — Dangers — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-c5fd3adf0b",
+  "chapterId": "stl-l2.1",
+  "ficheId": "k-l2.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L2.1 — Dangers » ?",
+  "options": [
+   "Formulation d’un questionnement",
+   "Danger",
+   "Base de données",
+   "Sens critique"
+  ],
+  "answer": 1,
+  "explanation": "Le module L2.1 — Dangers couvre notamment « Danger » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-a5354c3187",
+  "chapterId": "stl-l2.2",
+  "ficheId": "k-l2.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Situation de travail » ?",
+  "options": [
+   "L3.5 — Repérer et limiter les sources d’incertitude associées à une valeur mesurée",
+   "L3.2 — Analyse de la fidélité et de la justesse d’une procédure de mesure ou d’un",
+   "L2.2 — Démarche d’analyse des risques et proposition de mesures de prévention pour le",
+   "L2.3 — Démarche d’analyse des risques et proposition de mesures de prévention pour"
+  ],
+  "answer": 2,
+  "explanation": "« Situation de travail » relève du module L2.2 — Démarche d’analyse des risques et proposition de mesures de prévention pour le — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-a5354c3187",
+  "chapterId": "stl-l2.2",
+  "ficheId": "k-l2.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L2.2 — Démarche d’analyse des risques et proposition de mesures de prévention pour le » ?",
+  "options": [
+   "Situation de travail",
+   "Pictogramme environnement",
+   "Diagramme de cause-effet 5 M (mesurande, méthode, milieu, main d’œuvre, matériel)",
+   "Erreur évitable"
+  ],
+  "answer": 0,
+  "explanation": "Le module L2.2 — Démarche d’analyse des risques et proposition de mesures de prévention pour le couvre notamment « Situation de travail » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-e20bdc769b",
+  "chapterId": "stl-l2.3",
+  "ficheId": "k-l2.3-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Pictogramme environnement » ?",
+  "options": [
+   "L2.3 — Démarche d’analyse des risques et proposition de mesures de prévention pour",
+   "L3.5 — Repérer et limiter les sources d’incertitude associées à une valeur mesurée",
+   "L3.2 — Analyse de la fidélité et de la justesse d’une procédure de mesure ou d’un",
+   "L2.2 — Démarche d’analyse des risques et proposition de mesures de prévention pour le"
+  ],
+  "answer": 0,
+  "explanation": "« Pictogramme environnement » relève du module L2.3 — Démarche d’analyse des risques et proposition de mesures de prévention pour — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-e20bdc769b",
+  "chapterId": "stl-l2.3",
+  "ficheId": "k-l2.3-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L2.3 — Démarche d’analyse des risques et proposition de mesures de prévention pour » ?",
+  "options": [
+   "Situation de travail",
+   "Pictogramme environnement",
+   "Diagramme de cause-effet 5 M (mesurande, méthode, milieu, main d’œuvre, matériel)",
+   "Erreur évitable"
+  ],
+  "answer": 1,
+  "explanation": "Le module L2.3 — Démarche d’analyse des risques et proposition de mesures de prévention pour couvre notamment « Pictogramme environnement » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-0f1b16bd76",
+  "chapterId": "stl-l2.4",
+  "ficheId": "k-l2.4-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Gestuelle préventive » ?",
+  "options": [
+   "L2.4 — Mise en œuvre des mesures de prévention dans une situation de travail",
+   "L1.2 — Conduite d’un projet de recherche au laboratoire de biotechnologies",
+   "L3.2 — Analyse de la fidélité et de la justesse d’une procédure de mesure ou d’un",
+   "L2.3 — Démarche d’analyse des risques et proposition de mesures de prévention pour"
+  ],
+  "answer": 0,
+  "explanation": "« Gestuelle préventive » relève du module L2.4 — Mise en œuvre des mesures de prévention dans une situation de travail — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-0f1b16bd76",
+  "chapterId": "stl-l2.4",
+  "ficheId": "k-l2.4-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L2.4 — Mise en œuvre des mesures de prévention dans une situation de travail » ?",
+  "options": [
+   "Gestuelle préventive",
+   "Diagnostic",
+   "Erreur évitable",
+   "Pictogramme environnement"
+  ],
+  "answer": 0,
+  "explanation": "Le module L2.4 — Mise en œuvre des mesures de prévention dans une situation de travail couvre notamment « Gestuelle préventive » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-d5ba34ab37",
+  "chapterId": "stl-l3.1",
+  "ficheId": "k-l3.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Principe de mesure » ?",
+  "options": [
+   "L2.4 — Mise en œuvre des mesures de prévention dans une situation de travail",
+   "L3.1 — Établissement du modèle de mesure de la procédure opératoire",
+   "L1.2 — Conduite d’un projet de recherche au laboratoire de biotechnologies",
+   "L3.4 — Analyse de la compatibilité de deux valeurs mesurées"
+  ],
+  "answer": 1,
+  "explanation": "« Principe de mesure » relève du module L3.1 — Établissement du modèle de mesure de la procédure opératoire — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-d5ba34ab37",
+  "chapterId": "stl-l3.1",
+  "ficheId": "k-l3.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L3.1 — Établissement du modèle de mesure de la procédure opératoire » ?",
+  "options": [
+   "Diagnostic",
+   "Logigramme de compatibilité",
+   "Gestuelle préventive",
+   "Principe de mesure"
+  ],
+  "answer": 3,
+  "explanation": "Le module L3.1 — Établissement du modèle de mesure de la procédure opératoire couvre notamment « Principe de mesure » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-9f345c5b3d",
+  "chapterId": "stl-l3.2",
+  "ficheId": "k-l3.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Erreur évitable » ?",
+  "options": [
+   "L3.5 — Repérer et limiter les sources d’incertitude associées à une valeur mesurée",
+   "L2.2 — Démarche d’analyse des risques et proposition de mesures de prévention pour le",
+   "L3.2 — Analyse de la fidélité et de la justesse d’une procédure de mesure ou d’un",
+   "L2.3 — Démarche d’analyse des risques et proposition de mesures de prévention pour"
+  ],
+  "answer": 2,
+  "explanation": "« Erreur évitable » relève du module L3.2 — Analyse de la fidélité et de la justesse d’une procédure de mesure ou d’un — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-9f345c5b3d",
+  "chapterId": "stl-l3.2",
+  "ficheId": "k-l3.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L3.2 — Analyse de la fidélité et de la justesse d’une procédure de mesure ou d’un » ?",
+  "options": [
+   "Diagramme de cause-effet 5 M (mesurande, méthode, milieu, main d’œuvre, matériel)",
+   "Situation de travail",
+   "Erreur évitable",
+   "Pictogramme environnement"
+  ],
+  "answer": 2,
+  "explanation": "Le module L3.2 — Analyse de la fidélité et de la justesse d’une procédure de mesure ou d’un couvre notamment « Erreur évitable » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-7af27a15c2",
+  "chapterId": "stl-l3.3",
+  "ficheId": "k-l3.3-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Exactitude* de la procédure dans les » ?",
+  "options": [
+   "L3.6 — Exprimer et critiquer le résultat de mesure",
+   "L3.4 — Analyse de la compatibilité de deux valeurs mesurées",
+   "L1.1 — Enjeux des activités en biotechnologies",
+   "L3.3 — Analyse de l’acceptabilité d’une valeur mesurée"
+  ],
+  "answer": 3,
+  "explanation": "« Exactitude* de la procédure dans les » relève du module L3.3 — Analyse de l’acceptabilité d’une valeur mesurée — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-7af27a15c2",
+  "chapterId": "stl-l3.3",
+  "ficheId": "k-l3.3-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L3.3 — Analyse de l’acceptabilité d’une valeur mesurée » ?",
+  "options": [
+   "Formulation d’un questionnement",
+   "Exactitude* de la procédure dans les",
+   "Incertitude Chiffre significatif",
+   "Logigramme de compatibilité"
+  ],
+  "answer": 1,
+  "explanation": "Le module L3.3 — Analyse de l’acceptabilité d’une valeur mesurée couvre notamment « Exactitude* de la procédure dans les » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-91cffc3f04",
+  "chapterId": "stl-l3.4",
+  "ficheId": "k-l3.4-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Logigramme de compatibilité » ?",
+  "options": [
+   "L3.1 — Établissement du modèle de mesure de la procédure opératoire",
+   "L3.6 — Exprimer et critiquer le résultat de mesure",
+   "L3.4 — Analyse de la compatibilité de deux valeurs mesurées",
+   "L3.3 — Analyse de l’acceptabilité d’une valeur mesurée"
+  ],
+  "answer": 2,
+  "explanation": "« Logigramme de compatibilité » relève du module L3.4 — Analyse de la compatibilité de deux valeurs mesurées — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-91cffc3f04",
+  "chapterId": "stl-l3.4",
+  "ficheId": "k-l3.4-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L3.4 — Analyse de la compatibilité de deux valeurs mesurées » ?",
+  "options": [
+   "Incertitude Chiffre significatif",
+   "Logigramme de compatibilité",
+   "Exactitude* de la procédure dans les",
+   "Principe de mesure"
+  ],
+  "answer": 1,
+  "explanation": "Le module L3.4 — Analyse de la compatibilité de deux valeurs mesurées couvre notamment « Logigramme de compatibilité » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-60484545f7",
+  "chapterId": "stl-l3.5",
+  "ficheId": "k-l3.5-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Diagramme de cause-effet 5 M (mesurande, méthode, milieu, main d’œuvre, matériel) » ?",
+  "options": [
+   "L2.3 — Démarche d’analyse des risques et proposition de mesures de prévention pour",
+   "L3.2 — Analyse de la fidélité et de la justesse d’une procédure de mesure ou d’un",
+   "L2.2 — Démarche d’analyse des risques et proposition de mesures de prévention pour le",
+   "L3.5 — Repérer et limiter les sources d’incertitude associées à une valeur mesurée"
+  ],
+  "answer": 3,
+  "explanation": "« Diagramme de cause-effet 5 M (mesurande, méthode, milieu, main d’œuvre, matériel) » relève du module L3.5 — Repérer et limiter les sources d’incertitude associées à une valeur mesurée — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-60484545f7",
+  "chapterId": "stl-l3.5",
+  "ficheId": "k-l3.5-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L3.5 — Repérer et limiter les sources d’incertitude associées à une valeur mesurée » ?",
+  "options": [
+   "Erreur évitable",
+   "Situation de travail",
+   "Diagramme de cause-effet 5 M (mesurande, méthode, milieu, main d’œuvre, matériel)",
+   "Pictogramme environnement"
+  ],
+  "answer": 2,
+  "explanation": "Le module L3.5 — Repérer et limiter les sources d’incertitude associées à une valeur mesurée couvre notamment « Diagramme de cause-effet 5 M (mesurande, méthode, milieu, main d’œuvre, matériel) » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-348c27abb4",
+  "chapterId": "stl-l3.6",
+  "ficheId": "k-l3.6-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Incertitude Chiffre significatif » ?",
+  "options": [
+   "L1.1 — Enjeux des activités en biotechnologies",
+   "L3.3 — Analyse de l’acceptabilité d’une valeur mesurée",
+   "L3.4 — Analyse de la compatibilité de deux valeurs mesurées",
+   "L3.6 — Exprimer et critiquer le résultat de mesure"
+  ],
+  "answer": 3,
+  "explanation": "« Incertitude Chiffre significatif » relève du module L3.6 — Exprimer et critiquer le résultat de mesure — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-348c27abb4",
+  "chapterId": "stl-l3.6",
+  "ficheId": "k-l3.6-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L3.6 — Exprimer et critiquer le résultat de mesure » ?",
+  "options": [
+   "Incertitude Chiffre significatif",
+   "Formulation d’un questionnement",
+   "Exactitude* de la procédure dans les",
+   "Logigramme de compatibilité"
+  ],
+  "answer": 0,
+  "explanation": "Le module L3.6 — Exprimer et critiquer le résultat de mesure couvre notamment « Incertitude Chiffre significatif » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-7308dc8ccc",
+  "chapterId": "stl-l4.1",
+  "ficheId": "k-l4.1-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Base de données » ?",
+  "options": [
+   "L4.2 — Éthique et numérique",
+   "L2.1 — Dangers",
+   "L1.1 — Enjeux des activités en biotechnologies",
+   "L4.1 — Bioinformatique"
+  ],
+  "answer": 3,
+  "explanation": "« Base de données » relève du module L4.1 — Bioinformatique — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-7308dc8ccc",
+  "chapterId": "stl-l4.1",
+  "ficheId": "k-l4.1-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L4.1 — Bioinformatique » ?",
+  "options": [
+   "Base de données",
+   "Sens critique",
+   "Danger",
+   "Formulation d’un questionnement"
+  ],
+  "answer": 0,
+  "explanation": "Le module L4.1 — Bioinformatique couvre notamment « Base de données » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-mod-dde091476a",
+  "chapterId": "stl-l4.2",
+  "ficheId": "k-l4.2-1",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Sens critique » ?",
+  "options": [
+   "L1.1 — Enjeux des activités en biotechnologies",
+   "L4.2 — Éthique et numérique",
+   "L4.1 — Bioinformatique",
+   "L2.1 — Dangers"
+  ],
+  "answer": 1,
+  "explanation": "« Sens critique » relève du module L4.2 — Éthique et numérique — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-rev-dde091476a",
+  "chapterId": "stl-l4.2",
+  "ficheId": "k-l4.2-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion relève du module « L4.2 — Éthique et numérique » ?",
+  "options": [
+   "Danger",
+   "Formulation d’un questionnement",
+   "Sens critique",
+   "Base de données"
+  ],
+  "answer": 2,
+  "explanation": "Le module L4.2 — Éthique et numérique couvre notamment « Sens critique » — Source : https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ }
+]

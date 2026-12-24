@@ -33,3 +33,11 @@ ts	id	event	commit	hash	note	result
 2026-12-24T16:26:02Z	stl-catalogue-consistency	sync	435725e	d844a8871084d3ac	Catalogue unchanged: 41 sources, 103 chapters, 315 fiches, 61 cards; 4 KB checks pass	holds
 2026-12-24T16:26:03Z	stl-question-bank-integrity	run	435725e	00cebd4140d22e26	exit 0, 0.4 s	holds
 2026-12-24T16:26:05Z	stl-question-bank-integrity	sync	435725e	00cebd4140d22e26	Added 2 L4 QCM (bioinformatique, ethique et numerique) => 135 questions; all 58 official S/T/L sections reachable	holds
+2026-12-24T16:48:00Z	auto-qcm-and-videos	add	b635d1a	9189d555cbe50a2f	Generated QCM have unique ids, four distinct options, a valid answer, source attribution and resolvable chapters; the YouTube remediation index maps every chapter to real video ids	unchecked
+2026-12-24T16:48:01Z	stl-catalogue-consistency	run	b635d1a	1c50dd5ee5b544a9	exit 0, 0.4 s	holds
+2026-12-24T16:48:03Z	stl-catalogue-consistency	sync	b635d1a	1c50dd5ee5b544a9	Added 116 auto-generated QCM and 103-chapter YouTube remediation index; 41 allowlisted sources, 315 fiches, 61 cards unchanged	holds
+2026-12-24T16:48:05Z	auto-qcm-and-videos	run	b635d1a	9189d555cbe50a2f	exit 0, 0.4 s	holds
+2026-12-24T16:48:06Z	auto-qcm-and-videos	sync	b635d1a	9189d555cbe50a2f	Auto QCM (116) + 309 real YouTube videos across 103 chapters verified by auto-check.mjs	holds
+2026-12-24T16:48:29Z	auto-qcm-and-videos	mutate	b635d1a	9189d555cbe50a2f	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/auto-qcm-and-videos.txt	killed 1 of 1
+2026-12-24T16:51:49Z	stl-catalogue-consistency	run	b635d1a	ba3cd0c1666d171e	exit 0, 0.3 s	holds
+2026-12-24T16:51:50Z	stl-catalogue-consistency	sync	b635d1a	ba3cd0c1666d171e	Final sync: 41 allowlisted sources, 103 chapters, 315 fiches, 61 cards, 116 auto QCM, 103 video chapters	holds

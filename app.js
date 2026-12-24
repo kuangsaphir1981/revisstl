@@ -1,6 +1,8 @@
 import { CHAPTERS as BASE_CHAPTERS, QUESTIONS as BASE_QUESTIONS, FICHES as BASE_FICHES } from './data.js';
 import { STL_QUESTIONS } from './kb/stl-questions.js';
 import * as kbModule from './kb/kb-data.js';
+import { AUTO_QUESTIONS as AUTO_QCM_INITIAL } from './kb/qcm-auto.js';
+import { VIDEO_INDEX as VIDEO_INDEX_INITIAL } from './kb/videos-data.js';
 import { GROUNDS, PACES, COURT, buildCases, judgeCase, courtProgress } from './court.js';
 import {
   STORAGE_KEY, emptyState, normalizeState, applyAnswer, setMistakeMastered,
@@ -42,6 +44,8 @@ function trackOf(ch) {
 }
 
 let KB = kbModule.KNOWLEDGE_BASE;
+let AUTO_QCM = AUTO_QCM_INITIAL;
+let VIDEO_INDEX = VIDEO_INDEX_INITIAL;
 let ALL_CHAPTERS = [], ALL_QUESTIONS = [], ALL_FICHES = [], ALL_CARDS = [];
 const chapterById = (id) => ALL_CHAPTERS.find((c) => c.id === id);
 
@@ -69,9 +73,10 @@ function composeCatalog() {
 
   const groups = new Map();
   const remapped = [];
-  for (const q of [...STL_QUESTIONS, ...BASE_QUESTIONS]) {
+  for (const q of [...STL_QUESTIONS, ...BASE_QUESTIONS, ...AUTO_QCM]) {
     const parent = moduleOf(q.chapterId);
-    if (!subByParent.has(parent)) { remapped.push(q); continue; }
+    // Auto-generated QCM are already anchored to a fine-grained official chapter.
+    if (parent !== q.chapterId || !subByParent.has(parent)) { remapped.push(q); continue; }
     if (!groups.has(parent)) groups.set(parent, []);
     groups.get(parent).push(q);
   }
@@ -311,8 +316,31 @@ function renderDashboard() {
   }).join('');
 }
 
+function videoHelp(chapterId, q) {
+  const idx = VIDEO_INDEX?.chapters || {};
+  let list = idx[chapterId] || idx[q?.chapterId] || [];
+  if (!list.length) {
+    const mod = moduleOf(chapterId);
+    if (mod !== chapterId) list = idx[mod] || [];
+  }
+  const ch = chapterById(chapterId);
+  const title = String(ch?.title || '').replace(/^[STLTP]\d+(?:\.\d+)?\s*[·.—–-]?\s*/, '');
+  const terms = (q?.prompt || '').toLowerCase().match(/[a-zà-ÿ]{5,}/g) || [];
+  const stop = /^(quell|quelle|quels|quelles|comment|pourquoi|dans|avec|entre|sont|être|une|des|les|est|sur|par|pas|plus|tout|tous|même|celle|ceux|ainsi|donc|alors|quand|après|avant|sous|chez|leur|leurs|donné|donnée|module|programme|terminale|notion|appartient|affirmation|correspond|définition|bonne|réponse|exacte|relève|quelques)/;
+  const kw = [...new Set(terms.filter((w) => !stop.test(w)))].slice(0, 3).join(' ');
+  const query = [title, kw, 'cours Terminale STL'].filter(Boolean).join(' ');
+  const base = VIDEO_INDEX?.searchUrl || 'https://www.youtube.com/results?search_query=';
+  const searchUrl = base + encodeURIComponent(query);
+  const links = list.slice(0, 2).map((v) => `<a class="video-link" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer"><strong>${esc(v.title)}</strong><span>${esc(v.channel || 'YouTube')}${v.duration ? ' · ' + esc(v.duration) : ''}</span></a>`).join('');
+  return `<div class="video-help">
+    <h4>▶ Vidéos pour comprendre</h4>
+    ${links || '<p class="muted">Pas encore de vidéo indexée pour ce chapitre : utilisez la recherche ciblée.</p>'}
+    <a class="video-search" href="${esc(searchUrl)}" target="_blank" rel="noopener noreferrer">🔎 Recherche YouTube ciblée : ${esc(query)}</a>
+  </div>`;
+}
+
 function renderQuiz() {
-  $('#quiz-subtitle').textContent = `${ALL_QUESTIONS.length} questions corrigées et expliquées : programme officiel Terminale STL + tronc commun.`;
+  $('#quiz-subtitle').textContent = `${ALL_QUESTIONS.length} questions corrigées : programmes officiels et cours générés automatiquement depuis la base (${AUTO_QCM.length} QCM auto).`;
   if (session) { renderQuizRun(); return; }
   $('#quiz-run').hidden = true;
   $('#quiz-setup').hidden = false;
@@ -380,7 +408,7 @@ function renderQuizRun() {
     ${session.answered ? `<div class="feedback ${correct ? '' : 'wrong'}" role="status">
       <strong>${correct ? 'Bonne réponse.' : `Réponse incorrecte — la bonne réponse est « ${esc(q.options[q.answer])} ».`}</strong>
       <p>${esc(q.explanation)}</p>
-      ${!correct ? `<p class="mistake-notice">Enregistrée dans <button type="button" class="link-btn link-btn-inline" data-action="go-mistakes">Mes erreurs</button> · ${openMistakes(state).length} erreur${openMistakes(state).length > 1 ? 's' : ''} à revoir</p>` : ''}
+      ${!correct ? `<p class="mistake-notice">Enregistrée dans <button type="button" class="link-btn link-btn-inline" data-action="go-mistakes">Mes erreurs</button> · ${openMistakes(state).length} erreur${openMistakes(state).length > 1 ? 's' : ''} à revoir</p>${videoHelp(q.chapterId, q)}` : ''}
       <div class="feedback-actions">
         <button type="button" class="btn btn-primary btn-sm" data-action="next-question">${session.index + 1 === session.list.length ? 'Voir le bilan' : 'Question suivante'}</button>
         <button type="button" class="btn btn-secondary btn-sm" data-action="go-fiches" data-chapter="${esc(q.chapterId)}">Voir les fiches du module</button>
@@ -625,6 +653,73 @@ function renderCourt() {
   renderCourtRun(prog);
 }
 
+function courtSceneSVG(ruling) {
+  const gavel = ruling ? '<g transform="rotate(-28 480 126)"><rect x="470" y="106" width="20" height="8" rx="3" fill="#7a4a22"/><rect x="454" y="94" width="52" height="14" rx="4" fill="#5b3315"/></g>' : '';
+  return `<svg class="court-scene" viewBox="0 0 960 340" role="img" aria-label="Salle d’audience : le juge, l’accusation, la défense et le jury">
+    <rect width="960" height="340" fill="#f5e9d6"/>
+    <rect y="230" width="960" height="110" fill="#d9b58b"/>
+    <path d="M0 230H960M0 260H960M0 295H960M0 330H960" stroke="#b98d60" stroke-width="2"/>
+    <path d="M120 230L40 340M320 230L280 340M640 230L680 340M840 230L920 340" stroke="#b98d60" stroke-width="2"/>
+    <rect y="196" width="960" height="34" fill="#8c5e3c"/>
+    <rect x="60" y="34" width="120" height="118" rx="6" fill="#cfe4ef" stroke="#8c5e3c" stroke-width="8"/>
+    <path d="M120 34V152M60 93H180" stroke="#8c5e3c" stroke-width="6"/>
+    <path d="M70 44L110 84" stroke="#fff" stroke-width="4" opacity=".6"/>
+    <rect x="780" y="34" width="120" height="118" rx="6" fill="#cfe4ef" stroke="#8c5e3c" stroke-width="8"/>
+    <path d="M840 34V152M780 93H900" stroke="#8c5e3c" stroke-width="6"/>
+    <!-- Strade du juge -->
+    <rect x="340" y="140" width="280" height="84" rx="8" fill="#5b3a1e"/>
+    <rect x="356" y="152" width="248" height="58" rx="4" fill="#1f4d3f"/>
+    <rect x="330" y="126" width="300" height="18" rx="6" fill="#7a4a22"/>
+    <!-- Juge -->
+    <circle cx="480" cy="92" r="28" fill="#f0c9a0"/>
+    <path d="M452 86c0-26 14-36 28-36s28 10 28 36c-6-10-14-14-28-14s-22 4-28 14z" fill="#eef0f2"/>
+    <circle cx="450" cy="92" r="11" fill="#eef0f2"/><circle cx="510" cy="92" r="11" fill="#eef0f2"/>
+    <circle cx="471" cy="93" r="2.5" fill="#2c241c"/><circle cx="489" cy="93" r="2.5" fill="#2c241c"/>
+    <path d="M468 106q12 8 24 0" stroke="#8c5e3c" stroke-width="2.5" fill="none"/>
+    <rect x="444" y="118" width="72" height="40" rx="10" fill="#2b2b33"/>
+    <path d="M470 118l10 18 10-18" fill="#fff"/>
+    ${gavel}
+    <!-- Barre des témoins -->
+    <rect x="620" y="176" width="120" height="54" rx="6" fill="#7a4a22"/>
+    <rect x="632" y="184" width="96" height="42" rx="4" fill="#c99a6b"/>
+    <circle cx="680" cy="146" r="22" fill="#e8b98e"/>
+    <path d="M658 146c0-22 10-30 22-30s22 8 22 30c-8-8-14-10-22-10s-14 2-22 10z" fill="#4a3426"/>
+    <circle cx="672" cy="146" r="6" fill="none" stroke="#3a3128" stroke-width="2"/><circle cx="688" cy="146" r="6" fill="none" stroke="#3a3128" stroke-width="2"/>
+    <path d="M678 146h4" stroke="#3a3128" stroke-width="2"/>
+    <path d="M662 168q18-14 36 0v22h-36z" fill="#3f7d6a"/>
+    <!-- Accusation (gauche) -->
+    <rect x="96" y="212" width="206" height="62" rx="8" fill="#6b4423"/>
+    <rect x="108" y="220" width="182" height="46" rx="4" fill="#c99a6b"/>
+    <circle cx="200" cy="184" r="22" fill="#f0c9a0"/>
+    <path d="M178 184c0-22 10-28 22-28s22 6 22 28c-8-8-14-10-22-10s-14 2-22 10z" fill="#2c241c"/>
+    <path d="M186 206q14-14 28 0v18h-28z" fill="#33404f"/>
+    <path d="M197 206l3 14 3-14" fill="#c0392b"/>
+    <rect x="236" y="196" width="44" height="28" rx="3" fill="#f8f3e8" stroke="#8c5e3c" stroke-width="2"/>
+    <!-- Défense / joueur (droite) -->
+    <rect x="658" y="212" width="206" height="62" rx="8" fill="#6b4423"/>
+    <rect x="670" y="220" width="182" height="46" rx="4" fill="#c99a6b"/>
+    <circle cx="760" cy="184" r="22" fill="#f0c9a0"/>
+    <path d="M738 184c0-22 10-28 22-28s22 6 22 28c-8-8-14-10-22-10s-14 2-22 10z" fill="#5b3a1e"/>
+    <path d="M746 206q14-14 28 0v18h-28z" fill="#33404f"/>
+    <path d="M757 206l3 14 3-14" fill="#2b6cb0"/>
+    <rect x="694" y="196" width="44" height="28" rx="3" fill="#f8f3e8" stroke="#8c5e3c" stroke-width="2"/>
+    <!-- Jury (6 têtes) -->
+    <rect x="366" y="264" width="228" height="56" rx="8" fill="#6b4423"/>
+    <rect x="374" y="270" width="212" height="42" rx="4" fill="#b48355"/>
+    ${[0,1,2,3,4,5].map((i) => {
+      const x = 398 + i * 33;
+      const skin = ['#f0c9a0','#d9a57a','#b77b55','#f3d3b0','#c78e63','#e8b98e'][i];
+      const hair = ['#2c241c','#5b3a1e','#1f1a16','#8c5e3c','#3a3128','#6b4a2f'][i];
+      return `<circle cx="${x}" cy="252" r="12" fill="${skin}"/><path d="M${x-12} 252c0-14 6-19 12-19s12 5 12 19c-5-6-8-7-12-7s-7 1-12 7z" fill="${hair}"/><path d="M${x-14} 272q14-12 28 0v8h-28z" fill="${['#3f7d6a','#33404f','#7a4a22','#5b6b45','#33404f','#8c5e3c'][i]}"/>`;
+    }).join('')}
+    <!-- Balance -->
+    <g stroke="#5b3a1e" stroke-width="4" fill="none">
+      <path d="M900 62V108M880 108H920M880 108l-12 22h24zM920 108l-12 22h24z"/>
+      <circle cx="900" cy="58" r="6" fill="#c9a227"/>
+    </g>
+  </svg>`;
+}
+
 function renderCourtRun(prog) {
   $('#court-setup').hidden = true;
   $('#court-run').hidden = false;
@@ -636,42 +731,53 @@ function renderCourtRun(prog) {
   const grounds = GROUNDS.map((g) => `<button type="button" class="court-ground" data-action="court-object" data-ground="${g.id}" ${court.ruling ? 'disabled' : ''}><strong>Objection : ${esc(g.label)}</strong><span>${esc(g.hint)}</span></button>`).join('');
 
   $('#court-run').innerHTML = `
-    <div class="court-bar">
-      <div class="court-bar-id"><span class="badge badge-track">Dossier ${c.no} / ${court.cases.length}</span> ${chapterBadge(q.chapterId)} <span>${esc(trackLabel(trackOf(ch || { id: q.chapterId })))}</span></div>
-      <div class="court-meters">
-        <span class="court-jury">Jury <strong>${prog.jury}</strong> / ${COURT.target}</span>
-        <div class="bar ${prog.jury < COURT.target ? 'mid' : ''}" aria-hidden="true"><span style="width:${Math.min(100, Math.round(prog.jury / 100 * 100))}%"></span></div>
-        <span class="court-warnings">Avertissements : ${'●'.repeat(prog.warnings)}${'○'.repeat(COURT.warnings - prog.warnings)}</span>
-        ${clock}
-      </div>
-    </div>
-    ${ruling ? `<div class="court-verdict ${ruling.correct ? 'good' : 'bad'}" role="status">
-      <h3>${ruling.correct ? '✓ ' : '✗ '}${esc(ruling.verdict)}</h3>
-      <p><strong>${esc(ruling.reason)}</strong></p>
-      <p>${esc(q.explanation)}</p>
-      <p class="muted">Bonne réponse : <strong>${esc(q.options[q.answer])}</strong> · Motif attendu pour une objection : <strong>${esc(GROUNDS.find((g) => g.id === ruling.goodGround)?.label || ruling.goodGround)}</strong></p>
-      <p class="muted">${ruling.correct ? 'Dossier favorable au jury.' : 'Enregistrée dans Mes erreurs · la séance ciblée se met à jour.'}</p>
-      <button type="button" class="btn btn-secondary" data-action="court-next">${prog.finished ? 'Lire le verdict final →' : 'Dossier suivant →'}</button>
-    </div>` : ''}
-    <div class="court-grid">
-      <article class="court-evidence">
-        <p class="eyebrow">Pièce à conviction · ${esc(c.evidence.origin === 'eduscol' ? 'éduscol' : 'Vive les SVT')}</p>
-        <h2>${esc(c.evidence.title)}</h2>
-        <p>${esc(c.evidence.text)}</p>
-        <p class="muted">${esc(ch?.title || q.chapterId)}</p>
-        ${c.evidence.source ? `<p class="source-row"><a href="${esc(c.evidence.source)}" target="_blank" rel="noopener">Consulter la source officielle ↗</a></p>` : ''}
-      </article>
-      <article class="court-deposition">
-        <p class="eyebrow">Déposition de l’accusation</p>
-        <p class="court-question">${esc(q.prompt)}</p>
-        <blockquote>« ${esc(q.options[c.assertedIndex])} »</blockquote>
-        <p class="muted">La déposition est-elle conforme à la pièce à conviction ?</p>
-        <div class="court-actions">
-          <button type="button" class="btn btn-primary" data-action="court-confirm" ${court.ruling ? 'disabled' : ''}>✓ Confirmer le dossier</button>
+    <div class="court-game">
+      <div class="court-hud">
+        <div class="court-bar-id"><span class="badge badge-track">Dossier ${c.no} / ${court.cases.length}</span> ${chapterBadge(q.chapterId)} <span>${esc(trackLabel(trackOf(ch || { id: q.chapterId })))}</span></div>
+        <div class="court-meters">
+          <span class="court-jury">Jury <strong>${prog.jury}</strong> / ${COURT.target}</span>
+          <div class="bar ${prog.jury < COURT.target ? 'mid' : ''}" aria-hidden="true"><span style="width:${Math.min(100, Math.round(prog.jury))}%"></span></div>
+          <span class="court-warnings" title="Avertissements">${'●'.repeat(prog.warnings)}${'○'.repeat(COURT.warnings - prog.warnings)}</span>
+          ${clock}
         </div>
-        <p class="eyebrow court-object-title">Ou crier « Objection ! » sur le motif exact</p>
-        <div class="court-grounds">${grounds}</div>
-      </article>
+      </div>
+      ${ruling ? `<div class="court-verdict ${ruling.correct ? 'good' : 'bad'}" role="status">
+        <h3>${ruling.correct ? '⚖️ ✓ ' : '⚡ ✗ '}${esc(ruling.verdict)}</h3>
+        <p><strong>${esc(ruling.reason)}</strong></p>
+        <p>${esc(q.explanation)}</p>
+        <p class="muted">Bonne réponse : <strong>${esc(q.options[q.answer])}</strong> · Motif attendu pour une objection : <strong>${esc(GROUNDS.find((g) => g.id === ruling.goodGround)?.label || ruling.goodGround)}</strong></p>
+        <p class="muted">${ruling.correct ? 'Dossier favorable au jury.' : 'Enregistrée dans Mes erreurs · la séance ciblée se met à jour.'}</p>
+        ${ruling.correct ? '' : videoHelp(q.chapterId, q)}
+        <button type="button" class="btn btn-secondary" data-action="court-next">${prog.finished ? 'Lire le verdict final →' : 'Dossier suivant →'}</button>
+      </div>` : ''}
+      <div class="court-stage">
+        ${courtSceneSVG(ruling)}
+        <div class="court-bubble court-bubble-witness">
+          <span class="speaker">⚖️ L’ACCUSATION</span>
+          <blockquote>« ${esc(q.options[c.assertedIndex])} »</blockquote>
+        </div>
+        <div class="court-bubble court-bubble-defender">
+          <span class="speaker">🛡️ VOTRE DÉFENSE</span>
+          <p>${esc(q.prompt)}</p>
+        </div>
+      </div>
+      <div class="court-desk">
+        <article class="court-evidence">
+          <p class="eyebrow">📁 Pièce à conviction · ${esc(c.evidence.origin === 'eduscol' ? 'éduscol' : 'Vive les SVT')}</p>
+          <h2>${esc(c.evidence.title)}</h2>
+          <p>${esc(c.evidence.text)}</p>
+          <p class="muted">${esc(ch?.title || q.chapterId)}</p>
+          ${c.evidence.source ? `<p class="source-row"><a href="${esc(c.evidence.source)}" target="_blank" rel="noopener">Consulter la source officielle ↗</a></p>` : ''}
+        </article>
+        <article class="court-deposition">
+          <p class="eyebrow">La déposition est-elle conforme à la pièce ?</p>
+          <div class="court-actions">
+            <button type="button" class="btn btn-primary" data-action="court-confirm" ${court.ruling ? 'disabled' : ''}>✓ Confirmer le dossier</button>
+          </div>
+          <p class="eyebrow court-object-title">⚡ Ou crier « Objection ! » sur le motif exact</p>
+          <div class="court-grounds">${grounds}</div>
+        </article>
+      </div>
     </div>`;
 }
 
@@ -907,8 +1013,13 @@ async function pollSync() {
       if (st.state === 'done' || st.state === 'error') {
         clearInterval(syncTimer);
         if (st.state === 'error') { toast('Échec de la mise à jour : ' + st.error); $('#sync-bar').hidden = true; return; }
-        const fresh = await import('./kb/kb-data.js?t=' + Date.now());
+        const stamp = Date.now();
+        const fresh = await import('./kb/kb-data.js?t=' + stamp);
+        const freshQcm = await import('./kb/qcm-auto.js?t=' + stamp);
+        const freshVideos = await import('./kb/videos-data.js?t=' + stamp);
         KB = fresh.KNOWLEDGE_BASE;
+        AUTO_QCM = freshQcm.AUTO_QUESTIONS;
+        VIDEO_INDEX = freshVideos.VIDEO_INDEX;
         composeCatalog();
         $('#sync-bar').hidden = true;
         updateSyncMeta({ sync: { updatedAt: st.updatedAt }, stats: st.stats, sources: st.stats?.sources });
