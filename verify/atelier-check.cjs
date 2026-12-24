@@ -111,6 +111,37 @@ function serve() {
   assert.ok((await page.textContent('#hud-order')).includes('Commande'));
   console.log('PASS 5 fr/zh optional toggle');
 
+  // 5b. 回归：错误后点「Recommencer」必须清空旧报错与系数，Allumer 立即可用
+  await page.click('[data-order="mgo"]');
+  await page.click('[data-coeff="0"]'); // 2 Mg + 1 O2 → 1 MgO，故意不配平
+  await page.click('#btn-ignite');
+  await page.waitForSelector('#feedback-panel:not([hidden])');
+  assert.ok((await page.textContent('#feedback-panel')).includes('2 Mg'), 'feedback should show attempted coefficients');
+  await page.click('#btn-reset');
+  assert.equal(await page.locator('#feedback-panel').isHidden(), true, 'reset must clear stale error panel');
+  assert.equal(await page.locator('#equation-bar .coeff-btn[data-coeff="0"]').textContent(), '1', 'reset must clear coefficients');
+  assert.equal(await page.locator('#equation-bar .coeff-btn.nudge').count(), 0, 'reset must clear nudge animation');
+  await page.click('[data-coeff="0"]');
+  await page.click('[data-coeff="2"]');
+  const target2 = Number((await page.textContent('#hud-order')).match(/(\d+)\s+mol/)[1]);
+  for (let i = 0; i < target2; i++) await page.click('[data-pour="0"]');
+  for (let i = 0; i < target2 / 2; i++) await page.click('[data-pour="1"]');
+  await page.click('#btn-ignite');
+  await page.waitForFunction(() => document.querySelector('#hud-order')?.textContent.includes('Commande 2/6'));
+  await page.waitForTimeout(600);
+  console.log('PASS 5b reset clears stale error + Allumer responsive');
+
+  // 5c. 三次失误卡死态 → 重置可恢复完整生命与可点火状态
+  const livesLeft = 3 - await page.locator('.rent-dot.lost').count();
+  for (let i = 0; i < livesLeft; i++) await page.click('#btn-ignite');
+  assert.equal(await page.locator('.rent-dot.lost').count(), 3, 'mistakes should exhaust lives');
+  assert.equal(await page.locator('#feedback-panel').isVisible(), true, 'bankrupt feedback visible');
+  await page.click('#btn-reset');
+  assert.equal(await page.locator('.rent-dot.lost').count(), 0, 'reset should restore lives');
+  assert.equal(await page.locator('#feedback-panel').isHidden(), true, 'reset should clear bankrupt feedback');
+  assert.ok((await page.textContent('#btn-ignite')).includes('Allumer'), 'ignite button should be active again');
+  console.log('PASS 5c bankrupt state recovery');
+
   // 6. 多分辨率无横向溢出 + 截图
   for (const [name, w, h] of [
     ['desktop', 1280, 900], ['tablet-landscape', 1024, 768],

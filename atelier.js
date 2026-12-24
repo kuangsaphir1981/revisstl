@@ -281,7 +281,9 @@
     const o = currentOrder();
     $('#reagents').innerHTML = o.left.map((t, i) => bottleHtml(t, i, false)).join('');
     $('#products').innerHTML = o.right.map((t, j) => bottleHtml(t, o.left.length + j, true)).join('');
-    $('#btn-ignite').innerHTML = `🔥 <span>${L().ignite}</span>`;
+    $('#btn-ignite').innerHTML = state.finished
+      ? `⟲ <span>${L().reset}</span>`
+      : `🔥 <span>${L().ignite}</span>`;
     $('#btn-stoke').textContent = L().stoke;
     $('#btn-reset').innerHTML = `⟲ <span>${L().reset}</span>`;
     $('#btn-sound').textContent = state.sound ? (state.lang === 'fr' ? '🔊 Son on' : '🔊 声音开') : (state.lang === 'fr' ? '🔇 Son off' : '🔇 声音关');
@@ -307,6 +309,12 @@
   function explainProduct() { toast(L().productHint); nudgeCoeffs(); }
 
   let lastFeedback = null;
+  function clearTransient() {
+    clearTimeout(toast._t);
+    $('#scene-toast').hidden = true;
+    document.querySelectorAll('#equation-bar .coeff-btn.nudge').forEach((b) => b.classList.remove('nudge'));
+    renderFeedback(null);
+  }
   function renderFeedback(res) {
     const panel = $('#feedback-panel');
     const o = currentOrder();
@@ -318,10 +326,11 @@
     const videoCards = videos.map((v) =>
       `<a class="video-link" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">▶ ${esc(v.title)} <small>· ${esc(v.channel || '')}</small></a>`
     ).join('');
+    const shown = res.attempt || o.balanced;
     panel.hidden = false;
     panel.innerHTML = `<div class="feedback-head">
         <span class="feedback-badge ${res.ok ? 'ok' : 'bad'}">${res.ok ? '✓ ' : '✕ '}${esc(res.title)}</span>
-        <span class="feedback-math">${esc(o.balanced.map((n, i) => {
+        <span class="feedback-math">${esc(shown.map((n, i) => {
           const sym = i < o.left.length ? o.left[i].sym : o.right[i - o.left.length].sym;
           const op = i === 0 ? '' : (i === o.left.length ? ' → ' : ' + ');
           return op + n + ' ' + sym;
@@ -348,10 +357,17 @@
     state.target = targetFor(o, state.round);
     state.heat = 100;
     state.finished = false;
-    clearTimeout(toast._t);
-    $('#scene-toast').hidden = true;
-    renderFeedback(null);
+    clearTransient();
     renderAll();
+  }
+
+  // 「Recommencer」必须是彻底清空：系数、投料、旧报错与卡死状态一并复位
+  function resetBench() {
+    if (state.finished) {
+      state.round = 1; state.coins = 0; state.lives = MAX_LIVES;
+      save();
+    }
+    resetRound();
   }
 
   function selectOrder(id) {
@@ -374,6 +390,7 @@
     const o = currentOrder();
     if (!Number.isInteger(i) || i < 0 || i >= o.left.length) return;
     state.input[i] = Math.min(9, state.input[i] + 1);
+    if (lastFeedback) renderFeedback(null);
     beep('pour');
     renderScales(); renderBench();
   }
@@ -384,6 +401,7 @@
     if (!Number.isInteger(i) || i < 0 || i >= n) return;
     const cur = state.coeffs[i] || 1;
     state.coeffs[i] = Math.max(1, Math.min(9, cur + (delta || 1)));
+    if (lastFeedback) renderFeedback(null);
     beep('pour');
     renderEquation(); renderBench();
   }
@@ -398,14 +416,23 @@
   function ignite() {
     const o = currentOrder();
     const u = L();
-    if (state.finished) return;
+    if (state.finished) { resetBench(); toast(u.newOrder); return; }
     if (!balancedOk(o, state.coeffs)) {
       state.lives = Math.max(0, state.lives - 1);
       beep('bad');
-      renderHud();
       nudgeCoeffs();
       toast(u.balanceTip);
-      renderFeedback({ ok: false, title: u.wrongBalance, nextLabel: u.retry });
+      const bankrupt = state.lives === 0;
+      if (bankrupt) {
+        state.round = 1; state.coins = 0;
+        save(); renderHud();
+        renderFeedback({ ok: false, title: u.wrongBalance, attempt: state.coeffs.slice(), nextLabel: u.again });
+        state.finished = true;
+        renderBench();
+        return;
+      }
+      renderHud();
+      renderFeedback({ ok: false, title: u.wrongBalance, attempt: state.coeffs.slice(), nextLabel: u.retry });
       return;
     }
     const b = o.balanced;
@@ -454,7 +481,7 @@
     if (state.lives === 0) {
       state.finished = true;
       state.round = 1; state.coins = 0;
-      save(); renderHud();
+      save(); renderHud(); renderBench();
     }
   }
 
@@ -510,7 +537,7 @@
     if (fb) { if (fb.dataset.fb === 'next') nextAfterFeedback(); return; }
     if (t.closest('#btn-ignite')) { ignite(); return; }
     if (t.closest('#btn-stoke')) { stoke(); return; }
-    if (t.closest('#btn-reset')) { state.input = currentOrder().left.map(() => 0); renderScales(); renderBench(); return; }
+    if (t.closest('#btn-reset')) { resetBench(); toast(L().newOrder); return; }
     if (t.closest('#btn-bubble-close')) { $('#npc-bubble').hidden = true; return; }
     if (t.closest('#btn-lang')) { toggleLang(); return; }
     if (t.closest('#btn-sound')) { toggleSound(); return; }
@@ -523,7 +550,7 @@
     }
     if (e.key === '1' || e.key === '2' || e.key === '3') { pour(Number(e.key) - 1); e.preventDefault(); }
     else if (e.key === 'Enter') { ignite(); e.preventDefault(); }
-    else if (e.key.toLowerCase() === 'r') { state.input = currentOrder().left.map(() => 0); renderScales(); renderBench(); }
+    else if (e.key.toLowerCase() === 'r') { resetBench(); toast(L().newOrder); }
   });
 
   // 首次进入：以化学与材料科学的《一个原子都不浪费》为默认体验，贴合 reaction 参照
