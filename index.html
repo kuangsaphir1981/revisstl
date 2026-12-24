@@ -20,6 +20,7 @@
       <nav class="tabs" aria-label="Navigation principale">
         <button type="button" class="tab" data-view="dashboard" aria-current="page">Tableau de bord</button>
         <button type="button" class="tab" data-view="quiz">QCM</button>
+        <button type="button" class="tab" data-view="court">⚖️ Procès</button>
         <button type="button" class="tab" data-view="mistakes">Mes erreurs <span class="tab-count" id="nav-mistake-count">0</span></button>
         <button type="button" class="tab" data-view="fiches">Fiches &amp; sources</button>
         <button type="button" class="tab" data-view="cards">Cartes mémoire</button>
@@ -46,6 +47,7 @@
             <button type="button" class="btn btn-primary" data-action="start-weak">Réviser mes faiblesses</button>
             <button type="button" class="btn btn-secondary" data-action="go-quiz">Choisir un QCM</button>
             <button type="button" class="btn btn-secondary" data-action="go-cards">Cartes mémoire</button>
+            <button type="button" class="btn btn-secondary" data-action="go-court">⚖️ Jouer au procès</button>
           </div>
           <div class="hero-sync"><button type="button" class="link-btn" data-action="sync">⚡ Actualiser la base (éduscol + Vive les SVT)</button><span class="sync-meta" id="sync-meta">Base locale · éduscol + Vive les SVT</span></div>
         </div>
@@ -80,6 +82,17 @@
       </div>
       <div id="quiz-setup" class="panel"></div>
       <div id="quiz-run" class="quiz-run" hidden aria-live="polite"></div>
+    </section>
+
+    <section id="view-court" class="view" hidden aria-labelledby="court-title">
+      <div class="section-head">
+        <div>
+          <h1 id="court-title">⚖️ Le Procès de la Biochimie</h1>
+          <p class="muted">L’accusation dépose une affirmation : confrontez-la à la pièce à conviction, puis validez le dossier ou criez « Objection ! » avec le bon motif.</p>
+        </div>
+      </div>
+      <div id="court-setup" class="panel"></div>
+      <div id="court-run" class="court-run" hidden aria-live="polite"></div>
     </section>
 
     <section id="view-mistakes" class="view" hidden aria-labelledby="mistakes-title">

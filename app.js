@@ -1,6 +1,7 @@
 import { CHAPTERS as BASE_CHAPTERS, QUESTIONS as BASE_QUESTIONS, FICHES as BASE_FICHES } from './data.js';
 import { STL_QUESTIONS } from './kb/stl-questions.js';
 import * as kbModule from './kb/kb-data.js';
+import { GROUNDS, PACES, COURT, buildCases, judgeCase, courtProgress } from './court.js';
 import {
   STORAGE_KEY, emptyState, normalizeState, applyAnswer, setMistakeMastered,
   removeMistake, toggleFicheReview, openMistakes, chapterStats, weakChapters,
@@ -119,6 +120,12 @@ let cardQueue = [];
 let pendingImport = null;
 let toastTimer = null;
 let syncTimer = null;
+let courtTimer = null;
+let court = null;
+let courtTrack = 'all';
+let courtPace = 'libre';
+let courtLimit = COURT.caseCount;
+let courtSeed = 2026;
 let online = false;
 
 function cardProgress() {
@@ -145,6 +152,7 @@ function updateNav() {
   $('#nav-mistake-count').textContent = String(openMistakes(state).length);
 }
 function setView(next) {
+  if (view === 'court' && next !== 'court') stopCourtTimer();
   view = next;
   $$('.tab').forEach((t) => {
     if (t.dataset.view === next) t.setAttribute('aria-current', 'page');
@@ -157,6 +165,7 @@ function render() {
   updateNav();
   if (view === 'dashboard') renderDashboard();
   else if (view === 'quiz') renderQuiz();
+  else if (view === 'court') renderCourt();
   else if (view === 'mistakes') renderMistakes();
   else if (view === 'fiches') renderFiches();
   else if (view === 'cards') renderCards();
@@ -471,8 +480,168 @@ function startFiltered(track = null, chapterId = null) {
   startSession(shuffled.slice(0, limit));
 }
 
+function stopCourtTimer() {
+  clearInterval(courtTimer);
+  courtTimer = null;
+}
+function startCourtTimer() {
+  stopCourtTimer();
+  const secs = PACES[court?.pace]?.seconds || 0;
+  if (!secs) return;
+  court.left = secs;
+  courtTimer = setInterval(() => {
+    if (!court || court.ruling || view !== 'court') { stopCourtTimer(); return; }
+    court.left -= 1;
+    const el = $('#court-clock');
+    if (el) el.textContent = `${Math.max(0, court.left)} s`;
+    if (court.left <= 0) {
+      stopCourtTimer();
+      decideCourt({ type: 'timeout' });
+    }
+  }, 1000);
+}
+
+function renderCourtSetup() {
+  $('#court-run').hidden = true;
+  $('#court-setup').hidden = false;
+  const tracks = TRACKS.map((t) => `<button type="button" class="chip ${courtTrack === t.id ? 'chip-active' : ''}" data-court-track="${t.id}">${esc(t.label)}</button>`).join('');
+  $('#court-setup').innerHTML = `
+    <h2>Ouvrir une audience</h2>
+    <p class="muted">À chaque dossier, l’accusation avance une affirmation. Vérifiez-la contre la pièce à conviction (extrait sourcé du programme), puis confirmez ou formulez une objection avec le motif exact.</p>
+    <div class="filter-row" role="group" aria-label="Choisir un parcours du procès">${tracks}</div>
+    <div class="setup-grid">
+      <label class="field">Cadence <select id="court-pace">${Object.entries(PACES).map(([k, v]) => `<option value="${k}" ${courtPace === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>
+      <label class="field">Nombre de dossiers <select id="court-limit">${[5, 8, 12].map((n) => `<option value="${n}" ${courtLimit === n ? 'selected' : ''}>${n} dossiers</option>`).join('')}</select></label>
+      <label class="field">Tirage (seed) <input id="court-seed" type="number" min="1" max="999999" value="${courtSeed}"></label>
+    </div>
+    <div class="setup-actions">
+      <button type="button" class="btn btn-primary" data-action="court-start">Ouvrir l’audience →</button>
+    </div>
+    <p class="muted">Objection juste : +${COURT.gain} jury · erreur ou fausse objection : −${COURT.loss} jury et 1 avertissement. Objectif : ${COURT.target} points de jury avant ${COURT.warnings} avertissements. Chaque décision alimente vos « Mes erreurs ».</p>`;
+}
+
+function startCourt(seed = courtSeed) {
+  stopCourtTimer();
+  courtSeed = Number(seed) || 2026;
+  court = {
+    seed: courtSeed,
+    track: courtTrack,
+    pace: courtPace,
+    cases: buildCases(ALL_QUESTIONS, ALL_CHAPTERS, ALL_FICHES, { seed: courtSeed, track: courtTrack, limit: courtLimit }),
+    index: 0,
+    decisions: [],
+    ruling: false,
+    left: PACES[courtPace]?.seconds || 0,
+  };
+  renderCourt();
+  startCourtTimer();
+}
+
+function decideCourt(decision) {
+  if (!court || court.ruling) return;
+  stopCourtTimer();
+  const c = court.cases[court.index];
+  const result = judgeCase(c, decision);
+  state = applyAnswer(state, c.question, result.chosenIndex);
+  save();
+  court.decisions[court.index] = { ...result, decision };
+  court.ruling = true;
+  renderCourt();
+}
+
+function renderCourt() {
+  if (!court) { renderCourtSetup(); return; }
+  const prog = courtProgress(court.cases, court.decisions);
+  if (prog.finished && !court.ruling) { renderCourtSummary(prog); return; }
+  renderCourtRun(prog);
+}
+
+function renderCourtRun(prog) {
+  $('#court-setup').hidden = true;
+  $('#court-run').hidden = false;
+  const c = court.cases[court.index];
+  const q = c.question;
+  const ch = chapterById(q.chapterId);
+  const ruling = court.ruling ? court.decisions[court.index] : null;
+  const clock = PACES[court.pace]?.seconds ? `<span class="court-clock" id="court-clock">${Math.max(0, court.left)} s</span>` : '';
+  const grounds = GROUNDS.map((g) => `<button type="button" class="court-ground" data-action="court-object" data-ground="${g.id}" ${court.ruling ? 'disabled' : ''}><strong>Objection : ${esc(g.label)}</strong><span>${esc(g.hint)}</span></button>`).join('');
+
+  $('#court-run').innerHTML = `
+    <div class="court-bar">
+      <div class="court-bar-id"><span class="badge badge-track">Dossier ${c.no} / ${court.cases.length}</span> ${chapterBadge(q.chapterId)} <span>${esc(trackLabel(trackOf(ch || { id: q.chapterId })))}</span></div>
+      <div class="court-meters">
+        <span class="court-jury">Jury <strong>${prog.jury}</strong> / ${COURT.target}</span>
+        <div class="bar ${prog.jury < COURT.target ? 'mid' : ''}" aria-hidden="true"><span style="width:${Math.min(100, Math.round(prog.jury / 100 * 100))}%"></span></div>
+        <span class="court-warnings">Avertissements : ${'●'.repeat(prog.warnings)}${'○'.repeat(COURT.warnings - prog.warnings)}</span>
+        ${clock}
+      </div>
+    </div>
+    ${ruling ? `<div class="court-verdict ${ruling.correct ? 'good' : 'bad'}" role="status">
+      <h3>${ruling.correct ? '✓ ' : '✗ '}${esc(ruling.verdict)}</h3>
+      <p><strong>${esc(ruling.reason)}</strong></p>
+      <p>${esc(q.explanation)}</p>
+      <p class="muted">Bonne réponse : <strong>${esc(q.options[q.answer])}</strong> · Motif attendu pour une objection : <strong>${esc(GROUNDS.find((g) => g.id === ruling.goodGround)?.label || ruling.goodGround)}</strong></p>
+      <p class="muted">${ruling.correct ? 'Dossier favorable au jury.' : 'Enregistrée dans Mes erreurs · la séance ciblée se met à jour.'}</p>
+      <button type="button" class="btn btn-secondary" data-action="court-next">${prog.finished ? 'Lire le verdict final →' : 'Dossier suivant →'}</button>
+    </div>` : ''}
+    <div class="court-grid">
+      <article class="court-evidence">
+        <p class="eyebrow">Pièce à conviction · ${esc(c.evidence.origin === 'eduscol' ? 'éduscol' : 'Vive les SVT')}</p>
+        <h2>${esc(c.evidence.title)}</h2>
+        <p>${esc(c.evidence.text)}</p>
+        <p class="muted">${esc(ch?.title || q.chapterId)}</p>
+        ${c.evidence.source ? `<p class="source-row"><a href="${esc(c.evidence.source)}" target="_blank" rel="noopener">Consulter la source officielle ↗</a></p>` : ''}
+      </article>
+      <article class="court-deposition">
+        <p class="eyebrow">Déposition de l’accusation</p>
+        <p class="court-question">${esc(q.prompt)}</p>
+        <blockquote>« ${esc(q.options[c.assertedIndex])} »</blockquote>
+        <p class="muted">La déposition est-elle conforme à la pièce à conviction ?</p>
+        <div class="court-actions">
+          <button type="button" class="btn btn-primary" data-action="court-confirm" ${court.ruling ? 'disabled' : ''}>✓ Confirmer le dossier</button>
+        </div>
+        <p class="eyebrow court-object-title">Ou crier « Objection ! » sur le motif exact</p>
+        <div class="court-grounds">${grounds}</div>
+      </article>
+    </div>`;
+}
+
+function renderCourtSummary(prog) {
+  $('#court-setup').hidden = true;
+  $('#court-run').hidden = false;
+  $('#court-run').innerHTML = `
+    <div class="court-summary ${prog.won ? 'good' : 'bad'}">
+      <p class="eyebrow">Verdict du jury · tirage ${court.seed}</p>
+      <h2>${prog.won ? '⚖️ Verdict rendu : maîtrise confirmée !' : '⚖️ Audience ajournée : revoyez les pièces'}</h2>
+      <div class="hero-ring"><strong>${prog.jury}</strong><span>points de jury / ${COURT.target} requis</span></div>
+      <div class="bar ${prog.won ? '' : 'low'}" aria-hidden="true"><span style="width:${Math.min(100, prog.jury)}%"></span></div>
+      <div class="stats-grid">
+        <div class="stat-tile"><div class="stat-label">Dossiers gagnés</div><div class="stat-value">${prog.correct} / ${prog.total}</div></div>
+        <div class="stat-tile"><div class="stat-label">Avertissements restants</div><div class="stat-value ${prog.warnings ? 'good' : 'bad'}">${prog.warnings} / ${COURT.warnings}</div></div>
+        <div class="stat-tile"><div class="stat-label">Meilleure série</div><div class="stat-value">${prog.bestStreak}</div></div>
+        <div class="stat-tile"><div class="stat-label">Erreurs ouvertes</div><div class="stat-value">${openMistakes(state).length}</div></div>
+      </div>
+      <div class="setup-actions">
+        <button type="button" class="btn btn-primary" data-action="court-start">Rejouer ce tirage</button>
+        <button type="button" class="btn btn-secondary" data-action="court-new">Nouveau tirage</button>
+        <button type="button" class="btn btn-ghost" data-action="go-mistakes">Voir Mes erreurs</button>
+      </div>
+    </div>`;
+}
+
 function handleAction(action, el) {
   if (action === 'go-quiz') { session = null; setView('quiz'); }
+  else if (action === 'go-court') { setView('court'); }
+  else if (action === 'court-start') startCourt(courtSeed);
+  else if (action === 'court-new') startCourt((courtSeed * 7 + 13) % 999999 || 2027);
+  else if (action === 'court-confirm') decideCourt({ type: 'confirm' });
+  else if (action === 'court-object') decideCourt({ type: 'object', groundId: el.dataset.ground });
+  else if (action === 'court-next') {
+    court.ruling = false;
+    if (court.index + 1 < court.cases.length) court.index += 1;
+    if (!courtProgress(court.cases, court.decisions).finished) startCourtTimer();
+    renderCourt();
+  }
   else if (action === 'go-mistakes') { session = null; setView('mistakes'); }
   else if (action === 'go-cards') { cardIndex = 0; cardQueue = []; setView('cards'); }
   else if (action === 'go-fiches') {
@@ -547,7 +716,7 @@ function handleAction(action, el) {
   else if (action === 'reset') $('#confirm-dialog').showModal();
   else if (action === 'cancel-reset') $('#confirm-dialog').close();
   else if (action === 'confirm-reset') {
-    state = emptyState(); saveCardProgress({}); save(); session = null; $('#confirm-dialog').close(); render();
+    state = emptyState(); saveCardProgress({}); save(); session = null; stopCourtTimer(); court = null; $('#confirm-dialog').close(); render();
     toast('Progression réinitialisée.');
   } else if (action === 'cancel-import') $('#import-dialog').close();
   else if (action === 'confirm-import' && pendingImport) {
@@ -592,10 +761,19 @@ document.addEventListener('click', (e) => {
     $$('[data-card-track]').forEach((x) => x.classList.toggle('chip-active', x === ct));
     renderCards(); return;
   }
+  const crt = e.target.closest('[data-court-track]');
+  if (crt) {
+    courtTrack = crt.dataset.courtTrack;
+    $$('[data-court-track]').forEach((x) => x.classList.toggle('chip-active', x === crt));
+    renderCourtSetup(); return;
+  }
 });
 
 document.addEventListener('change', (e) => {
   if (e.target.id === 'quiz-chapter') { state = { ...state, prefs: { ...state.prefs, chapterId: e.target.value } }; save(); renderQuiz(); }
+  else if (e.target.id === 'court-pace') { courtPace = e.target.value; }
+  else if (e.target.id === 'court-limit') { courtLimit = Number(e.target.value) || COURT.caseCount; }
+  else if (e.target.id === 'court-seed') { courtSeed = Number(e.target.value) || 2026; }
 });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'fiche-search') { ficheQuery = e.target.value; ficheLimit = 48; renderFiches(); }

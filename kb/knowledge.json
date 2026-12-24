@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T15:22:05+00:00",
+ "generatedAt": "2026-12-24T15:57:31+00:00",
  "sources": [
   {
    "title": "Programme officiel de biochimie-biologie-biotechnologies de terminale STL",
@@ -326,15 +326,6 @@
    "type": "html"
   },
   {
-   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "url": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
-   "local": "kb/sources/vivelessvt/fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf.pdf",
-   "group": "vivelessvt",
-   "origin": "vivelessvt",
-   "track": "svt-web",
-   "type": "pdf"
-  },
-  {
    "title": "ambiance thermique ambiance thermique",
    "url": "https://www.vivelessvt.com/wp-content/uploads/2022/01/diaporama-echanges-thermiques.pdf",
    "local": "kb/sources/vivelessvt/fiche-diaporama-echanges-thermiques-pdf.pdf",
@@ -344,9 +335,9 @@
    "type": "pdf"
   },
   {
-   "title": "l Qu’est-ce que la maladie de Lyme ?",
-   "url": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "local": "kb/sources/vivelessvt/fiche-lyme-frfrpub12159-pdf.pdf",
+   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+   "url": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
+   "local": "kb/sources/vivelessvt/fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf.pdf",
    "group": "vivelessvt",
    "origin": "vivelessvt",
    "track": "svt-web",
@@ -365,6 +356,15 @@
    "title": "Bulletin officiel n° 25 du 22 juin 2023",
    "url": "https://www.vivelessvt.com/wp-content/uploads/2020/09/Enseignement-scientifique-Terminale-BO-2023.pdf",
    "local": "kb/sources/vivelessvt/fiche-enseignement-scientifique-terminale-bo-2023-pdf.pdf",
+   "group": "vivelessvt",
+   "origin": "vivelessvt",
+   "track": "svt-web",
+   "type": "pdf"
+  },
+  {
+   "title": "l Qu’est-ce que la maladie de Lyme ?",
+   "url": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "local": "kb/sources/vivelessvt/fiche-lyme-frfrpub12159-pdf.pdf",
    "group": "vivelessvt",
    "origin": "vivelessvt",
    "track": "svt-web",
@@ -1157,14 +1157,6 @@
    "source": "https://www.vivelessvt.com/lycee/la-biodiversite-resultat-et-etape-de-l’evolution/"
   },
   {
-   "id": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
-   "subject": "svt",
-   "track": "svt-web",
-   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "subtitle": "Document Vive les SVT",
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf"
-  },
-  {
    "id": "pdf-fiche-diaporama-echanges-thermiques-pdf",
    "subject": "svt",
    "track": "svt-web",
@@ -1173,12 +1165,12 @@
    "source": "https://www.vivelessvt.com/wp-content/uploads/2022/01/diaporama-echanges-thermiques.pdf"
   },
   {
-   "id": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "id": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
    "subject": "svt",
    "track": "svt-web",
-   "title": "l Qu’est-ce que la maladie de Lyme ?",
+   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
    "subtitle": "Document Vive les SVT",
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf"
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf"
   },
   {
    "id": "pdf-fiche-programme-d-e2-80-99enseignement-scientifique-de-termi",
@@ -1195,6 +1187,14 @@
    "title": "Bulletin officiel n° 25 du 22 juin 2023",
    "subtitle": "Document Vive les SVT",
    "source": "https://www.vivelessvt.com/wp-content/uploads/2020/09/Enseignement-scientifique-Terminale-BO-2023.pdf"
+  },
+  {
+   "id": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "subject": "svt",
+   "track": "svt-web",
+   "title": "l Qu’est-ce que la maladie de Lyme ?",
+   "subtitle": "Document Vive les SVT",
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf"
   }
  ],
  "fiches": [
@@ -5610,76 +5610,6 @@
    "origin": "vivelessvt"
   },
   {
-   "id": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-1",
-   "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
-   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "summary": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "points": [
-    "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-    "Programme de sciences de la vie et de la Terre de terminale",
-    "Les objectifs de l’enseignement des SVT au lycée"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
-   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-2",
-   "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
-   "title": "Liens avec les autres disciplines scientifiques",
-   "summary": "Liens avec les autres disciplines scientifiques",
-   "points": [
-    "Liens avec les autres disciplines scientifiques",
-    "Enseignement de spécialité de SVT et épreuve orale terminale",
-    "La Terre, la vie et l’organisation du vivant"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
-   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-3",
-   "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
-   "title": "Enjeux planétaires contemporains",
-   "summary": "Enjeux planétaires contemporains",
-   "points": [
-    "Enjeux planétaires contemporains",
-    "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-    "Les objectifs de l’enseignement des sciences de la vie et de la Terre au"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
-   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-4",
-   "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
-   "title": "L’enseignement des sciences de la vie et de la Terre (SVT) au lycée vise à dispe",
-   "summary": "L’enseignement des sciences de la vie et de la Terre (SVT) au lycée vise à dispenser une",
-   "points": [
-    "L’enseignement des sciences de la vie et de la Terre (SVT) au lycée vise à dispenser une",
-    "formation scientifique solide préparant à l’enseignement supérieur. Dans le prolongement du",
-    "collège, il poursuit la formation civique des élèves. À partir de bases générales établies en"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
-   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "origin": "vivelessvt-pdf"
-  },
-  {
-   "id": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-5",
-   "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
-   "title": "seconde, les enseignements de spécialité des classes de première et terminale co",
-   "summary": "seconde, les enseignements de spécialité des classes de première et terminale conduisent à",
-   "points": [
-    "seconde, les enseignements de spécialité des classes de première et terminale conduisent à",
-    "des approfondissements, à des approches complémentaires et à des généralisations ainsi",
-    "qu’à une pratique de méthodes et de raisonnements scientifiques plus aboutis. Discipline en"
-   ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
-   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
-   "origin": "vivelessvt-pdf"
-  },
-  {
    "id": "k-pdf-fiche-diaporama-echanges-thermiques-pdf-1",
    "chapterId": "pdf-fiche-diaporama-echanges-thermiques-pdf",
    "title": "ambiance thermique ambiance thermique",
@@ -5750,73 +5680,73 @@
    "origin": "vivelessvt-pdf"
   },
   {
-   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-1",
-   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
-   "title": "l Qu’est-ce que la maladie de Lyme ?",
-   "summary": "l Qu’est-ce que la maladie de Lyme ?",
+   "id": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-1",
+   "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
+   "title": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+   "summary": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
    "points": [
-    "l Qu’est-ce que la maladie de Lyme ?",
-    "La maladie de Lyme est une maladie infectieuse due à une bactérie (Borrelia, dont il existe",
-    "plusieurs espèces) transmise à l’homme par l’intermédiaire d’une piqûre de tique."
+    "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+    "Programme de sciences de la vie et de la Terre de terminale",
+    "Les objectifs de l’enseignement des SVT au lycée"
    ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
+   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
    "origin": "vivelessvt-pdf"
   },
   {
-   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-2",
-   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
-   "title": "Cette maladie peut toucher plusieurs organes, principalement la peau, les articu",
-   "summary": "Cette maladie peut toucher plusieurs organes, principalement la peau, les articulations et",
+   "id": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-2",
+   "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
+   "title": "Liens avec les autres disciplines scientifiques",
+   "summary": "Liens avec les autres disciplines scientifiques",
    "points": [
-    "Cette maladie peut toucher plusieurs organes, principalement la peau, les articulations et",
-    "Bien que déjà observée depuis de très nombreuses années en Europe, cette maladie a été",
-    "décrite en 1975 suite à de nombreux cas d’arthrite (inflammation des articulations) chez"
+    "Liens avec les autres disciplines scientifiques",
+    "Enseignement de spécialité de SVT et épreuve orale terminale",
+    "La Terre, la vie et l’organisation du vivant"
    ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
+   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
    "origin": "vivelessvt-pdf"
   },
   {
-   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-3",
-   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
-   "title": "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
-   "summary": "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
+   "id": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-3",
+   "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
+   "title": "Enjeux planétaires contemporains",
+   "summary": "Enjeux planétaires contemporains",
    "points": [
-    "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
-    "l Combien de personnes sont atteintes de la maladie ?",
-    "La prévalence (nombre de personnes atteintes dans une population donnée) et l’incidence"
+    "Enjeux planétaires contemporains",
+    "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
+    "Les objectifs de l’enseignement des sciences de la vie et de la Terre au"
    ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
+   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
    "origin": "vivelessvt-pdf"
   },
   {
-   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-4",
-   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
-   "title": "(nombre de nouveaux cas par an dans une population donnée) sont différentes suiv",
-   "summary": "(nombre de nouveaux cas par an dans une population donnée) sont différentes suivant",
+   "id": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-4",
+   "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
+   "title": "L’enseignement des sciences de la vie et de la Terre (SVT) au lycée vise à dispe",
+   "summary": "L’enseignement des sciences de la vie et de la Terre (SVT) au lycée vise à dispenser une",
    "points": [
-    "(nombre de nouveaux cas par an dans une population donnée) sont différentes suivant",
-    "les régions du monde. Aux Etats-Unis, la prévalence se situe entre 1 personne atteinte sur",
-    "En France, l’incidence est mal connue et varie d’une région à l’autre. L’incidence moyenne"
+    "L’enseignement des sciences de la vie et de la Terre (SVT) au lycée vise à dispenser une",
+    "formation scientifique solide préparant à l’enseignement supérieur. Dans le prolongement du",
+    "collège, il poursuit la formation civique des élèves. À partir de bases générales établies en"
    ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
+   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
    "origin": "vivelessvt-pdf"
   },
   {
-   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-5",
-   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
-   "title": "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
-   "summary": "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
+   "id": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-5",
+   "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
+   "title": "seconde, les enseignements de spécialité des classes de première et terminale co",
+   "summary": "seconde, les enseignements de spécialité des classes de première et terminale conduisent à",
    "points": [
-    "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
-    "Il semblerait toutefois que de nombreux cas ne soient pas diagnostiqués.",
-    "l Qui peut en être atteint ? Est-elle présente partout en"
+    "seconde, les enseignements de spécialité des classes de première et terminale conduisent à",
+    "des approfondissements, à des approches complémentaires et à des généralisations ainsi",
+    "qu’à une pratique de méthodes et de raisonnements scientifiques plus aboutis. Discipline en"
    ],
-   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
-   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
+   "sourceTitle": "© Ministère de l'Éducation nationale et de la Jeunesse > www.education.gouv.fr",
    "origin": "vivelessvt-pdf"
   },
   {
@@ -5957,6 +5887,76 @@
    ],
    "source": "https://www.vivelessvt.com/wp-content/uploads/2020/09/Enseignement-scientifique-Terminale-BO-2023.pdf",
    "sourceTitle": "Bulletin officiel n° 25 du 22 juin 2023",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-1",
+   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "title": "l Qu’est-ce que la maladie de Lyme ?",
+   "summary": "l Qu’est-ce que la maladie de Lyme ?",
+   "points": [
+    "l Qu’est-ce que la maladie de Lyme ?",
+    "La maladie de Lyme est une maladie infectieuse due à une bactérie (Borrelia, dont il existe",
+    "plusieurs espèces) transmise à l’homme par l’intermédiaire d’une piqûre de tique."
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-2",
+   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "title": "Cette maladie peut toucher plusieurs organes, principalement la peau, les articu",
+   "summary": "Cette maladie peut toucher plusieurs organes, principalement la peau, les articulations et",
+   "points": [
+    "Cette maladie peut toucher plusieurs organes, principalement la peau, les articulations et",
+    "Bien que déjà observée depuis de très nombreuses années en Europe, cette maladie a été",
+    "décrite en 1975 suite à de nombreux cas d’arthrite (inflammation des articulations) chez"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-3",
+   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "title": "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
+   "summary": "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
+   "points": [
+    "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
+    "l Combien de personnes sont atteintes de la maladie ?",
+    "La prévalence (nombre de personnes atteintes dans une population donnée) et l’incidence"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-4",
+   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "title": "(nombre de nouveaux cas par an dans une population donnée) sont différentes suiv",
+   "summary": "(nombre de nouveaux cas par an dans une population donnée) sont différentes suivant",
+   "points": [
+    "(nombre de nouveaux cas par an dans une population donnée) sont différentes suivant",
+    "les régions du monde. Aux Etats-Unis, la prévalence se situe entre 1 personne atteinte sur",
+    "En France, l’incidence est mal connue et varie d’une région à l’autre. L’incidence moyenne"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
+   "origin": "vivelessvt-pdf"
+  },
+  {
+   "id": "k-pdf-fiche-lyme-frfrpub12159-pdf-5",
+   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
+   "title": "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
+   "summary": "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
+   "points": [
+    "serait de l’ordre de 1 nouveau cas et pour 6 000 habitants par an.",
+    "Il semblerait toutefois que de nombreux cas ne soient pas diagnostiqués.",
+    "l Qui peut en être atteint ? Est-elle présente partout en"
+   ],
+   "source": "https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
+   "sourceTitle": "l Qu’est-ce que la maladie de Lyme ?",
    "origin": "vivelessvt-pdf"
   }
  ],

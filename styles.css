@@ -289,3 +289,42 @@ h3 { font-size: 1rem; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { flex: 1 1 auto; width: 100%; min-width: 0; }
 }
+
+/* --- Le Procès de la Biochimie (Game-Anything courtroom-reaction) --- */
+.court-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 14px; }
+.court-bar-id { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 650; }
+.court-meters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.86rem; }
+.court-meters .bar { width: 110px; }
+.court-jury strong { color: var(--primary); font-size: 1.05rem; }
+.court-warnings { color: var(--accent); letter-spacing: 1px; }
+.court-clock { min-width: 48px; padding: 4px 9px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); font-weight: 750; text-align: center; }
+.court-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+.court-evidence, .court-deposition { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+.court-evidence { border-top: 4px solid var(--primary); }
+.court-deposition { border-top: 4px solid var(--accent); }
+.court-evidence h2 { font-size: 1.12rem; margin: 8px 0 10px; }
+.court-evidence p { font-size: 0.94rem; line-height: 1.55; overflow-wrap: anywhere; }
+.court-evidence .source-row a { display: inline-flex; align-items: center; min-height: 44px; }
+.court-question { font-size: 0.96rem; font-weight: 650; color: var(--muted); margin: 8px 0; }
+.court-deposition blockquote { margin: 12px 0; padding: 14px 16px; border-left: 4px solid var(--accent); background: var(--surface-2); border-radius: 10px; font-size: 1.12rem; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
+.court-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
+.court-actions .btn { flex: 1 1 180px; }
+.court-object-title { margin: 0 0 10px; }
+.court-grounds { display: grid; gap: 8px; }
+.court-ground { display: grid; gap: 3px; text-align: left; min-height: 52px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.court-ground:hover:not(:disabled) { border-color: var(--accent); background: var(--warn-bg); }
+.court-ground strong { font-size: 0.9rem; color: var(--accent); }
+.court-ground span { font-size: 0.8rem; color: var(--muted); }
+.court-ground:disabled, .court-actions .btn:disabled { opacity: 0.55; cursor: default; }
+.court-verdict { margin-bottom: 16px; padding: 18px 20px; border-radius: var(--radius); border: 1px solid var(--border); border-left: 5px solid var(--good); background: var(--good-bg); }
+.court-verdict.bad { border-left-color: var(--bad); background: var(--bad-bg); }
+.court-verdict h3 { margin: 0 0 8px; font-size: 1.08rem; }
+.court-verdict p { font-size: 0.92rem; line-height: 1.5; margin: 6px 0; overflow-wrap: anywhere; }
+.court-verdict .btn { margin-top: 10px; }
+.court-summary { padding: 26px; background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--good); border-radius: var(--radius); }
+.court-summary.bad { border-top-color: var(--bad); }
+.court-summary h2 { margin: 8px 0 14px; }
+.court-summary .stats-grid { margin: 18px 0; }
+@media (max-width: 900px) {
+  .court-grid { grid-template-columns: 1fr; }
+}
