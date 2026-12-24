@@ -1,54 +1,64 @@
-# RévisBioChim
+# RévisSTL — Biochimie · Biologie · Biotechnologies (Terminale STL)
 
-Application de révision en français pour les lycéens de **Terminale SVT & Chimie** : QCM corrigés, carnet d’erreurs automatique et carte des lacunes par chapitre.
+Application de révision en français pour la **série STL (Sciences et Technologies de Laboratoire)**, spécialité **Biochimie-biologie-biotechnologies** : QCM corrigés, cartes mémoire, fiches issues des programmes officiels, carnet d’erreurs et carte des lacunes. Une base de connaissances locale peut être complétée **en un clic** depuis les sources autorisées, et enrichie avec vos propres notes. Licence MIT.
 
-## Démarrer
+## Démarrer en 1 clic (Windows)
 
-Aucune installation, aucun compte, aucun service en ligne.
+Double-cliquez sur **`一键启动.bat`**. Le serveur local démarre et le navigateur s’ouvre automatiquement sur **http://127.0.0.1:4173**. Laissez la fenêtre ouverte pendant la révision.
+
+Sans le fichier .bat :
 
 ```bash
-python -m http.server 4173
+node server.mjs
 ```
 
-Ouvrez ensuite **http://127.0.0.1:4173**.
-
-> Le programme utilise des modules JavaScript natifs : il doit être ouvert via ce serveur local, pas en double-cliquant sur `index.html` (`file://` bloque les modules).
+> **Ne double-cliquez pas sur `index.html`** : les modules ES sont bloqués en `file://`, et le bouton « 1 clic » a besoin du serveur local.
 
 ## Par où commencer
 
-1. **Tableau de bord** → cliquez sur « Réviser mes faiblesses » pour une première séance de 10 questions.
-2. **QCM** → filtrez par matière (SVT / Chimie), par chapitre et par nombre de questions, ou refaites uniquement vos erreurs ouvertes.
-3. **Mes erreurs** → chaque réponse fausse y est enregistrée avec votre choix, la bonne réponse, l’explication et le nombre de tentatives. Marquez-la « Maîtrisée » après l’avoir retravaillée.
-4. **Fiches** → 18 fiches de cours recherchables par mot-clé, marquables « À revoir » ; ces marqueurs apparaissent dans le tableau de bord.
+1. **Tableau de bord** → « Réviser mes faiblesses » lance une séance ciblée sur vos modules faibles et erreurs ouvertes.
+2. **QCM** → filtrez par parcours (STL · S Concepts, STL · T Labo, STL · L Projet & risques, 1re STL, Vive les SVT, Tronc commun), par module et par nombre de questions.
+3. **Cartes mémoire** → définitions et notions clés ; « À revoir » marque la fiche correspondante dans le tableau de bord.
+4. **Fiches & sources** → fiches recherchables, avec lien vers la source officielle ou le cours d’origine.
+5. **Ma base** → bouton « ⚡ 1 clic : actualiser », ajout/suppression de notes personnelles, consultation des PDF téléchargés.
 
 Pendant un QCM, les touches **1 à 4** permettent de répondre au clavier.
 
-## Contenu
+## Contenu réel (pas de coquille vide)
 
-- **12 chapitres** : 6 SVT (ADN, expression génétique, métabolisme, immunité, système nerveux, évolution) et 6 Chimie (structure, cinétique, équilibres, acides-bases, redox, organique).
-- **36 questions à choix multiples**, toutes corrigées et expliquées, de niveau facile à difficile.
-- **18 fiches de révision** avec les définitions et relations clés du programme.
+| Élément | Contenu |
+|---|---|
+| Sources | `eduscol.education.gouv.fr` (programmes officiels STL Première/Terminale, sujets specimens, glossaire) + `www.vivelessvt.com` (cours de SVT, fiches PDF) |
+| Modules | 100+ modules : S1–S4, T1–T10, L1–L3 (Terminale BBB), M01–M08 (1re STL), cours SVT, tronc commun |
+| QCM | 100+ questions corrigées et expliquées, alignées sur le programme officiel |
+| Fiches | 300+ fiches de notions avec attribution de source |
+| Cartes mémoire | 300+ cartes générées depuis les définitions et notions extraites |
+| Hors ligne | Programmes PDF et cours HTML conservés dans `kb/sources/` ; l’application fonctionne sans internet une fois la base générée |
+
+**Mise à jour automatique** : `POST /api/sync` lance `kb/sync.py`, qui télécharge/actualise uniquement les sources autorisées (allowlist), extrait les modules et notions, déduplique, puis régénère `kb/knowledge.json` et `kb/kb-data.js` sans recharger la page. Une note personnelle ajoutée dans l’onglet « Ma base » est intégrée de la même façon.
 
 ## Vos données
 
-Tout est conservé dans le `localStorage` de ce navigateur (`revisbiochim.v1`), uniquement sur cet appareil. Aucune donnée n’est envoyée ailleurs.
+Progression dans le `localStorage` (`revisbiochim.v1`), notes personnelles et catalogue dans `kb/`. Aucun compte, aucun envoi vers un service tiers.
 
-- **Exporter (JSON)** : télécharge `revisbiochim-progression.json` pour sauvegarder ou transférer votre progression.
-- **Importer (JSON)** : restaure un fichier exporté précédemment.
-- **Réinitialiser** : efface la progression après confirmation.
+- **Exporter (JSON)** / **Importer (JSON)** : sauvegarde et restauration de la progression.
+- **Réinitialiser** : efface la progression après confirmation (ne supprime pas la base de connaissances).
 
 ## Structure
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Interface et vues |
-| `styles.css` | Mise en page responsive (téléphone et ordinateur) |
-| `data.js` | Chapitres, questions et fiches du programme |
-| `logic.js` | Fonctions pures : réponses, erreurs, maîtrise, séances, import/export |
-| `app.js` | État, rendu et interactions |
+| `index.html`, `styles.css` | Interface responsive (téléphone et ordinateur) |
+| `data.js`, `logic.js` | Tronc commun SVT/Chimie + fonctions pures de score/erreurs (vérifiées par `verify/check.mjs`) |
+| `kb/stl-questions.js` | QCM ciblés Terminale STL (programme officiel) |
+| `kb/sync.py` | Collecte et extraction allowlist → `kb/knowledge.json` + `kb/kb-data.js` |
+| `kb/kb-data.js` | Catalogue généré (modules, fiches, cartes, sources) |
+| `server.mjs` | Serveur local zéro-dépendance + API `/api/sync`, `/api/personal`, `/api/status` |
+| `一键启动.bat` | Lancement Windows en un double-clic |
 
 ## Vérification rapide
 
 ```bash
-node --check app.js && node --check logic.js && node --check data.js
+node --check app.js && node --check server.mjs && node verify/check.mjs
+python kb/sync.py
 ```

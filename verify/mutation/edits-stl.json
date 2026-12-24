@@ -1,0 +1,8 @@
+[
+  {
+    "file": "kb/kb-data.js",
+    "find": "\"downloadedFiles\":15",
+    "replace": "\"downloadedFiles\":1",
+    "why": "Simulate a truncated allowlist sync that failed to cache the official PDFs"
+  }
+]

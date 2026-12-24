@@ -21,6 +21,20 @@ check('state: fresh device is empty and normalized', () => {
   assert.deepEqual(s.mistakes, {});
   assert.deepEqual(normalizeState(null), s);
   assert.deepEqual(normalizeState({ answers: 'bad', mistakes: 5 }), s);
+  const dirty = normalizeState({
+    answers: [{ questionId: 'q', chapterId: 'c', choiceIndex: -1, correct: true }, null, { questionId: 'q2', chapterId: 'c', choiceIndex: 0, correct: false }],
+    mistakes: { q: { questionId: 'q', chapterId: 'c', status: 'weird', attempts: 0, chosenIndex: -2 }, bad: null },
+    ficheReview: { f1: true, f2: false },
+    prefs: { subject: 'other', chapterId: 7 },
+  });
+  assert.equal(dirty.answers.length, 1);
+  assert.equal(dirty.answers[0].questionId, 'q2');
+  assert.equal(dirty.mistakes.q.status, 'open');
+  assert.equal(dirty.mistakes.q.attempts, 1);
+  assert.equal(dirty.mistakes.q.chosenIndex, 0);
+  assert.equal(dirty.mistakes.bad, undefined);
+  assert.deepEqual(dirty.ficheReview, { f1: true });
+  assert.deepEqual(dirty.prefs, { subject: 'all', chapterId: 'all' });
 });
 
 check('precondition: invalid choiceIndex is refused with an error', () => {
@@ -88,6 +102,16 @@ check('liveness: weak and mistake sessions are built from real gaps', () => {
   assert.equal(svt.length, 5);
   assert.ok(svt.every((q) => CHAPTERS.find((c) => c.id === q.chapterId)?.subject === 'svt'));
   assert.ok(weakChapters(s, CHAPTERS, QUESTIONS).length === CHAPTERS.length);
+  const ranked = weakChapters(s, CHAPTERS, QUESTIONS);
+  assert.ok(ranked[0].stats.attempts > 0);
+  assert.ok(ranked[0].stats.rate < ranked[ranked.length - 1].stats.rate || ranked[ranked.length - 1].stats.attempts === 0);
+  const chi = buildSession(s, QUESTIONS, CHAPTERS, { mode: 'all', subject: 'chimie', limit: 4 });
+  assert.equal(chi.length, 4);
+  assert.ok(chi.every((q) => CHAPTERS.find((c) => c.id === q.chapterId)?.subject === 'chimie'));
+  const oneChapter = buildSession(s, QUESTIONS, CHAPTERS, { mode: 'all', chapterId: 'chi-redox', limit: 30 });
+  assert.equal(oneChapter.length, 3);
+  assert.ok(oneChapter.every((q) => q.chapterId === 'chi-redox'));
+  assert.equal(buildSession(s, QUESTIONS, CHAPTERS, {}).length, 10);
 });
 
 check('persistence: export/import round-trip and bad JSON refusal', () => {
@@ -95,6 +119,7 @@ check('persistence: export/import round-trip and bad JSON refusal', () => {
   assert.deepEqual(importJSON(exportJSON(s)), s);
   assert.throws(() => importJSON('{not json'), /JSON illisible/);
   assert.throws(() => importJSON('{"foo":1}'), /progression RévisBioChim/);
+  assert.throws(() => importJSON('{"answers":{}}'), /progression RévisBioChim/);
 });
 
 console.log(`OK 8 checks over ${QUESTIONS.length} questions and ${CHAPTERS.length} chapters`);

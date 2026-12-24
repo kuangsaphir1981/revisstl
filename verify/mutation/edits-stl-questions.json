@@ -1,0 +1,8 @@
+[
+  {
+    "file": "kb/stl-questions.js",
+    "find": "{ id: 'stl-s1-1', chapterId: 'stl-s1'",
+    "replace": "{ id: 'stl-s1-2', chapterId: 'stl-s1'",
+    "why": "Simulate a duplicated curated QCM id that breaks the mistake notebook key"
+  }
+]

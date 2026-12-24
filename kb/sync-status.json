@@ -1,0 +1,16 @@
+{
+  "state": "done",
+  "step": "Knowledge base à jour",
+  "progress": 100,
+  "stats": {
+    "sources": 41,
+    "chapters": 103,
+    "fiches": 315,
+    "cards": 61,
+    "downloadedFiles": 15
+  },
+  "startedAt": "",
+  "finishedAt": "",
+  "error": "",
+  "updatedAt": "2026-12-24T15:22:05+00:00"
+}

@@ -1,0 +1,572 @@
+#!/usr/bin/env python3
+"""Synchronise le catalogue de connaissances STL depuis les sources autorisées.
+
+Sources (allowlist):
+  - eduscol.education.gouv.fr  (programmes officiels STL / physique-chimie)
+  - www.vivelessvt.com         (cours SVT, sitemap /lycee/)
+
+Sorties:
+  - kb/sources/                fichiers PDF / HTML téléchargés (cache local)
+  - kb/knowledge.json          catalogue structuré
+  - kb/kb-data.js              module ES consommé par l'application
+  - kb/sync-status.json        progression pour l'interface "1 clic"
+"""
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+
+import requests
+from pypdf import PdfReader
+
+ROOT = Path(__file__).resolve().parent.parent
+KB = ROOT / "kb"
+SOURCES = KB / "sources"
+STATUS = KB / "sync-status.json"
+UA = "Mozilla/5.0 (compatible; RevisSTL/1.0; educational offline revision)"
+TIMEOUT = 30
+
+EDUSCOL_INDEX = "https://eduscol.education.gouv.fr/4368/enseigner-au-lycee-generaltechnologique"
+EDUSCOL_STL = "https://eduscol.education.gouv.fr/5859/programmes-et-ressources-en-serie-stl"
+VIVE = "https://www.vivelessvt.com"
+
+# Pages de cours vivelessvt les plus utiles pour la spécialité STL Biochimie-biologie-biotechnologies.
+VIVE_KEYWORDS = (
+    "les-enzymes", "metabolisme", "photosynthese", "replication-de-ladn",
+    "modelisation-de-la-molecule-dadn", "lexpression-du-patrimoine-genetique",
+    "transmission-variation", "mutations-genetiques", "variation-genetique",
+    "genetique-et-evolution", "les-forces-evolutives", "microbiote",
+    "agents-pathogenes", "maintien-de-lintegrite", "glycemie-et-diabete",
+    "neurone-et-fibre", "une-boucle-de-regulation", "corps-humain-et-sante",
+    "la-biodiversite", "diversification-genetique", "programme-de-specialite-svt-en-classe-de-terminale",
+    "enseignement-scientifique-en-terminale", "le-bilan-thermique", "la-complexite-du-systeme-climatique",
+)
+
+OFFICIAL_DOCS = [
+    ("eduscol", "Term_STL_BBB_programme.pdf", "Programme officiel de biochimie-biologie-biotechnologies de terminale STL",
+     "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe21159165pdf-82701.pdf", "stl-S"),
+    ("eduscol", "Term_STL_BBB_programme_commente.pdf", "Programme commenté — épreuve certificative terminale STL BBB",
+     "https://eduscol.education.gouv.fr/sites/default/files/document/ra21lyceettstlbbbprogramme-commente-epreuve-certificativepdf-69573.pdf", "stl-S"),
+    ("eduscol", "Prem_STL_BiochimieBiologie_programme.pdf", "Programme officiel de biochimie-biologie de première STL",
+     "https://eduscol.education.gouv.fr/sites/default/files/document/spe645annexe11063584pdf-82689.pdf", "stl-P1"),
+    ("eduscol", "Prem_STL_Biotechnologies_programme.pdf", "Programme officiel de biotechnologies de première STL",
+     "https://eduscol.education.gouv.fr/sites/default/files/document/spe645annexe222-11063862pdf-82692.pdf", "stl-P1"),
+    ("eduscol", "Term_STL_SPCL_programme.pdf", "Programme officiel de sciences physiques et chimiques en laboratoire de terminale STL",
+     "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe31159167pdf-82704.pdf", "stl-T"),
+    ("eduscol", "Term_STL_PCM_programme.pdf", "Programme officiel de physique-chimie et mathématiques de terminale STL",
+     "https://eduscol.education.gouv.fr/sites/default/files/document/spe260annexe11159163pdf-82707.pdf", "chimie"),
+    ("eduscol", "Term_STL_BBB_sujet_specimen_1.pdf", "Sujet specimen 1 — TAQ polymérase (épreuve spécialité)",
+     "https://eduscol.education.gouv.fr/sites/default/files/document/ra22lyceettstlbbbsujet-specimen-1-91707.pdf", "stl-S"),
+    ("eduscol", "Term_STL_BBB_sujet_specimen_2.pdf", "Sujet specimen 2 — Vaccin oral contre le paludisme",
+     "https://eduscol.education.gouv.fr/sites/default/files/document/ra22lyceettstlbbbsujet-specimen-2-91710.pdf", "stl-S"),
+    ("eduscol", "eduscol_glossaire_verbes_action.pdf", "Glossaire des verbes d'action (méthodologie Bac STL)",
+     "https://eduscol.education.gouv.fr/sites/default/files/document/ra19lyceetstl1retlebiochimieglossaireverbesaction1148415pdf-82581.pdf", "stl-L"),
+    ("vivelessvt", "vivelessvt_Programme_spec_SVT_Terminale.pdf", "Programme de spécialité SVT terminale (Vive les SVT)",
+     "https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf", "svt-web"),
+]
+
+status = {"state": "idle", "step": "", "progress": 0, "stats": {}, "startedAt": "", "finishedAt": "", "error": ""}
+
+
+def save_status(state="running", step="", progress=0, stats=None, error=""):
+    status.update({
+        "state": state, "step": step, "progress": progress,
+        "stats": stats or status.get("stats", {}), "error": error,
+        "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    })
+    STATUS.write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[{status['progress']:3d}%] {step}", flush=True)
+
+
+def allowed(url: str) -> bool:
+    host = (urlparse(url).hostname or "").lower()
+    return host in ("eduscol.education.gouv.fr", "www.vivelessvt.com", "vivelessvt.com")
+
+
+def clean(s: str) -> str:
+    s = html.unescape(s)
+    s = s.replace("\u00a0", " ").replace("\u2009", " ").replace("\u202f", " ")
+    s = re.sub(r"[ \t]+", " ", s)
+    s = re.sub(r"\s*\n\s*", "\n", s)
+    # répare les césures de mots sur les retours à la ligne des PDF
+    s = re.sub(r"(\w)-\n(\w)", r"\1\2", s)
+    s = re.sub(r"\n{3,}", "\n\n", s)
+    return s.strip()
+
+
+def slug(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60] or "item"
+
+
+def fetch(url: str, dest: Path | None = None, binary=False):
+    if not allowed(url):
+        raise ValueError("Source non autorisée: " + url)
+    if dest and dest.exists() and dest.stat().st_size > 0:
+        return dest.read_bytes() if binary else dest.read_text(encoding="utf-8", errors="ignore")
+    r = requests.get(url, headers={"User-Agent": UA}, timeout=TIMEOUT)
+    r.raise_for_status()
+    if dest:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(r.content)
+    return r.content if binary else r.text
+
+
+def pdf_text(path: Path) -> str:
+    cache = path.with_suffix(".txt")
+    if cache.exists() and cache.stat().st_mtime >= path.stat().st_mtime:
+        return cache.read_text(encoding="utf-8")
+    reader = PdfReader(str(path))
+    text = "\n".join((p.extract_text() or "") for p in reader.pages)
+    cache.write_text(text, encoding="utf-8")
+    return text
+
+
+class ArticleParser(HTMLParser):
+    """Extrait titre, sous-titres, paragraphes et liens PDF d'une page de cours."""
+    SKIP = {"script", "style", "nav", "footer", "aside", "form", "svg", "noscript"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.in_title = False
+        self.in_head = False
+        self.in_p = False
+        self.title = ""
+        self.headings = []
+        self.paragraphs = []
+        self.pdf_links = set()
+        self.buf = []
+
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if tag in self.SKIP:
+            self.depth += 1
+            return
+        if self.depth:
+            return
+        if tag == "title":
+            self.in_title = True
+            self.buf = []
+        elif tag in ("h1", "h2", "h3", "h4"):
+            self.in_head = True
+            self.headings.append({"level": int(tag[1]), "text": ""})
+        elif tag in ("p", "li"):
+            self.in_p = True
+            self.buf = []
+        elif tag == "a" and d.get("href"):
+            href = urljoin(VIVE, d["href"])
+            if href.lower().endswith(".pdf") and allowed(href):
+                self.pdf_links.add(href)
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP:
+            self.depth = max(0, self.depth - 1)
+            return
+        if self.depth:
+            return
+        if tag == "title" and self.in_title:
+            self.title = clean("".join(self.buf))
+            self.in_title = False
+        elif tag in ("h1", "h2", "h3", "h4") and self.in_head:
+            if self.headings:
+                self.headings[-1]["text"] = clean("".join(self.buf))
+            self.in_head = False
+        elif tag in ("p", "li") and self.in_p:
+            txt = clean("".join(self.buf))
+            if len(txt) >= 35:
+                self.paragraphs.append(txt)
+            self.in_p = False
+
+    def handle_data(self, data):
+        if self.depth:
+            return
+        if self.in_title or self.in_head or self.in_p:
+            self.buf.append(data)
+
+
+def parse_official_bbb(text: str, doc_url: str, doc_title: str, track: str):
+    """Découpe le programme officiel STL Terminale BBB en modules S/T/L et fiches de concepts."""
+    text = re.sub(r"© Ministère de l'Éducation nationale et de la Jeunesse\s*>?\s*www\.education\.gouv\.fr", "", text)
+    lines = [l.strip() for l in text.splitlines()]
+    # Repère les sous-modules "S1.1 ..." ou modules "S1 – ..."
+    pattern = re.compile(r"^([STL]\d+(?:\.\d+)?)\s*[–\-:.]?\s*(.{4,140})$")
+    sections = []
+    for i, line in enumerate(lines):
+        m = pattern.match(line)
+        if m:
+            code, title = m.group(1), clean(m.group(2))
+            if code.startswith("S1 ") or "programme de la classe terminale" in title.lower():
+                continue
+            if title and title[0].islower():
+                continue
+            sections.append({"code": code, "title": title, "start": i})
+    # limiter à la première occurrence de chaque code
+    seen = set()
+    uniq = []
+    for s in sections:
+        if s["code"] in seen:
+            continue
+        seen.add(s["code"])
+        uniq.append(s)
+
+    chapters, fiches = [], []
+    for idx, sec in enumerate(uniq):
+        end = uniq[idx + 1]["start"] if idx + 1 < len(uniq) else len(lines)
+        body = "\n".join(lines[sec["start"] + 1:end])
+        # concepts : puces "- ..." de la colonne "Concepts", avec reprise des lignes coupées
+        body_lines = body.splitlines()
+        raw_bullets = []
+        for j, line in enumerate(body_lines):
+            m = re.match(r"^\s*-\s*(.+)$", line)
+            if not m:
+                continue
+            item = clean(m.group(1))
+            k = j + 1
+            while k < len(body_lines) and len(raw_bullets) < 200:
+                nxt = clean(body_lines[k])
+                if not nxt or nxt.startswith("-") or nxt.startswith("©") or len(nxt) > 62:
+                    break
+                # une ligne de continuation est courte, sans verbe conjugué long, et prolonge la puce
+                if re.search(r"\b(Analyse|Mise en|Calcul|Identifier|Déterminer|Écrire|Expliquer|Comparer|Schématisation|Illustration)\b", nxt):
+                    break
+                joinable = item.endswith(("-", "/", ",", "et", "de", "du", "des", "la", "le", "d’", "d'", "à", "au", "aux", "sur", "par", "dans"))
+                if not (joinable or (len(item) < 30 and nxt[0].islower())):
+                    break
+                if item.endswith("-"):
+                    item = item + nxt
+                elif item.endswith(("d’", "d'")):
+                    item = item + nxt
+                else:
+                    item = item + " " + nxt
+                k += 1
+            raw_bullets.append(clean(item))
+        concepts = []
+        for b in raw_bullets:
+            b = re.sub(r"\s*\.?\s*$", "", b).strip()
+            if len(b) < 3 or len(b) > 130:
+                continue
+            if any(x in b.lower() for x in ("http", "©", "bo spécial")):
+                continue
+            if concepts and concepts[-1].endswith(("/", ",", "et", "de", "du", "la", "le", "d’", "d'")) and len(concepts[-1]) < 45:
+                concepts[-1] = (concepts[-1] + " " + b).strip()
+            elif b not in concepts:
+                concepts.append(b)
+        concepts = list(dict.fromkeys(concepts))[:14]
+        if not concepts:
+            continue
+        subject = "chimie" if sec["code"].startswith(("T5", "S1")) and any("enthalpie" in c.lower() or "oxydo" in c.lower() for c in concepts) else "svt"
+        ch_id = f"stl-{sec['code'].lower()}"
+        chapters.append({
+            "id": ch_id, "subject": subject, "track": track,
+            "title": f"{sec['code']} — {sec['title']}",
+            "subtitle": "Programme officiel Terminale STL · " + ("Concepts scientifiques" if sec["code"].startswith("S") else "Technologies et laboratoire" if sec["code"].startswith("T") else "Démarche au laboratoire"),
+            "source": doc_url,
+        })
+        # Regroupe les concepts en fiches de 3 à 5 points pour une révision digeste
+        for k in range(0, len(concepts), 4):
+            group = concepts[k:k + 4]
+            f_id = f"k-{sec['code'].lower()}-{k // 4 + 1}"
+            fiches.append({
+                "id": f_id, "chapterId": ch_id,
+                "title": f"{sec['code']}.{k // 4 + 1} · {group[0]}",
+                "summary": " · ".join(group[:3]),
+                "points": group,
+                "source": doc_url,
+                "sourceTitle": doc_title,
+                "origin": "eduscol",
+            })
+    return chapters, fiches
+
+
+def parse_official_generic(text: str, doc_url: str, doc_title: str, track: str, prefix: str):
+    """Extrait les notions d'un programme PDF aux tableaux (Première STL / SPCL / PCM)."""
+    text = re.sub(r"© Ministère de l'Éducation nationale et de la Jeunesse\s*>?\s*www\.education\.gouv\.fr", "", text)
+    lines = [clean(l) for l in text.splitlines()]
+    headings = []
+    for i, line in enumerate(lines):
+        m = re.match(r"^(?:Modules?\s+thématiques?\s*)?(\d{1,2})\s*[–\-]\s*(.{5,120})$", line)
+        if m and m.group(2)[0].isupper() and not re.match(r"^\d+\s*-\s*$", line):
+            headings.append({"code": m.group(1).zfill(2), "title": m.group(2), "start": i})
+    if not headings:
+        headings = [{"code": "00", "title": doc_title[:90], "start": 0}]
+    # Les en-têtes de modules sont répétés en haut de chaque page : on regroupe par code.
+    grouped = {}
+    for idx, h in enumerate(headings):
+        end = headings[idx + 1]["start"] if idx + 1 < len(headings) else len(lines)
+        g = grouped.setdefault(h["code"], {"title": h["title"], "bodies": []})
+        g["bodies"].append("\n".join(lines[h["start"] + 1:end]))
+    chapters, fiches = [], []
+    for code, g in sorted(grouped.items()):
+        body = "\n".join(g["bodies"])
+        bullets = [clean(b).rstrip(".") for b in re.findall(r"(?m)^\s*-\s*([^\n]{3,110})", body)]
+        concepts = [b for b in dict.fromkeys(bullets) if len(b) >= 4 and not b.startswith(("http", "©"))][:20]
+        if not concepts:
+            continue
+        ch_id = f"{prefix}-{code}"
+        chapters.append({
+            "id": ch_id, "subject": "chimie" if "physique" in doc_title.lower() or "chimiques" in doc_title.lower() else "svt",
+            "track": track,
+            "title": f"M{code} — {g['title']}",
+            "subtitle": doc_title,
+            "source": doc_url,
+        })
+        for k in range(0, len(concepts), 4):
+            group = concepts[k:k + 4]
+            fiches.append({
+                "id": f"k-{prefix}-{code}-{k // 4 + 1}",
+                "chapterId": ch_id,
+                "title": f"{g['title'][:48]} · {group[0][:55]}",
+                "summary": " · ".join(group[:3]),
+                "points": group,
+                "source": doc_url,
+                "sourceTitle": doc_title,
+                "origin": "eduscol",
+            })
+    return chapters, fiches
+
+
+def parse_vivelessvt(html_text: str, url: str):
+    p = ArticleParser()
+    p.feed(html_text)
+    title = re.sub(r"\s*\|\s*Vive les SVT.*$", "", p.title).strip()
+    if not title:
+        title = url.rstrip("/").split("/")[-1].replace("-", " ").title()
+    ch_id = "web-" + slug(url.rstrip("/").split("/")[-1])
+    # Ne garder que les paragraphes de cours (élimine les blocs de navigation)
+    paras = [x for x in p.paragraphs if not re.search(r"(Partager|Share|s'abonner|newsletter|Cookie|télécharger la fiche)", x, re.I)]
+    notions = []
+    for para in paras:
+        for m in re.finditer(r"Notions?\s+fondamentales?\s*:\s*([^\n]+)", para, re.I):
+            notions += [x.strip() for x in m.group(1).split(",") if len(x.strip()) > 3]
+    chapter = {
+        "id": ch_id, "subject": "svt", "track": "svt-web",
+        "title": title[:110],
+        "subtitle": "Cours Vive les SVT",
+        "source": url,
+    }
+    fiches = []
+    # Fiche « Notions fondamentales » si présente
+    if notions:
+        notions = list(dict.fromkeys(notions))[:12]
+        fiches.append({
+            "id": f"k-{ch_id}-notions", "chapterId": ch_id,
+            "title": "Notions fondamentales",
+            "summary": " · ".join(notions[:5]),
+            "points": notions,
+            "source": url, "sourceTitle": title, "origin": "vivelessvt",
+        })
+    # Découpe du cours en fiches thématiques (~3 paragraphes)
+    chunk = []
+    for para in paras:
+        if len(" ".join(chunk)) + len(para) > 1300 and chunk:
+            fiches.append({
+                "id": f"k-{ch_id}-{len(fiches) + 1}", "chapterId": ch_id,
+                "title": (chunk[0][:80] + ("…" if len(chunk[0]) > 80 else "")),
+                "summary": chunk[0][:190],
+                "points": [x[:600] for x in chunk],
+                "source": url, "sourceTitle": title, "origin": "vivelessvt",
+            })
+            chunk = []
+        chunk.append(para)
+    if chunk:
+        fiches.append({
+            "id": f"k-{ch_id}-{len(fiches) + 1}", "chapterId": ch_id,
+            "title": "Compléments du cours",
+            "summary": chunk[0][:190],
+            "points": [x[:600] for x in chunk],
+            "source": url, "sourceTitle": title, "origin": "vivelessvt",
+        })
+    return chapter, fiches, sorted(p.pdf_links)
+
+
+def build_flashcards(fiches, chapters):
+    """Génère des cartes mémoire exploitables : définitions 'X : Y', notions fondamentales et résumés de fiche."""
+    cmap = {c["id"]: c for c in chapters}
+    cards = []
+    seen = set()
+
+    def add(ch, fiche, q, a):
+        q, a = q.strip(), a.strip()
+        if len(q) < 8 or len(a) < 8:
+            return
+        key = (ch["id"], q.lower())
+        if key in seen:
+            return
+        seen.add(key)
+        cards.append({
+            "id": "fc-" + hashlib.sha1(f"{ch['id']}|{q}".encode("utf-8")).hexdigest()[:10],
+            "chapterId": ch["id"], "ficheId": fiche["id"],
+            "question": q, "answer": a[:900], "source": fiche.get("source", ch.get("source", "")),
+        })
+
+    # Uniquement des définitions réelles « Terme : définition substantielle ».
+    # Les listes de mots-clés des programmes officiels restent dans les fiches, pas dans les cartes mémoire.
+    for f in fiches:
+        ch = cmap.get(f["chapterId"])
+        if not ch:
+            continue
+        for pt in f["points"]:
+            pt = pt.strip()
+            if re.match(r"^[^:]{4,70}\s*:\s*.{25,}", pt):
+                q, a = re.split(r"\s*:\s*", pt, maxsplit=1)
+                add(ch, f, f"Définissez : {q}", a)
+        # Les notes personnelles contenant « Définition : … » ou « Question : … » donnent aussi une carte
+        if f["origin"] == "personnel" and len(f["points"]) >= 2:
+            add(ch, f, f"Rappelez la fiche « {f['title']} »", " ; ".join(f["points"])[:700])
+    return cards
+
+
+def main():
+    t0 = time.time()
+    STATUS.parent.mkdir(parents=True, exist_ok=True)
+    (SOURCES / "eduscol").mkdir(parents=True, exist_ok=True)
+    (SOURCES / "vivelessvt").mkdir(parents=True, exist_ok=True)
+    save_status("running", "Préparation du catalogue", 3, {"sources": 0, "chapters": 0, "fiches": 0, "cards": 0})
+    stats = {"sources": 0, "chapters": 0, "fiches": 0, "cards": 0, "downloadedFiles": 0}
+    registry = []
+    chapters, fiches, pdf_links = [], [], set()
+
+    # 1. Documents officiels (PDF)
+    total = len(OFFICIAL_DOCS)
+    for i, (group, name, title, url, track) in enumerate(OFFICIAL_DOCS, 1):
+        save_status("running", f"Téléchargement officiel {i}/{total} : {title[:62]}", 3 + int(32 * i / total), stats)
+        path = SOURCES / group / name
+        try:
+            fetch(url, path, binary=True)
+            stats["downloadedFiles"] += 1
+            txt = pdf_text(path)
+            prefix = "p1bb" if "Prem_STL_Biochimie" in name else "p1bt" if "Prem_STL_Biotechnologies" in name else "spcl" if "SPCL" in name else "pcm" if "PCM" in name else slug(name)[:12]
+            if name == "Term_STL_BBB_programme.pdf":
+                ch, fi = parse_official_bbb(txt, url, title, track)
+            elif "programme" in name.lower() and ("Prem_" in name or "SPCL" in name or "PCM" in name):
+                ch, fi = parse_official_generic(txt, url, title, track, prefix)
+            else:
+                ch, fi = [], []
+            chapters += ch
+            fiches += fi
+            registry.append({"title": title, "url": url, "local": str(path.relative_to(ROOT)).replace("\\", "/"),
+                             "group": group, "origin": "eduscol", "track": track, "type": "pdf"})
+            stats["sources"] += 1
+        except Exception as exc:
+            print(f"WARN official {name}: {exc}", flush=True)
+
+    # 2. Sitemap vivelessvt -> cours du lycée
+    save_status("running", "Lecture du catalogue Vive les SVT", 38, stats)
+    try:
+        sm = fetch("https://www.vivelessvt.com/post-sitemap.xml")
+        all_urls = re.findall(r"<loc>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</loc>", sm)
+        course_urls = [u for u in all_urls if "/lycee/" in u and "/attachment/" not in u
+                       and any(k in u for k in VIVE_KEYWORDS)]
+        course_urls = list(dict.fromkeys(course_urls))[:26]
+    except Exception as exc:
+        print(f"WARN sitemap: {exc}", flush=True)
+        course_urls = []
+
+    for i, url in enumerate(course_urls, 1):
+        save_status("running", f"Cours SVT {i}/{len(course_urls)} : {url.rstrip('/').split('/')[-1][:52]}", 38 + int(42 * i / max(1, len(course_urls))), stats)
+        cache = SOURCES / "vivelessvt" / ("page-" + slug(url.rstrip("/").split("/")[-1]) + ".html")
+        try:
+            raw = fetch(url, cache)
+            ch, fi, links = parse_vivelessvt(raw, url)
+            if fi:
+                chapters.append(ch)
+                fiches += fi
+                stats["sources"] += 1
+                registry.append({"title": ch["title"], "url": url, "local": str(cache.relative_to(ROOT)).replace("\\", "/"),
+                                 "group": "vivelessvt", "origin": "vivelessvt", "track": "svt-web", "type": "html"})
+            pdf_links.update(links)
+        except Exception as exc:
+            print(f"WARN course {url}: {exc}", flush=True)
+
+    # 3. Fiches / PDF liés depuis les pages de cours (limité pour rester rapide)
+    extra_pdfs = [u for u in pdf_links if u.lower().endswith(".pdf") and allowed(u)][:14]
+    for i, url in enumerate(extra_pdfs, 1):
+        save_status("running", f"Fiche PDF SVT {i}/{len(extra_pdfs)}", 80 + int(8 * i / max(1, len(extra_pdfs))), stats)
+        name = "fiche-" + slug(url.rstrip("/").split("/")[-1]) + ".pdf"
+        path = SOURCES / "vivelessvt" / name
+        try:
+            fetch(url, path, binary=True)
+            stats["downloadedFiles"] += 1
+            txt = pdf_text(path)
+            lines = [clean(l) for l in txt.splitlines() if len(clean(l)) > 30]
+            if not lines:
+                continue
+            title = lines[0][:100]
+            ch_id = "pdf-" + slug(name[:-4])
+            chapters.append({"id": ch_id, "subject": "svt", "track": "svt-web", "title": title,
+                             "subtitle": "Document Vive les SVT", "source": url})
+            for k in range(0, min(len(lines), 15), 3):
+                group = lines[k:k + 3]
+                fiches.append({"id": f"k-{ch_id}-{k // 3 + 1}", "chapterId": ch_id,
+                               "title": group[0][:80], "summary": group[0][:190],
+                               "points": [x[:600] for x in group], "source": url,
+                               "sourceTitle": title, "origin": "vivelessvt-pdf"})
+            registry.append({"title": title, "url": url, "local": str(path.relative_to(ROOT)).replace("\\", "/"),
+                             "group": "vivelessvt", "origin": "vivelessvt", "track": "svt-web", "type": "pdf"})
+            stats["sources"] += 1
+        except Exception as exc:
+            print(f"WARN pdf {url}: {exc}", flush=True)
+
+    # 4. Personnalisation de la élève (notes / URL ajoutées dans l'app)
+    personal_path = KB / "personal.json"
+    if personal_path.exists():
+        try:
+            personal = json.loads(personal_path.read_text(encoding="utf-8"))
+            for item in personal.get("notes", []):
+                ch_id = "perso-" + slug(item.get("title", "note"))
+                chapters.append({"id": ch_id, "subject": item.get("subject", "svt"), "track": "personnel",
+                                 "title": item.get("title", "Note personnelle"), "subtitle": "Ma base personnelle",
+                                 "source": item.get("source", "")})
+                pts = [x.strip() for x in str(item.get("content", "")).splitlines() if x.strip()]
+                fiches.append({"id": f"k-{ch_id}-1", "chapterId": ch_id, "title": item.get("title", "Note")[:80],
+                               "summary": pts[0][:190] if pts else "", "points": pts[:16],
+                               "source": item.get("source", ""), "sourceTitle": item.get("title", "Note"),
+                               "origin": "personnel"})
+            stats["sources"] += len(personal.get("notes", []))
+        except Exception as exc:
+            print(f"WARN personal: {exc}", flush=True)
+
+    # Déduplication et nettoyage
+    chapters = list({c["id"]: c for c in chapters}.values())
+    fiches = [f for f in fiches if any(c["id"] == f["chapterId"] for c in chapters)]
+    fiches = list({f["id"]: f for f in fiches}.values())
+    cards = build_flashcards(fiches, chapters)
+    stats["chapters"] = len(chapters)
+    stats["fiches"] = len(fiches)
+    stats["cards"] = len(cards)
+
+    save_status("running", "Génération du catalogue hors-ligne", 92, stats)
+    payload = {
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "sources": registry,
+        "chapters": chapters,
+        "fiches": fiches,
+        "cards": cards,
+        "stats": stats,
+    }
+    (KB / "knowledge.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    js = "// Généré par kb/sync.py depuis les sources autorisées (eduscol + Vive les SVT). Ne pas éditer à la main.\n"
+    js += "export const KNOWLEDGE_BASE = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    (KB / "kb-data.js").write_text(js, encoding="utf-8")
+
+    save_status("done", "Knowledge base à jour", 100, stats)
+    print(f"DONE in {time.time() - t0:.1f}s — {stats}", flush=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        save_status("error", "Échec de la synchronisation", status["progress"], status["stats"], str(exc))
+        raise

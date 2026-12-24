@@ -3,40 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RévisBioChim : révision, QCM, carnet d'erreurs et détection des lacunes pour la Terminale SVT et Chimie.">
-  <title>RévisBioChim — Révision SVT &amp; Chimie · Terminale</title>
+  <meta name="description" content="RévisSTL : révision, QCM, cartes mémoire, carnet d'erreurs et base de connaissances pour la Terminale STL Biochimie-biologie-biotechnologies.">
+  <title>RévisSTL — Biochimie · Biologie · Biotechnologies · Terminale STL</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">BC</span>
+        <span class="brand-mark" aria-hidden="true">STL</span>
         <div>
-          <div class="brand-name">RévisBioChim</div>
-          <div class="brand-sub">Terminale · SVT &amp; Chimie</div>
+          <div class="brand-name">RévisSTL</div>
+          <div class="brand-sub">Biochimie · Biologie · Biotechnologies</div>
         </div>
       </div>
       <nav class="tabs" aria-label="Navigation principale">
         <button type="button" class="tab" data-view="dashboard" aria-current="page">Tableau de bord</button>
         <button type="button" class="tab" data-view="quiz">QCM</button>
         <button type="button" class="tab" data-view="mistakes">Mes erreurs <span class="tab-count" id="nav-mistake-count">0</span></button>
-        <button type="button" class="tab" data-view="fiches">Fiches</button>
+        <button type="button" class="tab" data-view="fiches">Fiches &amp; sources</button>
+        <button type="button" class="tab" data-view="cards">Cartes mémoire</button>
+        <button type="button" class="tab" data-view="kb">Ma base</button>
       </nav>
     </div>
   </header>
+
+  <div id="sync-bar" class="sync-bar" hidden role="status" aria-live="polite"></div>
 
   <main id="main" class="container">
     <section id="view-dashboard" class="view" aria-labelledby="dash-title">
       <div class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">Programme de Terminale</p>
-          <h1 id="dash-title">Transformez chaque erreur en point gagné.</h1>
-          <p class="hero-text">Répondez à un QCM : vos erreurs sont enregistrées automatiquement et vos chapitres faibles apparaissent aussitôt, avec une séance ciblée prête à lancer.</p>
+          <svg class="hero-motif" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M30 10h20M34 10v21L17 62a7 7 0 0 0 6 10h34a7 7 0 0 0 6-10L46 31V10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 54c8-4 14 5 22 1s10-3 12-2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="35" cy="63" r="2.6" fill="currentColor"/><circle cx="48" cy="60" r="2" fill="currentColor"/>
+          </svg>
+          <p class="eyebrow">Terminale STL · Spécialité Biochimie-biologie-biotechnologies</p>
+          <h1 id="dash-title">Votre laboratoire de révision, prêt à l’emploi.</h1>
+          <p class="hero-text">Programme officiel éduscol, cours de Vive les SVT, QCM corrigés, cartes mémoire et carnet d’erreurs : chaque réponse révèle vos lacunes et lance la séance ciblée.</p>
           <div class="hero-actions">
             <button type="button" class="btn btn-primary" data-action="start-weak">Réviser mes faiblesses</button>
             <button type="button" class="btn btn-secondary" data-action="go-quiz">Choisir un QCM</button>
+            <button type="button" class="btn btn-secondary" data-action="go-cards">Cartes mémoire</button>
           </div>
+          <div class="hero-sync"><button type="button" class="link-btn" data-action="sync">⚡ Actualiser la base (éduscol + Vive les SVT)</button><span class="sync-meta" id="sync-meta">Base locale · éduscol + Vive les SVT</span></div>
         </div>
         <div class="hero-panel" id="hero-panel" aria-live="polite"></div>
       </div>
@@ -45,16 +56,16 @@
 
       <div class="section-head">
         <div>
-          <h2>Chapitres à renforcer</h2>
-          <p class="muted">Classés par maîtrise, erreurs ouvertes en priorité.</p>
+          <h2>Modules à découvrir / à renforcer</h2>
+          <p class="muted">Erreurs ouvertes en priorité, puis modules non testés et maîtrise faible.</p>
         </div>
       </div>
       <div id="weak-list" class="chapter-list"></div>
 
       <div class="section-head">
         <div>
-          <h2>Tous les chapitres</h2>
-          <p class="muted">6 chapitres SVT et 6 chapitres Chimie.</p>
+          <h2>Parcours STL Biochimie</h2>
+          <p class="muted">Modules S (concepts), T (technologies), L (laboratoire) et prérequis de Première STL.</p>
         </div>
       </div>
       <div id="all-chapters" class="chapter-grid"></div>
@@ -64,7 +75,7 @@
       <div class="section-head">
         <div>
           <h1 id="quiz-title">Session de QCM</h1>
-          <p class="muted">36 questions de Terminale, corrigées et expliquées.</p>
+          <p class="muted" id="quiz-subtitle">Questions corrigées et expliquées, alignées sur le programme officiel STL.</p>
         </div>
       </div>
       <div id="quiz-setup" class="panel"></div>
@@ -90,29 +101,80 @@
     <section id="view-fiches" class="view" hidden aria-labelledby="fiches-title">
       <div class="section-head">
         <div>
-          <h1 id="fiches-title">Fiches de révision</h1>
-          <p class="muted">L’essentiel du cours, recherchable et marquable « à revoir ».</p>
+          <h1 id="fiches-title">Fiches &amp; sources</h1>
+          <p class="muted">Notions extraites des programmes officiels et des cours SVT, avec lien vers la source.</p>
         </div>
       </div>
       <div class="fiche-toolbar">
         <label class="search-wrap" for="fiche-search">
           <span class="sr-only">Rechercher une fiche</span>
-          <input id="fiche-search" type="search" placeholder="Rechercher un mot-clé : ATP, pH, anticorps…" autocomplete="off">
+          <input id="fiche-search" type="search" placeholder="Rechercher : ATP, PCR, enzyme, glycémie…" autocomplete="off">
         </label>
         <div class="filter-row" id="fiche-filters" role="group" aria-label="Filtrer les fiches">
-          <button type="button" class="chip chip-active" data-fiche-subject="all">Toutes</button>
-          <button type="button" class="chip" data-fiche-subject="svt">SVT</button>
-          <button type="button" class="chip" data-fiche-subject="chimie">Chimie</button>
+          <button type="button" class="chip chip-active" data-fiche-track="all">Tout</button>
+          <button type="button" class="chip" data-fiche-track="stl-S">STL · S</button>
+          <button type="button" class="chip" data-fiche-track="stl-T">STL · T</button>
+          <button type="button" class="chip" data-fiche-track="stl-P1">1re STL</button>
+          <button type="button" class="chip" data-fiche-track="svt-web">Vive les SVT</button>
           <button type="button" class="chip" data-fiche-review="1">À revoir</button>
         </div>
       </div>
+      <p class="muted" id="fiche-count"></p>
       <div id="fiche-list" class="fiche-grid"></div>
+    </section>
+
+    <section id="view-cards" class="view" hidden aria-labelledby="cards-title">
+      <div class="section-head">
+        <div>
+          <h1 id="cards-title">Cartes mémoire</h1>
+          <p class="muted">Révision active : définitions extraites des cours et QCM corrigés reconvertis en cartes de rappel.</p>
+        </div>
+      </div>
+      <div class="filter-row" id="card-filters" role="group" aria-label="Filtrer les cartes">
+        <button type="button" class="chip chip-active" data-card-track="all">Toutes</button>
+        <button type="button" class="chip" data-card-track="stl-S">STL · S</button>
+        <button type="button" class="chip" data-card-track="stl-T">STL · T</button>
+        <button type="button" class="chip" data-card-track="stl-P1">1re STL</button>
+        <button type="button" class="chip" data-card-track="svt-web">Vive les SVT</button>
+        <button type="button" class="chip" data-card-track="personnel">Mes notes</button>
+      </div>
+      <div id="card-stage" class="panel card-stage" aria-live="polite"></div>
+    </section>
+
+    <section id="view-kb" class="view" hidden aria-labelledby="kb-title">
+      <div class="section-head">
+        <div>
+          <h1 id="kb-title">Ma base de connaissances</h1>
+          <p class="muted">Un seul bouton pour compléter la base depuis eduscol et Vive les SVT, puis ajoutez vos propres fiches.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-action="sync">⚡ 1 clic : actualiser la base</button>
+      </div>
+      <div class="stats-grid" id="kb-stats"></div>
+      <div class="kb-columns">
+        <div class="panel">
+          <h2>Ajouter une fiche personnelle</h2>
+          <p class="muted">Collez un cours, une fiche de votre professeur ou un lien : il sera intégré à la base et aux cartes mémoire.</p>
+          <form id="personal-form" class="personal-form">
+            <label class="field">Titre <input id="personal-title" type="text" required maxlength="120" placeholder="Ex. : Dosage enzymatique — méthode"></label>
+            <label class="field">Matière <select id="personal-subject"><option value="svt">SVT / Biochimie</option><option value="chimie">Chimie / Physique</option></select></label>
+            <label class="field">Contenu (une notion par ligne) <textarea id="personal-content" rows="6" required placeholder="Point 1&#10;Point 2&#10;Définition : …"></textarea></label>
+            <label class="field">Lien source facultatif <input id="personal-source" type="url" placeholder="https://…"></label>
+            <button type="submit" class="btn btn-primary">Ajouter à ma base</button>
+          </form>
+          <div id="personal-list" class="personal-list"></div>
+        </div>
+        <div class="panel">
+          <h2>Documents téléchargés</h2>
+          <p class="muted">Programmes officiels et fiches SVT conservés hors ligne dans ce dossier.</p>
+          <div id="source-list" class="source-list"></div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>Données enregistrées uniquement sur cet appareil. Aucun compte, aucun envoi en ligne.</p>
+      <p>Sources : éduscol (Ministère de l’Éducation nationale) &amp; Vive les SVT · Progression enregistrée uniquement sur cet appareil · Licence MIT.</p>
       <div class="row-actions">
         <button type="button" class="btn btn-ghost" data-action="export">Exporter (JSON)</button>
         <button type="button" class="btn btn-ghost" data-action="import">Importer (JSON)</button>
@@ -128,6 +190,14 @@
     <div class="dialog-actions">
       <button type="button" class="btn btn-secondary" data-action="cancel-reset">Annuler</button>
       <button type="button" class="btn btn-danger" data-action="confirm-reset">Oui, réinitialiser</button>
+    </div>
+  </dialog>
+  <dialog id="import-dialog" class="dialog">
+    <h2>Importer cette progression ?</h2>
+    <p id="import-dialog-text">Ce fichier remplace vos données actuelles.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary" data-action="cancel-import">Annuler</button>
+      <button type="button" class="btn btn-danger" data-action="confirm-import">Oui, importer</button>
     </div>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

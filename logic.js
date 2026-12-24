@@ -15,7 +15,7 @@ export function normalizeState(raw) {
   const base = emptyState();
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
   const answers = Array.isArray(raw.answers)
-    ? raw.answers.filter((a) => a && typeof a.questionId === 'string' && typeof a.chapterId === 'string' && Number.isInteger(a.choiceIndex) && typeof a.correct === 'boolean')
+    ? raw.answers.filter((a) => a && typeof a.questionId === 'string' && typeof a.chapterId === 'string' && Number.isInteger(a.choiceIndex) && a.choiceIndex >= 0 && typeof a.correct === 'boolean')
         .map((a) => ({ questionId: a.questionId, chapterId: a.chapterId, choiceIndex: a.choiceIndex, correct: a.correct, at: typeof a.at === 'string' ? a.at : '' }))
     : [];
   const mistakes = {};
@@ -25,7 +25,7 @@ export function normalizeState(raw) {
       mistakes[id] = {
         questionId: id,
         chapterId: m.chapterId,
-        chosenIndex: Number.isInteger(m.chosenIndex) ? m.chosenIndex : 0,
+        chosenIndex: Number.isInteger(m.chosenIndex) && m.chosenIndex >= 0 ? m.chosenIndex : 0,
         attempts: Number.isInteger(m.attempts) && m.attempts > 0 ? m.attempts : 1,
         status: m.status === 'mastered' ? 'mastered' : 'open',
         createdAt: typeof m.createdAt === 'string' ? m.createdAt : '',

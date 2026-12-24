@@ -1,0 +1,52 @@
+# made by 100x verify mutate
+# command: node verify/check.mjs
+# defect: logic.js:10 word: 'all' becomes 'open'
+# exit: 1
+# digest: efd29c3b25cf5234
+FAIL  answer-transition. a planted defect made the check fail at logic.js:10: word: 'all' becomes 'open' (exit 1)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    answers: [],
+    ficheReview: {},
+    mistakes: {},
+    prefs: {
++     chapterId: 'all',
+-     chapterId: 'open',
+      subject: 'all'
+    },
+    version: 1
+  }
+
+    at file://<project>/verify/check.mjs:23:10
+    at check (file://<project>/verify/check.mjs:10:3)
+    at file://<project>/verify/check.mjs:18:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    version: 1,
+    answers: [],
+    mistakes: {},
+    ficheReview: {},
+    prefs: { subject: 'all', chapterId: 'all' }
+  },
+  expected: {
+    version: 1,
+    answers: [],
+    mistakes: {},
+    ficheReview: {},
+    prefs: { subject: 'all', chapterId: 'open' }
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.4

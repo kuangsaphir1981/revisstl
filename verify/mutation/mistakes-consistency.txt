@@ -1,0 +1,108 @@
+$ node verify/check.mjs
+mutate mistakes-consistency
+files logic.js
+planted 60 of 393 possible edits (sampled, seed 1, at most 60).
+killed    31. The check failed on a planted defect.
+survived  29. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     31 of 60 caught of the defects that ran, 51.7%.
+
+survivors. Each is a defect the check did not notice.
+  logic.js:16  operand: delete || Array.isArray(raw)
+  logic.js:22  logic: && becomes ||
+  logic.js:24  operand: delete || typeof m.questionId !== 'string'
+  logic.js:28  number: 0 becomes 1
+  logic.js:29  logic: && becomes ||
+  logic.js:37  condition: raw.ficheReview && typeof raw.ficheReview === 'object' && !Array.isArray(raw.ficheReview) becomes false
+  logic.js:37  operand: delete raw.ficheReview &&
+  logic.js:37  logic: && becomes ||
+  logic.js:38  compare: === becomes !==
+  logic.js:38  boolean: true becomes false
+  logic.js:41  word: 'svt' becomes 'object'
+  logic.js:41  word: 'chimie' becomes 'all'
+  logic.js:41  word: 'chimie' becomes 'boolean'
+  logic.js:42  word: 'string' becomes 'all'
+  logic.js:42  word: 'string' becomes 'object'
+  logic.js:111  word: 'open' becomes 'boolean'
+  logic.js:121  condition: a.stats.attempts === 0 && b.stats.attempts > 0 becomes false
+  logic.js:121  compare: > becomes >=
+  logic.js:122  condition: a.stats.rate !== b.stats.rate becomes true
+  logic.js:122  condition: a.stats.rate !== b.stats.rate becomes false
+  logic.js:123  arithmetic: - becomes +
+  logic.js:127  word: 'all' becomes 'string'
+  logic.js:127  word: 'all' becomes 'string'
+  logic.js:127  number: 10 becomes 11
+  logic.js:136  word: 'weak' becomes 'boolean'
+  logic.js:139  compare: > becomes >=
+  logic.js:146  condition: subject !== 'all' becomes false
+  logic.js:146  word: 'all' becomes 'mastered'
+  logic.js:159  operand: delete || typeof parsed !== 'object'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    logic.js:10  word: 'all' becomes 'string'. exit 1
+  killed    logic.js:10  word: 'all' becomes 'mastered'. exit 1
+  survived  logic.js:16  operand: delete || Array.isArray(raw)
+  killed    logic.js:16  word: 'object' becomes 'all'. exit 1
+  killed    logic.js:16  word: 'object' becomes 'open'. exit 1
+  killed    logic.js:18  word: 'string' becomes 'mastered'. exit 1
+  killed    logic.js:18  word: 'string' becomes 'boolean'. exit 1
+  killed    logic.js:18  compare: === becomes !==. exit 1
+  killed    logic.js:18  word: 'boolean' becomes 'all'. exit 1
+  killed    logic.js:18  word: 'boolean' becomes 'object'. exit 1
+  survived  logic.js:22  logic: && becomes ||
+  survived  logic.js:24  operand: delete || typeof m.questionId !== 'string'
+  survived  logic.js:28  number: 0 becomes 1
+  survived  logic.js:29  logic: && becomes ||
+  killed    logic.js:30  word: 'open' becomes 'all'. exit 1
+  killed    logic.js:30  word: 'open' becomes 'mastered'. exit 1
+  killed    logic.js:31  word: 'string' becomes 'open'. exit 1
+  killed    logic.js:32  word: 'string' becomes 'all'. exit 1
+  killed    logic.js:32  word: 'string' becomes 'svt'. exit 1
+  survived  logic.js:37  condition: raw.ficheReview && typeof raw.ficheReview === 'object' && !Array.isArray(raw.ficheReview) becomes false
+  survived  logic.js:37  operand: delete raw.ficheReview &&
+  survived  logic.js:37  logic: && becomes ||
+  survived  logic.js:38  compare: === becomes !==
+  survived  logic.js:38  boolean: true becomes false
+  survived  logic.js:41  word: 'svt' becomes 'object'
+  killed    logic.js:41  compare: === becomes !==. exit 1
+  survived  logic.js:41  word: 'chimie' becomes 'all'
+  survived  logic.js:41  word: 'chimie' becomes 'boolean'
+  killed    logic.js:41  word: 'all' becomes 'object'. exit 1
+  killed    logic.js:41  word: 'all' becomes 'string'. exit 1
+  killed    logic.js:41  word: 'all' becomes 'svt'. exit 1
+  survived  logic.js:42  word: 'string' becomes 'all'
+  survived  logic.js:42  word: 'string' becomes 'object'
+  killed    logic.js:42  word: 'all' becomes 'object'. exit 1
+  killed    logic.js:58  logic: || becomes &&. exit 1
+  killed    logic.js:65  condition: !correct becomes false. exit 1
+  killed    logic.js:71  word: 'open' becomes 'boolean'. exit 1
+  killed    logic.js:75  condition: existing becomes false. exit 1
+  killed    logic.js:76  word: 'mastered' becomes 'svt'. exit 1
+  survived  logic.js:111  word: 'open' becomes 'boolean'
+  survived  logic.js:121  condition: a.stats.attempts === 0 && b.stats.attempts > 0 becomes false
+  survived  logic.js:121  compare: > becomes >=
+  survived  logic.js:122  condition: a.stats.rate !== b.stats.rate becomes true
+  survived  logic.js:122  condition: a.stats.rate !== b.stats.rate becomes false
+  survived  logic.js:123  arithmetic: - becomes +
+  survived  logic.js:127  word: 'all' becomes 'string'
+  survived  logic.js:127  word: 'all' becomes 'string'
+  killed    logic.js:127  word: 'all' becomes 'string'. exit 1
+  survived  logic.js:127  number: 10 becomes 11
+  killed    logic.js:133  word: 'mistakes' becomes 'string'. exit 1
+  killed    logic.js:133  word: 'mistakes' becomes 'mastered'. exit 1
+  survived  logic.js:136  word: 'weak' becomes 'boolean'
+  survived  logic.js:139  compare: > becomes >=
+  survived  logic.js:146  condition: subject !== 'all' becomes false
+  survived  logic.js:146  word: 'all' becomes 'mastered'
+  killed    logic.js:147  condition: chapterId !== 'all' becomes true. exit 1
+  killed    logic.js:158  throw: throw new Error('Fichier JSON illisible.'); becomes return text;. exit 1
+  survived  logic.js:159  operand: delete || typeof parsed !== 'object'
+  killed    logic.js:159  word: 'object' becomes 'all'. exit 1
+  killed    logic.js:160  throw: throw new Error('Ce fichier ne contient pas de progression RévisBioChim.'); becomes return text;. exit 1

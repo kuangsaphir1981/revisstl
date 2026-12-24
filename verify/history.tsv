@@ -5,3 +5,23 @@ ts	id	event	commit	hash	note	result
 2026-12-24T13:53:39Z	answer-transition	run	no-commit	c6fa511a688c83b4	exit 0, 0.3 s	holds
 2026-12-24T13:53:40Z	waived-app-js	waive	no-commit		UI rendering glue and static French curriculum content; all state transitions live in logic.js and are covered by the two sampled checks	waived
 2026-12-24T13:53:40Z	waived-data-js	waive	no-commit		UI rendering glue and static French curriculum content; all state transitions live in logic.js and are covered by the two sampled checks	waived
+2026-12-24T13:54:07Z	mistakes-consistency	mutate	627ee56	c6fa511a688c83b4	killed 31, survived 29, invalid 0. 60 planted of 393 possible, seed 1. Report in verify/mutation/mistakes-consistency.txt	killed 31 of 60
+2026-12-24T13:55:04Z	mistakes-consistency	run	627ee56	dedd849ce1cc8ea9	exit 0, 0.4 s	holds
+2026-12-24T13:55:06Z	answer-transition	run	627ee56	dedd849ce1cc8ea9	exit 0, 0.3 s	holds
+2026-12-24T13:55:07Z	mistakes-consistency	sync	627ee56	dedd849ce1cc8ea9	Tightened normalizeState and expanded sampled checks	holds
+2026-12-24T13:55:09Z	answer-transition	sync	627ee56	dedd849ce1cc8ea9	Same command strengthened	holds
+2026-12-24T13:55:42Z	answer-transition	mutate	627ee56	dedd849ce1cc8ea9	killed 38, survived 22, invalid 0. 60 planted of 399 possible, seed 1. Report in verify/mutation/answer-transition.txt	killed 38 of 60
+2026-12-24T14:39:47Z	stl-catalogue-consistency	add	627ee56	f1f42444370e88e8	Every indexed source is allowlisted, every fiche and flashcard resolves to a real chapter, and every curated QCM has a valid answer and explanation	unchecked
+2026-12-24T14:39:48Z	stl-catalogue-consistency	run	627ee56	f1f42444370e88e8	exit 0, 0.3 s	holds
+2026-12-24T14:40:03Z	stl-catalogue-consistency	run	627ee56	f1f42444370e88e8	exit 0, 0.3 s	holds
+2026-12-24T14:40:14Z	stl-catalogue-consistency	run	627ee56	f1f42444370e88e8	exit 0, 0.3 s	holds
+2026-12-24T14:58:33Z	stl-catalogue-consistency	run	627ee56	4fd6be9cfc10adc9	exit 0, 0.4 s	holds
+2026-12-24T14:58:39Z	stl-catalogue-consistency	sync	627ee56	4fd6be9cfc10adc9	Regenerated kb-data.js: flashcards now only substantive definitions; curated QCM converted into 133 recall cards in app.js	holds
+2026-12-24T15:30:11Z	stl-catalogue-consistency	run	627ee56	df91f023984dcd83	exit 0, 0.3 s	holds
+2026-12-24T15:30:12Z	stl-catalogue-consistency	sync	627ee56	df91f023984dcd83	Regenerated kb-data.js after allowlist sync and personal-notes API round-trip; 41 sources, 103 chapters, 315 fiches, 61 cards, 133 QCM verified	holds
+2026-12-24T15:30:26Z	stl-catalogue-consistency	mutate	627ee56	df91f023984dcd83	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/stl-catalogue-consistency.txt	killed 1 of 1
+2026-12-24T15:39:12Z	stl-question-bank-integrity	add	627ee56	0dcd06882b0b21d9	Every curated STL QCM has a unique id, a valid answer index, an explanation and a chapterId that resolves in the catalogue	unchecked
+2026-12-24T15:39:13Z	stl-question-bank-integrity	run	627ee56	0dcd06882b0b21d9	exit 0, 0.3 s	holds
+2026-12-24T15:39:16Z	stl-question-bank-integrity	mutate	627ee56	0dcd06882b0b21d9	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/stl-question-bank-integrity.txt	killed 1 of 1
+2026-12-24T15:39:17Z	waived-kb-sync-py	waive	627ee56		Python allowlist sync script and zero-dependency Node static/API server glue; their generated catalogue is verified by stl-catalogue-consistency and endpoints by HTTP checks	waived
+2026-12-24T15:39:17Z	waived-server-mjs	waive	627ee56		Python allowlist sync script and zero-dependency Node static/API server glue; their generated catalogue is verified by stl-catalogue-consistency and endpoints by HTTP checks	waived

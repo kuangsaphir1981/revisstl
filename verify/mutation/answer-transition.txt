@@ -1,0 +1,101 @@
+$ node verify/check.mjs
+mutate answer-transition
+files logic.js
+planted 60 of 399 possible edits (sampled, seed 1, at most 60).
+killed    38. The check failed on a planted defect.
+survived  22. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     38 of 60 caught of the defects that ran, 63.3%.
+
+survivors. Each is a defect the check did not notice.
+  logic.js:22  operand: delete raw.mistakes &&
+  logic.js:22  logic: && becomes ||
+  logic.js:29  number: 0 becomes 1
+  logic.js:41  word: 'svt' becomes 'boolean'
+  logic.js:41  word: 'chimie' becomes 'all'
+  logic.js:41  word: 'chimie' becomes 'object'
+  logic.js:41  word: 'chimie' becomes 'boolean'
+  logic.js:41  word: 'chimie' becomes 'open'
+  logic.js:42  word: 'string' becomes 'open'
+  logic.js:76  number: 1 becomes 0
+  logic.js:111  word: 'open' becomes 'svt'
+  logic.js:120  number: 0 becomes 1
+  logic.js:121  condition: a.stats.attempts === 0 && b.stats.attempts > 0 becomes true
+  logic.js:121  condition: a.stats.attempts === 0 && b.stats.attempts > 0 becomes false
+  logic.js:122  condition: a.stats.rate !== b.stats.rate becomes false
+  logic.js:127  word: 'all' becomes 'object'
+  logic.js:127  word: 'all' becomes 'svt'
+  logic.js:136  word: 'weak' becomes 'object'
+  logic.js:136  word: 'weak' becomes 'mastered'
+  logic.js:139  number: 0 becomes 1
+  logic.js:143  logic: && becomes ||
+  logic.js:159  logic: || becomes &&
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    logic.js:10  word: 'all' becomes 'open'. exit 1
+  killed    logic.js:16  condition: !raw || typeof raw !== 'object' || Array.isArray(raw) becomes false. exit 1
+  killed    logic.js:16  word: 'object' becomes 'string'. exit 1
+  killed    logic.js:18  word: 'string' becomes 'mastered'. exit 1
+  killed    logic.js:18  logic: && becomes ||. exit 1
+  killed    logic.js:18  word: 'string' becomes 'mastered'. exit 1
+  killed    logic.js:18  compare: === becomes !==. exit 1
+  killed    logic.js:18  word: 'boolean' becomes 'object'. exit 1
+  killed    logic.js:19  word: 'string' becomes 'all'. exit 1
+  killed    logic.js:19  word: 'string' becomes 'open'. exit 1
+  survived  logic.js:22  operand: delete raw.mistakes &&
+  survived  logic.js:22  logic: && becomes ||
+  killed    logic.js:24  compare: !== becomes ===. exit 1
+  survived  logic.js:29  number: 0 becomes 1
+  killed    logic.js:30  word: 'mastered' becomes 'svt'. exit 1
+  killed    logic.js:30  word: 'open' becomes 'mastered'. exit 1
+  killed    logic.js:31  word: 'string' becomes 'object'. exit 1
+  killed    logic.js:32  compare: === becomes !==. exit 1
+  killed    logic.js:32  word: 'string' becomes 'mastered'. exit 1
+  killed    logic.js:37  condition: raw.ficheReview && typeof raw.ficheReview === 'object' && !Array.isArray(raw.ficheReview) becomes true. exit 1
+  killed    logic.js:37  word: 'object' becomes 'boolean'. exit 1
+  killed    logic.js:38  boolean: true becomes false. exit 1
+  killed    logic.js:38  boolean: true becomes false. exit 1
+  survived  logic.js:41  word: 'svt' becomes 'boolean'
+  survived  logic.js:41  word: 'chimie' becomes 'all'
+  survived  logic.js:41  word: 'chimie' becomes 'object'
+  survived  logic.js:41  word: 'chimie' becomes 'boolean'
+  survived  logic.js:41  word: 'chimie' becomes 'open'
+  killed    logic.js:41  word: 'all' becomes 'svt'. exit 1
+  survived  logic.js:42  word: 'string' becomes 'open'
+  killed    logic.js:58  condition: !question || !Number.isInteger(choiceIndex) || choiceIndex < 0 || choiceIndex >=... becomes false. exit 1
+  killed    logic.js:71  word: 'open' becomes 'object'. exit 1
+  killed    logic.js:75  condition: existing becomes true. exit 1
+  killed    logic.js:75  condition: existing becomes false. exit 1
+  survived  logic.js:76  number: 1 becomes 0
+  killed    logic.js:76  word: 'mastered' becomes 'boolean'. exit 1
+  killed    logic.js:76  word: 'mastered' becomes 'svt'. exit 1
+  killed    logic.js:85  word: 'mastered' becomes 'all'. exit 1
+  killed    logic.js:85  word: 'mastered' becomes 'open'. exit 1
+  killed    logic.js:103  word: 'open' becomes 'all'. exit 1
+  survived  logic.js:111  word: 'open' becomes 'svt'
+  survived  logic.js:120  number: 0 becomes 1
+  survived  logic.js:121  condition: a.stats.attempts === 0 && b.stats.attempts > 0 becomes true
+  survived  logic.js:121  condition: a.stats.attempts === 0 && b.stats.attempts > 0 becomes false
+  survived  logic.js:122  condition: a.stats.rate !== b.stats.rate becomes false
+  survived  logic.js:127  word: 'all' becomes 'object'
+  survived  logic.js:127  word: 'all' becomes 'svt'
+  killed    logic.js:127  word: 'all' becomes 'open'. exit 1
+  killed    logic.js:127  word: 'all' becomes 'object'. exit 1
+  killed    logic.js:136  compare: === becomes !==. exit 1
+  killed    logic.js:136  word: 'weak' becomes 'all'. exit 1
+  survived  logic.js:136  word: 'weak' becomes 'object'
+  survived  logic.js:136  word: 'weak' becomes 'mastered'
+  survived  logic.js:139  number: 0 becomes 1
+  survived  logic.js:143  logic: && becomes ||
+  killed    logic.js:146  word: 'all' becomes 'string'. exit 1
+  killed    logic.js:146  word: 'all' becomes 'mastered'. exit 1
+  killed    logic.js:147  word: 'all' becomes 'open'. exit 1
+  survived  logic.js:159  logic: || becomes &&
+  killed    logic.js:159  word: 'object' becomes 'mastered'. exit 1

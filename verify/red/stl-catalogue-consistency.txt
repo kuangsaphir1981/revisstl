@@ -1,0 +1,27 @@
+# made by 100x verify mutate
+# command: node verify/kb-check.mjs
+# defect: kb/kb-data.js:2 edit: Simulate a truncated allowlist sync that failed to cache the official PDFs
+# exit: 1
+# digest: ea979d4b5392eb1f
+FAIL  stl-catalogue-consistency. a planted defect made the check fail at kb/kb-data.js:2: edit: Simulate a truncated allowlist sync that failed to cache the official PDFs (exit 1)
+FAIL sources: allowlisted domains only and local files exist: official PDFs were not downloaded
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: official PDFs were not downloaded
+    at file://<project>/verify/kb-check.mjs:25:10
+    at check (file://<project>/verify/kb-check.mjs:8:9)
+    at file://<project>/verify/kb-check.mjs:18:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.4

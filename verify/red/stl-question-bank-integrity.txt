@@ -1,0 +1,35 @@
+# made by 100x verify mutate
+# command: node verify/kb-check.mjs
+# defect: kb/stl-questions.js:5 edit: Simulate a duplicated curated QCM id that breaks the mistake notebook key
+# exit: 1
+# digest: 562b17a4f75d6e8f
+FAIL  stl-question-bank-integrity. a planted defect made the check fail at kb/stl-questions.js:5: edit: Simulate a duplicated curated QCM id that breaks the mistake notebook key (exit 1)
+PASS sources: allowlisted domains only and local files exist
+PASS catalogue: chapters, fiches and cards are unique and referentially consistent
+FAIL questions: unique ids, valid options and all chapterIds resolve: Expected values to be strictly equal:
+
+133 !== 132
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+133 !== 132
+
+    at file://<project>/verify/kb-check.mjs:48:10
+    at check (file://<project>/verify/kb-check.mjs:8:9)
+    at file://<project>/verify/kb-check.mjs:46:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 133,
+  expected: 132,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.4

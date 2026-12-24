@@ -1,4 +1,6 @@
-import { CHAPTERS, QUESTIONS, FICHES } from './data.js';
+import { CHAPTERS as BASE_CHAPTERS, QUESTIONS as BASE_QUESTIONS, FICHES as BASE_FICHES } from './data.js';
+import { STL_QUESTIONS } from './kb/stl-questions.js';
+import * as kbModule from './kb/kb-data.js';
 import {
   STORAGE_KEY, emptyState, normalizeState, applyAnswer, setMistakeMastered,
   removeMistake, toggleFicheReview, openMistakes, chapterStats, weakChapters,
@@ -8,57 +10,140 @@ import {
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const chapterById = (id) => CHAPTERS.find((c) => c.id === id);
-const questionById = (id) => QUESTIONS.find((q) => q.id === id);
-const ficheById = (id) => FICHES.find((f) => f.id === id);
-const subjectLabel = (s) => (s === 'svt' ? 'SVT' : s === 'chimie' ? 'Chimie' : 'Toutes');
-const diffBadge = (d) => `<span class="badge ${d === 'facile' ? 'badge-easy' : d === 'moyen' ? 'badge-mid' : 'badge-hard'}">${esc(d)}</span>`;
-const chapterBadge = (id) => {
-  const c = chapterById(id);
-  return `<span class="badge ${c?.subject === 'chimie' ? 'badge-chimie' : 'badge-svt'}">${esc(c?.subject === 'chimie' ? 'Chimie' : 'SVT')}</span>`;
-};
 const pct = (r) => `${Math.round(r * 100)} %`;
 const barClass = (r, attempts) => (attempts === 0 ? '' : r < 0.5 ? 'low' : r < 0.75 ? 'mid' : '');
+const diffBadge = (d) => `<span class="badge ${d === 'facile' ? 'badge-easy' : d === 'moyen' ? 'badge-mid' : 'badge-hard'}">${esc(d)}</span>`;
+
+const TRACKS = [
+  { id: 'all', label: 'Tout' },
+  { id: 'stl-S', label: 'STL · S Concepts' },
+  { id: 'stl-T', label: 'STL · T Labo' },
+  { id: 'stl-L', label: 'STL · L Projet & risques' },
+  { id: 'stl-P1', label: '1re STL (prérequis)' },
+  { id: 'svt-web', label: 'Vive les SVT' },
+  { id: 'tronc-commun', label: 'Tronc commun' },
+];
+const trackLabel = (id) => TRACKS.find((t) => t.id === id)?.label || id;
+
+function trackOf(ch) {
+  if (ch.track) return ch.track;
+  if (/^stl-s\d/i.test(ch.id)) return 'stl-S';
+  if (/^stl-t\d/i.test(ch.id)) return 'stl-T';
+  if (/^stl-l\d/i.test(ch.id)) return 'stl-L';
+  if (/^stl-p1/i.test(ch.id)) return 'stl-P1';
+  if (/^stl-ch/i.test(ch.id)) return 'chimie';
+  if (/^stl-svt/i.test(ch.id)) return 'svt-web';
+  if (/^(web-|pdf-)/i.test(ch.id)) return 'svt-web';
+  if (/^perso-/i.test(ch.id)) return 'personnel';
+  return 'tronc-commun';
+}
+
+let KB = kbModule.KNOWLEDGE_BASE;
+let ALL_CHAPTERS = [], ALL_QUESTIONS = [], ALL_FICHES = [], ALL_CARDS = [];
+const chapterById = (id) => ALL_CHAPTERS.find((c) => c.id === id);
+
+function composeCatalog() {
+  const map = new Map();
+  for (const c of BASE_CHAPTERS) map.set(c.id, { ...c, track: trackOf(c) });
+  for (const c of KB.chapters || []) map.set(c.id, { ...c, track: trackOf(c) });
+  for (const q of [...STL_QUESTIONS, ...BASE_QUESTIONS]) {
+    if (!map.has(q.chapterId)) {
+      const code = q.chapterId.replace(/^stl-/, '').toUpperCase();
+      const OFFICIAL_MODULE_TITLES = {
+        'S1': 'Enzymes et voies métaboliques', 'S2': 'Immunité cellulaire et moléculaire',
+        'S3': 'Propriétés de l’ADN et réplication',
+        'S4': 'Microorganismes et domaines d’application des biotechnologies',
+        'T1': 'Observer la diversité du vivant', 'T2': 'Cultiver des micro-organismes',
+        'T3': 'Caractériser pour identifier', 'T4': 'Dénombrer les micro-organismes',
+        'T5': 'Préparer des solutions', 'T6': 'Détecter les biomolécules',
+        'T7': 'Extraire et séparer', 'T8': 'Dosage des biomolécules',
+        'T9': 'Technologies de l’ADN', 'T10': 'Technologies cellulaires végétales',
+        'L1': 'Démarche de projet', 'L2': 'Prévention des risques', 'L3': 'Résultats de mesure fiables',
+        'P1': 'Prérequis de Première STL — biochimie et physiologie',
+        'CH': 'Chimie et physique pour la STL — pH, cinétique, tampons',
+        'SVT': 'Compléments SVT — génétique et biodiversité',
+      };
+      map.set(q.chapterId, {
+        id: q.chapterId, subject: q.chapterId.startsWith('stl-ch') ? 'chimie' : 'svt',
+        track: trackOf({ id: q.chapterId }),
+        title: `${code} — ${OFFICIAL_MODULE_TITLES[code] || 'Module STL'}`,
+        subtitle: 'Programme officiel Terminale STL · BO spécial n°8 du 25 juillet 2019',
+        source: 'https://eduscol.education.gouv.fr/5859/programmes-et-ressources-en-serie-stl',
+      });
+    }
+  }
+  ALL_CHAPTERS = [...map.values()];
+  ALL_QUESTIONS = [...STL_QUESTIONS, ...BASE_QUESTIONS];
+  ALL_FICHES = [...(KB.fiches || []), ...BASE_FICHES];
+  // Cartes substantielles : définitions extraites + QCM corrigés reconvertis en questions de rappel.
+  ALL_CARDS = [
+    ...(KB.cards || []),
+    ...ALL_QUESTIONS.map((q) => ({
+      id: 'fc-q-' + q.id, chapterId: q.chapterId, ficheId: null,
+      question: q.prompt,
+      answer: `${q.options[q.answer]} — ${q.explanation}`,
+      source: chapterById(q.chapterId)?.source || 'https://eduscol.education.gouv.fr/5859/programmes-et-ressources-en-serie-stl',
+    })),
+  ];
+  const kbCount = $('#nav-kb-count');
+  if (kbCount) kbCount.textContent = String(ALL_FICHES.length);
+}
+composeCatalog();
+
+const questionById = (id) => ALL_QUESTIONS.find((q) => q.id === id);
+const chapterBadge = (id) => {
+  const c = chapterById(id);
+  return `<span class="badge ${c?.subject === 'chimie' ? 'badge-chimie' : 'badge-svt'}">${esc(c?.subject === 'chimie' ? 'Chimie' : 'Bio/SVT')}</span>`;
+};
 
 function load() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? normalizeState(JSON.parse(raw)) : emptyState();
-  } catch {
-    return emptyState();
-  }
+  } catch { return emptyState(); }
 }
-
 let state = load();
+let quizTrack = (() => { try { return localStorage.getItem('revisstl.track.v1') || 'all'; } catch { return 'all'; } })();
 let view = 'dashboard';
 let session = null;
 let mistakeFilter = 'open';
-let ficheSubject = 'all';
+let ficheTrack = 'all';
 let ficheReviewOnly = false;
 let ficheQuery = '';
+let ficheLimit = 48;
+let sourceLimit = 8;
+let cardTrack = 'all';
+let cardIndex = 0;
+let cardFlipped = false;
+let cardQueue = [];
+let pendingImport = null;
 let toastTimer = null;
+let syncTimer = null;
+let online = false;
 
-function save() {
-  try {
-    localStorage.setItem(STORAGE_KEY, exportJSON(state));
-  } catch {
-    toast('Enregistrement impossible : espace de stockage saturé. Exportez vos données.');
-  }
-  updateNav();
+function cardProgress() {
+  try { return JSON.parse(localStorage.getItem('revisstl.cards.v1') || '{}'); }
+  catch { return {}; }
+}
+function saveCardProgress(p) {
+  try { localStorage.setItem('revisstl.cards.v1', JSON.stringify(p)); } catch {}
 }
 
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, exportJSON(state)); }
+  catch { toast('Enregistrement impossible : espace saturé. Exportez vos données.'); }
+  updateNav();
+}
 function toast(msg) {
   const el = $('#toast');
   el.textContent = msg;
   el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 4200);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 4800);
 }
-
 function updateNav() {
   $('#nav-mistake-count').textContent = String(openMistakes(state).length);
 }
-
 function setView(next) {
   view = next;
   $$('.tab').forEach((t) => {
@@ -68,13 +153,14 @@ function setView(next) {
   $$('.view').forEach((v) => { v.hidden = v.id !== `view-${next}`; });
   render();
 }
-
 function render() {
   updateNav();
   if (view === 'dashboard') renderDashboard();
   else if (view === 'quiz') renderQuiz();
   else if (view === 'mistakes') renderMistakes();
   else if (view === 'fiches') renderFiches();
+  else if (view === 'cards') renderCards();
+  else if (view === 'kb') renderKB();
 }
 
 function renderDashboard() {
@@ -83,334 +169,525 @@ function renderDashboard() {
   const globalRate = totalAnswers ? correct / totalAnswers : 0;
   const open = openMistakes(state).length;
   const reviewFiches = Object.keys(state.ficheReview).length;
+  const showRate = totalAnswers >= 5;
+  const firstOpen = openMistakes(state).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''))[0];
+  const firstOpenQuestion = firstOpen ? questionById(firstOpen.questionId) : null;
+  const masteryText = (s) => {
+    if (!s.attempts) return 'Non testé';
+    if (s.open) return `À renforcer · ${s.correct}/${s.attempts} juste${s.attempts > 1 ? 's' : ''}`;
+    if (showRate && s.attempts >= 3) return `Maîtrise ${pct(s.rate)} · ${s.correct}/${s.attempts}`;
+    return `${s.correct}/${s.attempts} juste${s.attempts > 1 ? 's' : ''}`;
+  };
+  const core = ALL_CHAPTERS.filter((c) => ['stl-S', 'stl-T', 'stl-L', 'stl-P1'].includes(c.track));
+  const strip = `<div class="mastery-strip" aria-label="Carte des modules STL">${core.map((c) => {
+    const st = chapterStats(state, c.id, ALL_QUESTIONS);
+    const tone = c.track === 'stl-S' ? 'svt' : c.track === 'stl-T' ? 'chimie' : c.track === 'stl-L' ? 'lab' : 'p1';
+    return `<span class="mastery-seg ${tone}" title="${esc(c.title)} : ${st.attempts ? pct(st.rate) : 'non testé'}" style="opacity:${st.attempts ? 0.35 + st.rate * 0.65 : 0.2}"></span>`;
+  }).join('')}</div><div class="mastery-legend"><span>Parcours :</span><span><i class="dot svt"></i>Concepts S</span><span><i class="dot chimie"></i>Techno T</span><span><i class="dot lab"></i>Labo L</span><span><i class="dot p1"></i>1re STL</span></div>`;
 
   $('#hero-panel').innerHTML = totalAnswers === 0
     ? `<h3>Prêt pour la première séance ?</h3>
-       <p class="muted">36 questions corrigées, 18 fiches de cours et un carnet d’erreurs qui se remplit tout seul.</p>
-       <div class="hero-ring"><strong>0</strong><span>réponse enregistrée</span></div>`
-    : `<h3>Votre maîtrise globale</h3>
-       <div class="hero-ring"><strong>${pct(globalRate)}</strong><span>sur ${totalAnswers} réponses</span></div>
-       <div class="bar ${barClass(globalRate, totalAnswers)}"><span style="width:${Math.round(globalRate * 100)}%"></span></div>
-       <p class="muted">${open > 0 ? `${open} erreur${open > 1 ? 's' : ''} à revoir · bouton « Réviser mes faiblesses » prêt.` : 'Aucune erreur ouverte : bravo, continuez à entretenir vos acquis.'}</p>`;
+       <p class="muted">${ALL_QUESTIONS.length} QCM corrigés, ${ALL_FICHES.length} fiches de cours et ${ALL_CARDS.length} cartes mémoire issus du programme officiel.</p>
+       <div class="hero-ring"><strong>0</strong><span>réponse enregistrée</span></div>${strip}`
+    : totalAnswers < 5
+      ? (firstOpenQuestion
+        ? `<h3>Une erreur à corriger maintenant</h3>
+           <p class="muted">${esc(chapterById(firstOpenQuestion.chapterId)?.title || firstOpenQuestion.chapterId)} — ${esc(firstOpenQuestion.prompt)}</p>
+           <div class="hero-actions"><button type="button" class="btn btn-primary btn-sm" data-action="start-mistakes">Retenter cette erreur</button><button type="button" class="btn btn-ghost btn-sm" data-action="go-fiches" data-chapter="${esc(firstOpenQuestion.chapterId)}">Voir la fiche</button></div>
+           ${strip}`
+        : `<h3>Première réponse enregistrée</h3>
+           <p class="muted">Continuez quelques questions : votre taux de maîtrise apparaîtra après 5 réponses.</p>
+           <div class="hero-ring"><strong>${totalAnswers}</strong><span>réponse${totalAnswers > 1 ? 's' : ''} enregistrée${totalAnswers > 1 ? 's' : ''}</span></div>
+           ${strip}`)
+      : `<h3>Votre maîtrise globale</h3>
+         <div class="hero-ring"><strong>${pct(globalRate)}</strong><span>sur ${totalAnswers} réponses</span></div>
+         <div class="bar ${barClass(globalRate, totalAnswers)}"><span style="width:${Math.round(globalRate * 100)}%"></span></div>
+         ${strip}
+         <p class="muted">${open > 0 ? `${open} erreur${open > 1 ? 's' : ''} à revoir · séance ciblée prête.` : 'Aucune erreur ouverte : entretenez vos acquis avec les cartes mémoire.'}</p>`;
+
+  const weakBtn = $('.hero-actions [data-action="start-weak"]');
+  if (weakBtn) weakBtn.textContent = open ? `Réviser mes faiblesses · ${open} erreur${open > 1 ? 's' : ''}` : 'Réviser mes faiblesses';
 
   $('#stats-grid').innerHTML = [
     ['Réponses données', String(totalAnswers), ''],
-    ['Taux de réussite', totalAnswers ? pct(globalRate) : '—', totalAnswers && globalRate >= 0.7 ? 'good' : ''],
-    ['Erreurs à revoir', String(open), open > 0 ? 'bad' : 'good'],
-    ['Fiches à revoir', String(reviewFiches), ''],
-  ].map(([label, value, cls]) => `<div class="stat-tile"><div class="stat-label">${label}</div><div class="stat-value ${cls}">${value}</div></div>`).join('');
+    ['Taux de réussite', showRate ? pct(globalRate) : '—', showRate && globalRate >= 0.7 ? 'good' : '', showRate ? '' : 'Après 5 réponses'],
+    ['Erreurs à revoir', String(open), open ? 'bad' : 'good', ''],
+    ['Fiches à revoir', String(reviewFiches), '', ''],
+  ].map(([label, value, cls, hint]) => `<div class="stat-tile"><div class="stat-label">${label}</div><div class="stat-value ${cls}">${value}</div>${hint ? `<div class="stat-hint">${hint}</div>` : ''}</div>`).join('');
 
-  const ranked = weakChapters(state, CHAPTERS, QUESTIONS);
+  const ranked = weakChapters(state, ALL_CHAPTERS, ALL_QUESTIONS);
   const tested = ranked.filter((x) => x.stats.attempts > 0);
-  const toShow = (tested.length >= 3 ? tested : ranked).slice(0, 4);
+  const toShow = (tested.length >= 3 ? tested : ranked.filter((x) => trackOf(x.chapter).startsWith('stl-'))).slice(0, 4);
   $('#weak-list').innerHTML = toShow.map(({ chapter, stats }) => `
-    <div class="chapter-row">
+    <div class="chapter-row${stats.open ? ' has-open' : ''}">
       <div>
         <strong>${esc(chapter.title)}</strong>
-        <div class="chapter-meta">${chapterBadge(chapter.id)} <span>${stats.attempts ? `Maîtrise ${pct(stats.rate)} (${stats.correct}/${stats.attempts})` : 'Pas encore testé'}</span>${stats.open ? `<span class="badge badge-open">${stats.open} erreur${stats.open > 1 ? 's' : ''} ouverte${stats.open > 1 ? 's' : ''}</span>` : ''}</div>
+        <div class="chapter-meta">${chapterBadge(chapter.id)} <span class="badge badge-track">${esc(trackLabel(trackOf(chapter)))}</span></div>
+        <div class="chapter-status"><span>${masteryText(stats)}</span>${stats.open ? `<span class="badge badge-open">${stats.open} erreur${stats.open > 1 ? 's' : ''} ouverte${stats.open > 1 ? 's' : ''}</span>` : ''}</div>
       </div>
-      <button type="button" class="btn btn-secondary btn-sm" data-action="start-chapter" data-chapter="${esc(chapter.id)}">Réviser</button>
-      <div class="bar ${barClass(stats.rate, stats.attempts)}"><span style="width:${Math.round(stats.rate * 100)}%"></span></div>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="start-chapter" data-chapter="${esc(chapter.id)}">QCM →</button>
+      <div class="bar ${stats.open ? 'low' : stats.rate < 0.7 && stats.attempts ? 'mid' : ''}" aria-hidden="true"><span style="width:${stats.attempts ? Math.max(6, Math.round(stats.rate * 100)) : 0}%"></span></div>
     </div>`).join('');
 
-  $('#all-chapters').innerHTML = CHAPTERS.map((chapter) => {
-    const s = chapterStats(state, chapter.id, QUESTIONS);
+  $('#all-chapters').innerHTML = core.slice(0, 18).map((c) => {
+    const s = chapterStats(state, c.id, ALL_QUESTIONS);
     return `<div class="chapter-card">
-      <div class="chapter-meta">${chapterBadge(chapter.id)} <span>${s.totalQuestions} questions</span></div>
-      <h3>${esc(chapter.title)}</h3>
-      <p class="muted">${esc(chapter.subtitle)}</p>
-      <div class="bar ${barClass(s.rate, s.attempts)}"><span style="width:${Math.round(s.rate * 100)}%"></span></div>
-      <div class="chapter-card-foot"><span>${s.attempts ? pct(s.rate) : 'Non testé'}</span><button type="button" class="btn btn-ghost btn-sm" data-action="start-chapter" data-chapter="${esc(chapter.id)}">QCM →</button></div>
+      <div class="chapter-meta">${chapterBadge(c.id)} <span class="badge badge-track">${esc(trackLabel(c.track))}</span></div>
+      <h3>${esc(c.title)}</h3>
+      <p class="muted">${esc(c.subtitle || '')}</p>
+      <div class="chapter-card-foot"><span>${s.attempts ? (showRate && s.attempts >= 3 ? pct(s.rate) : `${s.correct}/${s.attempts}`) : 'Non testé'}</span><button type="button" class="btn btn-ghost btn-sm" data-action="start-chapter" data-chapter="${esc(c.id)}">QCM →</button></div>
     </div>`;
   }).join('');
 }
 
-function startSession(list, label) {
-  if (!list.length) {
-    toast('Aucune question disponible pour cette sélection.');
-    return;
-  }
-  session = { list, index: 0, answered: false, choiceIndex: null, correctCount: 0, label };
-  setView('quiz');
+function renderQuiz() {
+  $('#quiz-subtitle').textContent = `${ALL_QUESTIONS.length} questions corrigées et expliquées : programme officiel Terminale STL + tronc commun.`;
+  if (session) { renderQuizRun(); return; }
+  $('#quiz-run').hidden = true;
+  $('#quiz-setup').hidden = false;
+  const tracks = TRACKS.map((t) => `<button type="button" class="chip ${quizTrack === t.id ? 'chip-active' : ''}" data-quiz-track="${t.id}">${esc(t.label)}</button>`).join('');
+  const chaptersOfTrack = ALL_CHAPTERS.filter((c) => quizTrack !== 'all' ? trackOf(c) === quizTrack : true);
+  const options = chaptersOfTrack.map((c) => `<option value="${esc(c.id)}" ${state.prefs.chapterId === c.id ? 'selected' : ''}>${esc(c.title)}</option>`).join('');
+  const count = ALL_QUESTIONS.filter((q) => {
+    const c = chapterById(q.chapterId);
+    return c && (quizTrack !== 'all' ? trackOf(c) === quizTrack : true)
+      && (state.prefs.chapterId === 'all' || q.chapterId === state.prefs.chapterId);
+  }).length;
+  $('#quiz-setup').innerHTML = `
+    <h2>Préparer une séance</h2>
+    <div class="filter-row" role="group" aria-label="Choisir un parcours">${tracks}</div>
+    <div class="setup-grid">
+      <label class="field">Chapitre <select id="quiz-chapter"><option value="all">Tous les chapitres du parcours</option>${options}</select></label>
+      <label class="field">Nombre de questions <select id="quiz-limit">${[5, 10, 15, 20, 30].map((n) => `<option value="${n}" ${n === 10 ? 'selected' : ''}>${n} questions</option>`).join('')}</select></label>
+    </div>
+    <div class="setup-actions">
+      <button type="button" class="btn btn-primary" data-action="start-filtered">Commencer le QCM</button>
+      <button type="button" class="btn btn-secondary" data-action="start-weak">Réviser mes faiblesses</button>
+      <button type="button" class="btn btn-secondary" data-action="start-mistakes" ${openMistakes(state).length ? '' : 'disabled'}>Refaire mes erreurs (${openMistakes(state).length})</button>
+    </div>
+    <p class="muted" id="quiz-pool-note">${count} question${count > 1 ? 's' : ''} disponible${count > 1 ? 's' : ''} dans ce parcours.</p>`;
 }
 
-function renderQuiz() {
-  const setup = $('#quiz-setup');
-  const run = $('#quiz-run');
-  setup.hidden = Boolean(session);
-  run.hidden = !session;
-
-  if (!session) {
-    const chapters = CHAPTERS.filter((c) => state.prefs.subject === 'all' || c.subject === state.prefs.subject);
-    setup.innerHTML = `<div class="setup-grid">
-        <div class="field"><label for="quiz-subject">Matière</label>
-          <select id="quiz-subject"><option value="all" ${state.prefs.subject === 'all' ? 'selected' : ''}>SVT et Chimie</option><option value="svt" ${state.prefs.subject === 'svt' ? 'selected' : ''}>SVT</option><option value="chimie" ${state.prefs.subject === 'chimie' ? 'selected' : ''}>Chimie</option></select>
-        </div>
-        <div class="field"><label for="quiz-chapter">Chapitre</label>
-          <select id="quiz-chapter"><option value="all">Tous les chapitres</option>${chapters.map((c) => `<option value="${esc(c.id)}" ${state.prefs.chapterId === c.id ? 'selected' : ''}>${esc(c.title)}</option>`).join('')}</select>
-        </div>
-        <div class="field"><label for="quiz-limit">Nombre de questions</label>
-          <select id="quiz-limit"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="36">Toutes (36)</option></select>
-        </div>
-      </div>
-      <div class="setup-actions">
-        <button type="button" class="btn btn-primary" data-action="start-filtered">Commencer le QCM</button>
-        <button type="button" class="btn btn-secondary" data-action="start-weak">Réviser mes faiblesses</button>
-        <button type="button" class="btn btn-secondary" data-action="start-mistakes" ${openMistakes(state).length ? '' : 'disabled'}>Refaire mes erreurs (${openMistakes(state).length})</button>
-      </div>`;
-    return;
-  }
-
-  if (session.index >= session.list.length) {
-    const score = session.correctCount;
-    const total = session.list.length;
-    const missed = session.list.filter((q) => state.mistakes[q.id]?.status === 'open');
-    run.innerHTML = `<div class="quiz-card">
-      <p class="eyebrow">Séance terminée</p>
-      <h2>${score} bonne${score > 1 ? 's' : ''} réponse${score > 1 ? 's' : ''} sur ${total} · ${pct(score / total)}</h2>
-      <p class="muted">${missed.length ? `${missed.length} erreur${missed.length > 1 ? 's' : ''} ajoutée${missed.length > 1 ? 's' : ''} au carnet. Le tableau de bord montre vos chapitres à renforcer.` : 'Aucune erreur ouverte : vos acquis sont à jour.'}</p>
-      <div class="hero-actions" style="margin-top:18px">
-        <button type="button" class="btn btn-primary" data-action="go-dashboard">Voir mes lacunes</button>
-        <button type="button" class="btn btn-secondary" data-action="start-mistakes" ${openMistakes(state).length ? '' : 'disabled'}>Refaire mes erreurs</button>
-        <button type="button" class="btn btn-secondary" data-action="quit-session">Nouveau QCM</button>
-      </div>
-    </div>`;
-    return;
-  }
-
+function renderQuizRun() {
+  $('#quiz-setup').hidden = true;
+  $('#quiz-run').hidden = false;
+  if (session.done) { renderQuizSummary(); return; }
   const q = session.list[session.index];
   const chosen = session.choiceIndex;
   const correct = chosen === q.answer;
-  run.innerHTML = `<div class="quiz-card">
-    <div class="quiz-top">
-      <div class="chapter-meta">${chapterBadge(q.chapterId)} <span>${esc(chapterById(q.chapterId)?.title || q.chapterId)}</span> ${diffBadge(q.difficulty)}</div>
-      <span class="quiz-progress">Question ${session.index + 1} / ${session.list.length}${session.label ? ` · ${esc(session.label)}` : ''}</span>
+  const ch = chapterById(q.chapterId);
+  const progressBar = `<div class="quiz-progress"><span>Question ${session.index + 1} / ${session.list.length}</span><div class="bar"><span style="width:${Math.round((session.index + 1) / session.list.length * 100)}%"></span></div></div>`;
+  const opts = q.options.map((opt, i) => {
+    let cls = 'option';
+    let mark = '';
+    if (session.answered) {
+      if (i === q.answer) { cls += ' correct'; mark = '<span class="option-mark">✓ Bonne réponse</span>'; }
+      else if (i === chosen) { cls += ' wrong'; mark = '<span class="option-mark">✗ Votre réponse</span>'; }
+    }
+    return `<button type="button" class="${cls}" data-action="choose" data-index="${i}" ${session.answered ? 'disabled' : ''}>
+      <span class="option-key" aria-hidden="true">${i + 1}</span><span class="option-text">${esc(opt)}${mark}</span>
+    </button>`;
+  }).join('');
+  const recorded = state.answers.slice(session.startAnswers || 0);
+  const scoreNow = recorded.filter((a) => a.correct).length;
+  $('#quiz-run').innerHTML = `<div class="quiz-card">
+    <div class="quiz-toolbar">
+      <span class="badge badge-track">${esc(trackLabel(trackOf(ch || { id: q.chapterId })))} · ${scoreNow}/${recorded.length} justes</span>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="quit-session">Quitter / changer de filtre</button>
     </div>
-    <h2 class="quiz-question">${esc(q.prompt)}</h2>
-    <div class="options" role="group" aria-label="Réponses proposées">
-      ${q.options.map((opt, i) => {
-        let cls = '';
-        if (session.answered) {
-          if (i === q.answer) cls = 'correct';
-          else if (i === chosen) cls = 'wrong';
-        }
-        return `<button type="button" class="option ${cls}" data-action="choose" data-index="${i}" ${session.answered ? 'disabled' : ''}>
-          <span class="option-key" aria-hidden="true">${i + 1}</span><span>${esc(opt)}</span>
-        </button>`;
-      }).join('')}
-    </div>
+    ${progressBar}
+    <div class="chapter-meta">${chapterBadge(q.chapterId)} <span class="badge badge-track">${esc(trackLabel(trackOf(ch || { id: q.chapterId })))}</span> ${esc(ch?.title || q.chapterId)} ${diffBadge(q.difficulty)}</div>
+    <h2>${esc(q.prompt)}</h2>
+    <div class="options">${opts}</div>
     ${session.answered ? `<div class="feedback ${correct ? '' : 'wrong'}" role="status">
       <strong>${correct ? 'Bonne réponse.' : `Réponse incorrecte — la bonne réponse est « ${esc(q.options[q.answer])} ».`}</strong>
       <p>${esc(q.explanation)}</p>
-      <button type="button" class="btn btn-primary btn-sm" data-action="next-question">${session.index + 1 === session.list.length ? 'Voir le bilan' : 'Question suivante'}</button>
+      ${!correct ? `<p class="mistake-notice">Enregistrée dans <button type="button" class="link-btn link-btn-inline" data-action="go-mistakes">Mes erreurs</button> · ${openMistakes(state).length} erreur${openMistakes(state).length > 1 ? 's' : ''} à revoir</p>` : ''}
+      <div class="feedback-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-action="next-question">${session.index + 1 === session.list.length ? 'Voir le bilan' : 'Question suivante'}</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="go-fiches" data-chapter="${esc(q.chapterId)}">Voir les fiches du module</button>
+      </div>
     </div>` : ''}
   </div>`;
 }
 
-function renderMistakes() {
-  $('#mistake-filters').innerHTML = [['open', 'À revoir'], ['mastered', 'Maîtrisées'], ['all', 'Toutes']]
-    .map(([k, label]) => `<button type="button" class="chip ${mistakeFilter === k ? 'chip-active' : ''}" data-mistake-filter="${k}">${label}</button>`).join('');
-  const open = openMistakes(state).length;
-  $('#mistake-actions').innerHTML = `<button type="button" class="btn btn-primary btn-sm" data-action="start-mistakes" ${open ? '' : 'disabled'}>Refaire les erreurs ouvertes (${open})</button>`;
+function renderQuizSummary() {
+  const rows = state.answers.slice(session.startAnswers || 0);
+  const total = rows.length;
+  const ok = rows.filter((a) => a.correct).length;
+  const missed = rows.filter((a) => !a.correct).map((a) => questionById(a.questionId)).filter(Boolean);
+  const missedIds = [...new Set(missed.map((q) => q.chapterId))];
+  $('#quiz-run').innerHTML = `<div class="quiz-card quiz-summary">
+    <div class="chapter-meta"><span class="badge badge-track">Bilan de séance</span></div>
+    <h2>Séance terminée</h2>
+    <div class="quiz-summary-score">${ok} / ${total} bonnes réponses (${total ? pct(ok / total) : '—'})</div>
+    <p class="muted">${missed.length ? `${missed.length} erreur${missed.length > 1 ? 's' : ''} enregistrée${missed.length > 1 ? 's' : ''} dans votre carnet, ${missedIds.length} module${missedIds.length > 1 ? 's' : ''} à renforcer.` : 'Aucune erreur : excellent travail.'}</p>
+    ${missed.length ? `<ul>${missed.slice(0, 6).map((q) => `<li>${esc(chapterById(q.chapterId)?.title || q.chapterId)} — ${esc(q.prompt)}</li>`).join('')}</ul>` : ''}
+    <div class="setup-actions">
+      <button type="button" class="btn btn-primary" data-action="start-mistakes">Refaire mes erreurs (${openMistakes(state).length})</button>
+      <button type="button" class="btn btn-secondary" data-action="start-filtered">Nouvelle séance</button>
+      <button type="button" class="btn btn-secondary" data-action="quit-session">Choisir un autre module</button>
+    </div>
+  </div>`;
+}
 
-  const rows = Object.values(state.mistakes)
-    .filter((m) => mistakeFilter === 'all' || m.status === mistakeFilter)
+function renderMistakes() {
+  const all = Object.values(state.mistakes).map((m) => ({ ...m, question: questionById(m.questionId) })).filter((m) => m.question);
+  const rows = all.filter((m) => mistakeFilter === 'all' || m.status === mistakeFilter)
     .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
-  if (!rows.length) {
-    $('#mistake-list').innerHTML = `<div class="empty"><h3>${mistakeFilter === 'open' ? 'Aucune erreur ouverte' : 'Aucune erreur ici'}</h3><p>${mistakeFilter === 'open' ? 'Chaque erreur de QCM apparaît ici automatiquement, avec son explication.' : 'Répondez à un QCM pour alimenter votre carnet.'}</p><button type="button" class="btn btn-primary" data-action="go-quiz">Faire un QCM</button></div>`;
-    return;
-  }
-  $('#mistake-list').innerHTML = rows.map((m) => {
-    const q = questionById(m.questionId);
-    if (!q) return '';
-    const isOpen = m.status === 'open';
-    return `<article class="card">
-      <div class="card-head">
-        <div class="chapter-meta">${chapterBadge(m.chapterId)} <span>${esc(chapterById(m.chapterId)?.title || m.chapterId)}</span> <span class="badge ${isOpen ? 'badge-open' : 'badge-mastered'}">${isOpen ? 'À revoir' : 'Maîtrisée'}</span></div>
-        <span class="muted" style="font-size:0.8rem">${m.attempts} tentative${m.attempts > 1 ? 's' : ''}</span>
-      </div>
+  $('#mistake-actions').innerHTML = openMistakes(state).length
+    ? `<button type="button" class="btn btn-primary btn-sm" data-action="start-mistakes">Refaire mes erreurs (${openMistakes(state).length})</button>` : '';
+  $('#mistake-list').innerHTML = rows.length ? rows.map((m) => {
+    const q = m.question;
+    const chapter = chapterById(q.chapterId);
+    return `<article class="mistake-card">
+      <div class="chapter-meta">${chapterBadge(q.chapterId)} <span class="badge badge-track">${esc(trackLabel(trackOf(chapter || { id: q.chapterId })))}</span> ${esc(chapter?.title || q.chapterId)} ${m.status === 'open' ? '<span class="badge badge-open">À revoir</span>' : '<span class="badge badge-good">Maîtrisée</span>'}</div>
       <h3>${esc(q.prompt)}</h3>
-      <div class="answer-lines">
-        <div><strong>Votre réponse :</strong> ${esc(q.options[m.chosenIndex] ?? '—')}</div>
-        <div><strong>Bonne réponse :</strong> ${esc(q.options[q.answer])}</div>
-      </div>
-      <p class="explanation">${esc(q.explanation)}</p>
+      <p class="muted">Votre réponse : <strong>${esc(q.options[m.chosenIndex] ?? '—')}</strong></p>
+      <p>Bonne réponse : <strong>${esc(q.options[q.answer])}</strong></p>
+      <p class="muted">${esc(q.explanation)}</p>
       <div class="row-actions">
-        <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-mastered" data-id="${esc(m.questionId)}" data-mastered="${!isOpen}">${isOpen ? 'Marquer maîtrisée' : 'Rouvrir'}</button>
-        <button type="button" class="btn btn-ghost btn-sm danger" data-action="delete-mistake" data-id="${esc(m.questionId)}">Supprimer</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-mastered" data-id="${esc(m.questionId)}">${m.status === 'open' ? 'Marquer maîtrisée' : 'Rouvrir'}</button>
+        <button type="button" class="btn btn-ghost btn-sm danger" data-action="remove-mistake" data-id="${esc(m.questionId)}">Retirer</button>
       </div>
     </article>`;
-  }).join('');
+  }).join('') : `<p class="empty">Aucune erreur dans ce filtre. ${all.length ? '' : 'Lancez un QCM pour remplir votre carnet.'}</p>`;
 }
 
 function renderFiches() {
-  $('#fiche-filters').innerHTML = [
-    ['all', 'Toutes'], ['svt', 'SVT'], ['chimie', 'Chimie'],
-  ].map(([k, label]) => `<button type="button" class="chip ${ficheSubject === k && !ficheReviewOnly ? 'chip-active' : ''}" data-fiche-subject="${k}">${label}</button>`)
-    .join('') + `<button type="button" class="chip ${ficheReviewOnly ? 'chip-active' : ''}" data-fiche-review="1">À revoir</button>`;
-
   const q = ficheQuery.trim().toLowerCase();
-  const list = FICHES.filter((f) => {
-    const c = chapterById(f.chapterId);
-    if (ficheSubject !== 'all' && c?.subject !== ficheSubject) return false;
+  const rows = ALL_FICHES.filter((f) => {
+    const ch = chapterById(f.chapterId);
+    const tr = trackOf(ch || { id: f.chapterId });
+    if (ficheTrack !== 'all' && tr !== ficheTrack) return false;
     if (ficheReviewOnly && !state.ficheReview[f.id]) return false;
     if (!q) return true;
-    return [f.title, f.summary, ...f.points, c?.title].join(' ').toLowerCase().includes(q);
+    return `${f.title} ${f.summary} ${(f.points || []).join(' ')} ${ch?.title || ''}`.toLowerCase().includes(q);
   });
-  if (!list.length) {
-    $('#fiche-list').innerHTML = `<div class="empty"><h3>Aucune fiche trouvée</h3><p>Essayez un autre mot-clé ou retirez un filtre.</p></div>`;
-    return;
-  }
-  $('#fiche-list').innerHTML = list.map((f) => {
-    const flagged = Boolean(state.ficheReview[f.id]);
-    return `<article class="card">
-      <div class="card-head">
-        <div class="chapter-meta">${chapterBadge(f.chapterId)} <span>${esc(chapterById(f.chapterId)?.title || f.chapterId)}</span></div>
-        <button type="button" class="chip ${flagged ? 'chip-active' : ''}" data-action="toggle-fiche" data-id="${esc(f.id)}">${flagged ? 'À revoir ✓' : 'Marquer à revoir'}</button>
-      </div>
+  $('#fiche-count').textContent = `${rows.length} fiche${rows.length > 1 ? 's' : ''} sur ${ALL_FICHES.length} dans la base`;
+  const shown = rows.slice(0, ficheLimit);
+  $('#fiche-list').innerHTML = shown.map((f) => {
+    const ch = chapterById(f.chapterId);
+    const flagged = !!state.ficheReview[f.id];
+    const src = f.source || ch?.source || '';
+    return `<article class="fiche-card">
+      <div class="chapter-meta">${chapterBadge(f.chapterId)} <span class="badge badge-track">${esc(trackLabel(trackOf(ch || { id: f.chapterId })))}</span>${flagged ? '<span class="badge badge-open">À revoir</span>' : ''}</div>
       <h3>${esc(f.title)}</h3>
-      <p class="muted">${esc(f.summary)}</p>
-      <ul class="fiche-points">${f.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+      <p class="muted">${esc(ch?.title || '')}</p>
+      <ul>${(f.points || []).slice(0, 4).map((p) => `<li>${esc(p)}</li>`).join('')}${(f.points || []).length > 4 ? `<li class="muted">… et ${(f.points || []).length - 4} point(s)</li>` : ''}</ul>
+      <div class="fiche-foot">
+        <button type="button" class="btn btn-ghost btn-sm ${flagged ? 'flagged' : ''}" data-action="toggle-fiche" data-id="${esc(f.id)}">${flagged ? '✓ À revoir' : 'Marquer à revoir'}</button>
+        ${src ? `<a class="btn btn-ghost btn-sm" href="${esc(src)}" target="_blank" rel="noopener">Source ↗</a>` : ''}
+      </div>
     </article>`;
-  }).join('');
+  }).join('') + (rows.length > ficheLimit ? `<button type="button" class="btn btn-secondary" data-action="more-fiches">Afficher 48 fiches de plus (${rows.length - ficheLimit} restantes)</button>` : '')
+    + (!rows.length ? '<p class="empty">Aucune fiche ne correspond à cette recherche.</p>' : '');
 }
 
-function exportData() {
-  const blob = new Blob([exportJSON(state)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'revisbiochim-progression.json';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-  toast('Progression exportée en JSON.');
+function cardPool() {
+  return ALL_CARDS.filter((c) => cardTrack === 'all' || trackOf(chapterById(c.chapterId) || { id: c.chapterId }) === cardTrack);
+}
+function renderCards() {
+  const pool = cardPool();
+  if (!pool.length) { cardQueue = []; $('#card-stage').innerHTML = '<p class="empty">Aucune carte dans ce parcours.</p>'; return; }
+  if (cardIndex >= pool.length) cardIndex = 0;
+  if (!cardQueue.length || cardQueue[cardIndex]?.id !== pool[cardIndex].id || cardQueue.length !== pool.length) {
+    cardQueue = pool;
+    cardFlipped = false;
+  }
+  const c = cardQueue[cardIndex];
+  const ch = chapterById(c.chapterId);
+  const progress = cardProgress();
+  const known = !!progress[c.id];
+  $('#card-stage').innerHTML = `
+    <div class="chapter-meta">${chapterBadge(c.chapterId)} <span class="badge badge-track">${esc(trackLabel(trackOf(ch || { id: c.chapterId })))}</span> <span>Carte ${cardIndex + 1} / ${cardQueue.length}</span> ${known ? '<span class="badge badge-good">Je sais</span>' : ''}</div>
+    <p class="muted">${esc(ch?.title || '')}</p>
+    <h2 class="card-question">${esc(c.question)}</h2>
+    ${cardFlipped ? `<div class="card-answer"><strong>Réponse</strong><p>${esc(c.answer)}</p>${c.source ? `<a href="${esc(c.source)}" target="_blank" rel="noopener">Voir la source ↗</a>` : ''}</div>` : '<p class="card-hint">Retournez la carte pour vérifier votre réponse.</p>'}
+    <div class="setup-actions">
+      ${cardFlipped
+        ? `<button type="button" class="btn btn-primary" data-action="card-know">Je sais ✓</button>
+           <button type="button" class="btn btn-secondary" data-action="card-review">À revoir</button>`
+        : `<button type="button" class="btn btn-primary" data-action="card-flip">Afficher la réponse</button>`}
+      <button type="button" class="btn btn-ghost" data-action="card-prev" ${cardIndex === 0 ? 'disabled' : ''}>← Précédente</button>
+      <button type="button" class="btn btn-ghost" data-action="card-next">Suivante →</button>
+    </div>`;
+}
+
+function renderKB() {
+  const stats = KB.stats || {};
+  $('#kb-stats').innerHTML = [
+    ['Sources indexées', String((KB.sources || []).length), ''],
+    ['Modules / chapitres', String(ALL_CHAPTERS.length), ''],
+    ['Fiches de cours', String(ALL_FICHES.length), ''],
+    ['Cartes mémoire', String(ALL_CARDS.length), ''],
+    ['Documents hors ligne', String(stats.downloadedFiles || 0), ''],
+    ['Dernière maj', (KB.generatedAt || '').replace('T', ' ').slice(0, 16), ''],
+  ].map(([label, value, cls]) => `<div class="stat-tile"><div class="stat-label">${label}</div><div class="stat-value ${cls}">${value}</div></div>`).join('');
+
+  const sources = KB.sources || [];
+  $('#source-list').innerHTML = sources.slice(0, sourceLimit).map((s) => `<div class="source-row">
+    <div><strong>${esc(s.title)}</strong><div class="muted">${esc(s.group)} · ${esc(s.type.toUpperCase())}</div></div>
+    <div class="row-actions">
+      ${s.local ? `<a class="btn btn-ghost btn-sm" href="/${esc(s.local)}" target="_blank" rel="noopener">Local ↗</a>` : ''}
+      <a class="btn btn-ghost btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener">Origine ↗</a>
+    </div>
+  </div>`).join('') + (sources.length > sourceLimit
+    ? `<button type="button" class="btn btn-secondary btn-sm" data-action="more-sources">Afficher 8 documents de plus (${sources.length - sourceLimit} restants)</button>`
+    : '') + `<p class="muted">${sources.length} source(s) au total.</p>`;
+
+  if (!online) {
+    $('#personal-list').innerHTML = '<p class="muted">Mode hors ligne : lancez <code>一键启动.bat</code> pour pouvoir ajouter vos propres fiches et activer la mise à jour en 1 clic.</p>';
+    return;
+  }
+  fetch('/api/personal').then((r) => r.json()).then((db) => {
+    $('#personal-list').innerHTML = (db.notes || []).length
+      ? `<h3>Mes notes (${db.notes.length})</h3>` + db.notes.map((n) => `<div class="source-row">
+          <div><strong>${esc(n.title)}</strong><div class="muted">${esc(n.subject)} · ${esc(n.content.slice(0, 90))}…</div></div>
+          <button type="button" class="btn btn-ghost btn-sm danger" data-action="delete-personal" data-id="${esc(n.id)}">Supprimer</button>
+        </div>`).join('')
+      : '<p class="muted">Aucune note personnelle pour le moment.</p>';
+  }).catch(() => {});
+}
+
+function startSession(list) {
+  if (!list.length) { toast('Aucune question dans ce parcours.'); return; }
+  session = { list, index: 0, choiceIndex: null, answered: false, done: false, startAnswers: state.answers.length };
+  setView('quiz');
+}
+function startFiltered(track = null, chapterId = null) {
+  const t = track ?? quizTrack ?? 'all';
+  const c = chapterId ?? state.prefs.chapterId ?? 'all';
+  const limit = Number($('#quiz-limit')?.value || 10);
+  const pool = ALL_QUESTIONS.filter((q) => {
+    const ch = chapterById(q.chapterId);
+    if (!ch) return false;
+    if (t !== 'all' && trackOf(ch) !== t) return false;
+    if (c !== 'all' && q.chapterId !== c) return false;
+    return true;
+  });
+  // Mélange déterministe par session pour varier les questions
+  const shuffled = pool.slice().sort(() => Math.random() - 0.5);
+  startSession(shuffled.slice(0, limit));
+}
+
+function handleAction(action, el) {
+  if (action === 'go-quiz') { session = null; setView('quiz'); }
+  else if (action === 'go-mistakes') { session = null; setView('mistakes'); }
+  else if (action === 'go-cards') { cardIndex = 0; cardQueue = []; setView('cards'); }
+  else if (action === 'go-fiches') {
+    session = null;
+    ficheTrack = 'all'; ficheReviewOnly = false; ficheQuery = '';
+    const ch = chapterById(el.dataset.chapter);
+    if (ch) ficheQuery = ch.title.split('—')[0].trim();
+    $('#fiche-search').value = ficheQuery;
+    setView('fiches');
+  }
+  else if (action === 'start-filtered') startFiltered();
+  else if (action === 'start-weak') startSession(buildSession(state, ALL_QUESTIONS, ALL_CHAPTERS, { mode: 'weak', limit: 12 }));
+  else if (action === 'start-mistakes') startSession(buildSession(state, ALL_QUESTIONS, ALL_CHAPTERS, { mode: 'mistakes', limit: 30 }));
+  else if (action === 'start-chapter') startFiltered('all', el.dataset.chapter);
+  else if (action === 'choose' && session && !session.answered) {
+    const idx = Number(el.dataset.index);
+    const q = session.list[session.index];
+    session.choiceIndex = idx;
+    session.answered = true;
+    state = applyAnswer(state, q, idx);
+    save();
+    renderQuiz();
+  }
+  else if (action === 'next-question' && session) {
+    if (session.index + 1 < session.list.length) {
+      session.index += 1; session.choiceIndex = null; session.answered = false;
+      renderQuiz();
+    } else {
+      session.done = true;
+      renderQuiz();
+    }
+  }
+  else if (action === 'quit-session') { session = null; setView('quiz'); }
+  else if (action === 'toggle-mastered') {
+    const m = state.mistakes[el.dataset.id];
+    if (m) { state = setMistakeMastered(state, el.dataset.id, m.status !== 'mastered'); save(); renderMistakes(); }
+  }
+  else if (action === 'remove-mistake') { state = removeMistake(state, el.dataset.id); save(); renderMistakes(); }
+  else if (action === 'toggle-fiche') { state = toggleFicheReview(state, el.dataset.id); save(); renderFiches(); }
+  else if (action === 'more-fiches') { ficheLimit += 48; renderFiches(); }
+  else if (action === 'more-sources') { sourceLimit += 8; renderKB(); }
+  else if (action === 'card-flip') { cardFlipped = true; renderCards(); }
+  else if (action === 'card-prev') { cardIndex = Math.max(0, cardIndex - 1); cardFlipped = false; renderCards(); }
+  else if (action === 'card-next') { cardIndex = (cardIndex + 1) % Math.max(1, cardQueue.length); cardFlipped = false; renderCards(); }
+  else if (action === 'card-know' || action === 'card-review') {
+    const c = cardQueue[cardIndex];
+    if (c) {
+      const p = cardProgress();
+      p[c.id] = action === 'card-know';
+      saveCardProgress(p);
+      if (action === 'card-review' && c.ficheId && !state.ficheReview[c.ficheId] && ALL_FICHES.some((f) => f.id === c.ficheId)) {
+        state = toggleFicheReview(state, c.ficheId);
+        save();
+      }
+    }
+    cardIndex = (cardIndex + 1) % Math.max(1, cardQueue.length);
+    cardFlipped = false;
+    renderCards();
+  }
+  else if (action === 'sync') triggerSync();
+  else if (action === 'delete-personal' && online) {
+    fetch('/api/personal/' + encodeURIComponent(el.dataset.id), { method: 'DELETE' })
+      .then(() => { toast('Note supprimée. Actualisation du catalogue…'); pollSync(); renderKB(); });
+  }
+  else if (action === 'export') {
+    const blob = new Blob([exportJSON(state)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'revisstl-progression.json'; a.click();
+    URL.revokeObjectURL(a.href);
+  }
+  else if (action === 'import') $('#import-file').click();
+  else if (action === 'reset') $('#confirm-dialog').showModal();
+  else if (action === 'cancel-reset') $('#confirm-dialog').close();
+  else if (action === 'confirm-reset') {
+    state = emptyState(); saveCardProgress({}); save(); session = null; $('#confirm-dialog').close(); render();
+    toast('Progression réinitialisée.');
+  } else if (action === 'cancel-import') $('#import-dialog').close();
+  else if (action === 'confirm-import' && pendingImport) {
+    state = pendingImport; pendingImport = null; save(); session = null; $('#import-dialog').close(); render();
+    toast('Progression importée.');
+  }
 }
 
 document.addEventListener('click', (e) => {
   const tab = e.target.closest('.tab');
   if (tab) { setView(tab.dataset.view); return; }
-
-  const filter = e.target.closest('[data-mistake-filter]');
-  if (filter) { mistakeFilter = filter.dataset.mistakeFilter; renderMistakes(); return; }
-
-  const fSub = e.target.closest('[data-fiche-subject]');
-  if (fSub) { ficheSubject = fSub.dataset.ficheSubject; ficheReviewOnly = false; renderFiches(); return; }
-
-  const fRev = e.target.closest('[data-fiche-review]');
-  if (fRev) { ficheReviewOnly = !ficheReviewOnly; renderFiches(); return; }
-
-  const btn = e.target.closest('[data-action]');
-  if (!btn) return;
-  const action = btn.dataset.action;
-
-  if (action === 'go-quiz') { session = null; setView('quiz'); }
-  else if (action === 'go-dashboard') { session = null; setView('dashboard'); }
-  else if (action === 'quit-session') { session = null; renderQuiz(); }
-  else if (action === 'start-filtered') {
-    const subject = $('#quiz-subject').value;
-    const chapterId = $('#quiz-chapter').value;
-    const limit = Number($('#quiz-limit').value);
-    state = { ...state, prefs: { ...state.prefs, subject, chapterId } };
-    save();
-    startSession(buildSession(state, QUESTIONS, CHAPTERS, { mode: 'all', subject, chapterId, limit }), subjectLabel(subject));
-  } else if (action === 'start-weak') {
-    startSession(buildSession(state, QUESTIONS, CHAPTERS, { mode: 'weak', limit: 10 }), 'Faiblesses');
-  } else if (action === 'start-mistakes') {
-    startSession(buildSession(state, QUESTIONS, CHAPTERS, { mode: 'mistakes', limit: 30 }), 'Mes erreurs');
-  } else if (action === 'start-chapter') {
-    startSession(buildSession(state, QUESTIONS, CHAPTERS, { mode: 'all', chapterId: btn.dataset.chapter, limit: 30 }), chapterById(btn.dataset.chapter)?.title);
-  } else if (action === 'choose' && session && !session.answered) {
-    const q = session.list[session.index];
-    const idx = Number(btn.dataset.index);
-    session.choiceIndex = idx;
-    session.answered = true;
-    if (idx === q.answer) session.correctCount += 1;
-    state = applyAnswer(state, q, idx);
-    save();
-    renderQuiz();
-  } else if (action === 'next-question' && session) {
-    session.index += 1;
-    session.answered = false;
-    session.choiceIndex = null;
-    renderQuiz();
-  } else if (action === 'toggle-mastered') {
-    state = setMistakeMastered(state, btn.dataset.id, btn.dataset.mastered === 'true');
-    save();
-    renderMistakes();
-  } else if (action === 'delete-mistake') {
-    state = removeMistake(state, btn.dataset.id);
-    save();
-    renderMistakes();
-  } else if (action === 'toggle-fiche') {
-    state = toggleFicheReview(state, btn.dataset.id);
-    save();
-    renderFiches();
-  } else if (action === 'export') {
-    exportData();
-  } else if (action === 'import') {
-    $('#import-file').click();
-  } else if (action === 'reset') {
-    $('#confirm-dialog').showModal();
-  } else if (action === 'cancel-reset') {
-    $('#confirm-dialog').close();
-  } else if (action === 'confirm-reset') {
-    state = emptyState();
-    session = null;
-    save();
-    $('#confirm-dialog').close();
-    setView('dashboard');
-    toast('Progression réinitialisée.');
+  const act = e.target.closest('[data-action]');
+  if (act) { handleAction(act.dataset.action, act); return; }
+  const mf = e.target.closest('[data-mistake-filter]');
+  if (mf) {
+    mistakeFilter = mf.dataset.mistakeFilter;
+    $$('[data-mistake-filter]').forEach((x) => x.classList.toggle('chip-active', x === mf));
+    renderMistakes(); return;
+  }
+  const ft = e.target.closest('[data-fiche-track]');
+  if (ft) {
+    ficheTrack = ft.dataset.ficheTrack; ficheReviewOnly = false; ficheLimit = 48;
+    $$('[data-fiche-track], [data-fiche-review]').forEach((x) => x.classList.toggle('chip-active', x === ft));
+    renderFiches(); return;
+  }
+  const fr = e.target.closest('[data-fiche-review]');
+  if (fr) {
+    ficheReviewOnly = true; ficheTrack = 'all'; ficheLimit = 48;
+    $$('[data-fiche-track], [data-fiche-review]').forEach((x) => x.classList.toggle('chip-active', x === fr));
+    renderFiches(); return;
+  }
+  const qt = e.target.closest('[data-quiz-track]');
+  if (qt) {
+    quizTrack = qt.dataset.quizTrack;
+    try { localStorage.setItem('revisstl.track.v1', quizTrack); } catch {}
+    state = { ...state, prefs: { ...state.prefs, chapterId: 'all' } };
+    save(); renderQuiz(); return;
+  }
+  const ct = e.target.closest('[data-card-track]');
+  if (ct) {
+    cardTrack = ct.dataset.cardTrack; cardIndex = 0; cardQueue = [];
+    $$('[data-card-track]').forEach((x) => x.classList.toggle('chip-active', x === ct));
+    renderCards(); return;
   }
 });
 
 document.addEventListener('change', (e) => {
-  if (e.target.id === 'quiz-subject') {
-    state = { ...state, prefs: { ...state.prefs, subject: e.target.value, chapterId: 'all' } };
-    save();
-    renderQuiz();
-  } else if (e.target.id === 'quiz-chapter') {
-    state = { ...state, prefs: { ...state.prefs, chapterId: e.target.value } };
-    save();
-  } else if (e.target.id === 'import-file') {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    file.text().then((text) => {
-      try {
-        state = importJSON(text);
-        session = null;
-        save();
-        render();
-        toast('Progression importée.');
-      } catch (err) {
-        toast(err.message);
-      }
-    });
+  if (e.target.id === 'quiz-chapter') { state = { ...state, prefs: { ...state.prefs, chapterId: e.target.value } }; save(); renderQuiz(); }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'fiche-search') { ficheQuery = e.target.value; ficheLimit = 48; renderFiches(); }
+});
+
+$('#personal-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!online) { toast('Lancez 一键启动.bat pour enregistrer vos notes.'); return; }
+  const payload = {
+    title: $('#personal-title').value.trim(),
+    content: $('#personal-content').value.trim(),
+    subject: $('#personal-subject').value,
+    source: $('#personal-source').value.trim(),
+  };
+  fetch('/api/personal', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    .then((r) => r.json()).then((d) => {
+      if (d.error) { toast(d.error); return; }
+      $('#personal-form').reset();
+      toast('Fiche ajoutée. Catalogue en cours de mise à jour…');
+      pollSync();
+    }).catch(() => toast('Enregistrement impossible.'));
+});
+
+$('#import-file').addEventListener('change', (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  file.text().then((text) => {
+    try { pendingImport = importJSON(text); }
+    catch (err) { toast(err.message); e.target.value = ''; return; }
+    $('#import-dialog-text').textContent = `Ce fichier contient ${pendingImport.answers.length} réponse(s) et ${Object.keys(pendingImport.mistakes).length} erreur(s). Il remplace vos données actuelles.`;
+    $('#import-dialog').showModal();
     e.target.value = '';
+  });
+});
+
+function updateSyncMeta(st) {
+  const el = $('#sync-meta');
+  if (!el) return;
+  const updated = st?.sync?.updatedAt;
+  if (updated) {
+    const d = new Date(updated);
+    const date = Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('fr-FR');
+    el.textContent = `Base du ${date} · ${st.stats?.fiches || ALL_FICHES.length} fiches · ${st.sources || 0} sources`;
+  } else if (online) {
+    el.textContent = `Base locale · ${ALL_FICHES.length} fiches · éduscol + Vive les SVT`;
+  } else {
+    el.textContent = `Hors ligne · base locale (${ALL_FICHES.length} fiches) · lancez 一键启动.bat`;
   }
-});
+}
 
-$('#fiche-search').addEventListener('input', (e) => {
-  ficheQuery = e.target.value;
-  renderFiches();
-});
+function showSyncBar(text, progress) {
+  const bar = $('#sync-bar');
+  bar.hidden = false;
+  bar.innerHTML = `<div class="sync-bar-inner"><span>${esc(text)}</span><div class="bar"><span style="width:${progress}%"></span></div><strong>${progress}%</strong></div>`;
+}
+async function pollSync() {
+  clearInterval(syncTimer);
+  syncTimer = setInterval(async () => {
+    try {
+      const st = await fetch('/api/sync/status').then((r) => r.json());
+      showSyncBar(st.step || 'Synchronisation', st.progress || 0);
+      if (st.state === 'done' || st.state === 'error') {
+        clearInterval(syncTimer);
+        if (st.state === 'error') { toast('Échec de la mise à jour : ' + st.error); $('#sync-bar').hidden = true; return; }
+        const fresh = await import('./kb/kb-data.js?t=' + Date.now());
+        KB = fresh.KNOWLEDGE_BASE;
+        composeCatalog();
+        $('#sync-bar').hidden = true;
+        updateSyncMeta({ sync: { updatedAt: st.updatedAt }, stats: st.stats, sources: st.stats?.sources });
+        render();
+        toast(`Base à jour : ${ALL_CHAPTERS.length} modules, ${ALL_FICHES.length} fiches, ${ALL_CARDS.length} cartes.`);
+      }
+    } catch { clearInterval(syncTimer); $('#sync-bar').hidden = true; }
+  }, 900);
+}
+async function triggerSync() {
+  if (!online) { toast('Mode hors ligne : lancez 一键启动.bat pour activer la mise à jour en 1 clic.'); return; }
+  showSyncBar('Démarrage de la synchronisation…', 2);
+  await fetch('/api/sync', { method: 'POST' }).then((r) => r.json());
+  pollSync();
+}
 
-document.addEventListener('keydown', (e) => {
-  if (!session || view !== 'quiz' || session.answered || session.index >= session.list.length) return;
-  if (e.target.matches('input, select, textarea')) return;
-  const n = Number(e.key);
-  if (n >= 1 && n <= 4) {
-    const q = session.list[session.index];
-    if (n <= q.options.length) {
-      session.choiceIndex = n - 1;
-      session.answered = true;
-      if (session.choiceIndex === q.answer) session.correctCount += 1;
-      state = applyAnswer(state, q, session.choiceIndex);
-      save();
-      renderQuiz();
-    }
+async function boot() {
+  render();
+  try {
+    const st = await fetch('/api/status').then((r) => r.json());
+    online = true;
+    updateSyncMeta(st);
+    if (st.sync?.state === 'running') pollSync();
+  } catch {
+    online = false;
+    updateSyncMeta(null);
   }
-});
-
-render();
+}
+boot();
