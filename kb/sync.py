@@ -20,6 +20,8 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import unicodedata
@@ -748,17 +750,6 @@ def main():
     fiches = [f for f in fiches if any(c["id"] == f["chapterId"] for c in chapters)]
     fiches = list({f["id"]: f for f in fiches}.values())
     cards = build_flashcards(fiches, chapters)
-    auto_questions = build_auto_questions(fiches, chapters, cards)
-    stats["chapters"] = len(chapters)
-    stats["fiches"] = len(fiches)
-    stats["cards"] = len(cards)
-    stats["autoQuestions"] = len(auto_questions)
-
-    save_status("running", "Génération du catalogue hors-ligne", 92, stats)
-    (KB / "qcm-auto.json").write_text(json.dumps(auto_questions, ensure_ascii=False, indent=1), encoding="utf-8")
-    auto_js = "// Généré par kb/sync.py depuis les fiches et définitions de la base. Ne pas éditer à la main.\n"
-    auto_js += "export const AUTO_QUESTIONS = " + json.dumps(auto_questions, ensure_ascii=False, separators=(",", ":")) + ";\n"
-    (KB / "qcm-auto.js").write_text(auto_js, encoding="utf-8")
     payload = {
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "sources": registry,
@@ -767,6 +758,31 @@ def main():
         "cards": cards,
         "stats": stats,
     }
+    (KB / "knowledge.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    save_status("running", "Génération des QCM depuis la base", 92, stats)
+    # Générateur unique (kb/qcm-gen.mjs) : respecte kb/qcm-config.json (quantité configurable).
+    auto_questions = None
+    node = shutil.which("node")
+    if node:
+        try:
+            res = subprocess.run([node, str(KB / "qcm-gen-cli.mjs")], cwd=ROOT,
+                                 capture_output=True, text=True, timeout=180, check=True)
+            auto_questions = json.loads((KB / "qcm-auto.json").read_text(encoding="utf-8"))
+            print(res.stdout.strip(), flush=True)
+        except Exception as exc:
+            print(f"WARN qcm-gen-cli: {exc}", flush=True)
+    if auto_questions is None:
+        auto_questions = build_auto_questions(fiches, chapters, cards)
+        (KB / "qcm-auto.json").write_text(json.dumps(auto_questions, ensure_ascii=False, indent=1), encoding="utf-8")
+        auto_js = "// Généré par kb/sync.py depuis les fiches et définitions de la base. Ne pas éditer à la main.\n"
+        auto_js += "export const AUTO_QUESTIONS = " + json.dumps(auto_questions, ensure_ascii=False, separators=(",", ":")) + ";\n"
+        (KB / "qcm-auto.js").write_text(auto_js, encoding="utf-8")
+    stats["chapters"] = len(chapters)
+    stats["fiches"] = len(fiches)
+    stats["cards"] = len(cards)
+    stats["autoQuestions"] = len(auto_questions)
+    payload["stats"] = stats
     (KB / "knowledge.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     js = "// Généré par kb/sync.py depuis les sources autorisées (eduscol + Vive les SVT). Ne pas éditer à la main.\n"
     js += "export const KNOWLEDGE_BASE = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"

@@ -1,0 +1,7 @@
+{
+  "perChapter": 3,
+  "maxTotal": 1200,
+  "includeWeb": true,
+  "includePersonal": true,
+  "officialOnly": false
+}

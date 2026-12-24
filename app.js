@@ -3,6 +3,7 @@ import { STL_QUESTIONS } from './kb/stl-questions.js';
 import * as kbModule from './kb/kb-data.js';
 import { AUTO_QUESTIONS as AUTO_QCM_INITIAL } from './kb/qcm-auto.js';
 import { VIDEO_INDEX as VIDEO_INDEX_INITIAL } from './kb/videos-data.js';
+import { generateAutoQuestions, normalizeQcmConfig } from './kb/qcm-gen.mjs';
 import { GROUNDS, PACES, COURT, buildCases, judgeCase, courtProgress } from './court.js';
 import {
   STORAGE_KEY, emptyState, normalizeState, applyAnswer, setMistakeMastered,
@@ -44,7 +45,11 @@ function trackOf(ch) {
 }
 
 let KB = kbModule.KNOWLEDGE_BASE;
-let AUTO_QCM = AUTO_QCM_INITIAL;
+let qcmConfig = (() => {
+  try { return normalizeQcmConfig(JSON.parse(localStorage.getItem('revisstl.qcm-config.v1') || '{}')); }
+  catch { return normalizeQcmConfig({}); }
+})();
+let AUTO_QCM = generateAutoQuestions(KB, qcmConfig);
 let VIDEO_INDEX = VIDEO_INDEX_INITIAL;
 let ALL_CHAPTERS = [], ALL_QUESTIONS = [], ALL_FICHES = [], ALL_CARDS = [];
 const chapterById = (id) => ALL_CHAPTERS.find((c) => c.id === id);
@@ -172,6 +177,7 @@ function load() {
 }
 let state = load();
 let quizTrack = (() => { try { return localStorage.getItem('revisstl.track.v1') || 'all'; } catch { return 'all'; } })();
+let quizLimit = (() => { try { return Number(localStorage.getItem('revisstl.limit.v1')) || 10; } catch { return 10; } })();
 let view = 'dashboard';
 let session = null;
 let mistakeFilter = 'open';
@@ -340,7 +346,7 @@ function videoHelp(chapterId, q) {
 }
 
 function renderQuiz() {
-  $('#quiz-subtitle').textContent = `${ALL_QUESTIONS.length} questions corrigées : programmes officiels et cours générés automatiquement depuis la base (${AUTO_QCM.length} QCM auto).`;
+  $('#quiz-subtitle').textContent = `${ALL_QUESTIONS.length} questions corrigées : programmes officiels et ${AUTO_QCM.length} QCM générés depuis la base (${qcmConfig.perChapter} / chapitre, réglable dans « Ma base »).`;
   if (session) { renderQuizRun(); return; }
   $('#quiz-run').hidden = true;
   $('#quiz-setup').hidden = false;
@@ -364,12 +370,13 @@ function renderQuiz() {
     <div class="filter-row" role="group" aria-label="Choisir un parcours">${tracks}</div>
     <div class="setup-grid">
       <label class="field">Chapitre <select id="quiz-chapter"><option value="all">Tous les chapitres du parcours</option>${options}</select></label>
-      <label class="field">Nombre de questions <select id="quiz-limit">${[5, 10, 15, 20, 30].map((n) => `<option value="${n}" ${n === 10 ? 'selected' : ''}>${n} questions</option>`).join('')}</select></label>
+      <label class="field">Nombre de questions <select id="quiz-limit">${[5, 10, 15, 20, 30, 50].map((n) => `<option value="${n}" ${n === quizLimit ? 'selected' : ''}>${n} questions</option>`).join('')}</select></label>
     </div>
     <div class="setup-actions">
       <button type="button" class="btn btn-primary" data-action="start-filtered">Commencer le QCM</button>
       <button type="button" class="btn btn-secondary" data-action="start-weak">Réviser mes faiblesses</button>
       <button type="button" class="btn btn-secondary" data-action="start-mistakes" ${openMistakes(state).length ? '' : 'disabled'}>Refaire mes erreurs (${openMistakes(state).length})</button>
+      <button type="button" class="btn btn-ghost" data-action="go-qcm-config">⚙️ Régler la génération auto</button>
     </div>
     <p class="muted" id="quiz-pool-note">${count} question${count > 1 ? 's' : ''} disponible${count > 1 ? 's' : ''} dans ce parcours.${emptyNote ? ` ${emptyNote} chapitre${emptyNote > 1 ? 's' : ''} sans QCM : consultez « Fiches & sources ».` : ''}</p>`;
 }
@@ -520,7 +527,77 @@ function renderCards() {
     </div>`;
 }
 
+function renderQcmConfig() {
+  const el = $('#qcm-config-panel');
+  if (!el) return;
+  const cfg = qcmConfig;
+  const total = AUTO_QCM.length;
+  const chapters = (KB.chapters || []).length;
+  el.innerHTML = `
+    <div class="section-head">
+      <div>
+        <h2>⚙️ Génération automatique des QCM</h2>
+        <p class="muted">Les questions sont créées depuis ${chapters} chapitres et ${(KB.fiches || []).length} fiches de la base. Réglez le volume puis régénérez instantanément.</p>
+      </div>
+      <span class="badge badge-track" id="qcm-config-count">${total} QCM auto · ${ALL_QUESTIONS.length} au total</span>
+    </div>
+    <div class="setup-grid qcm-config-grid">
+      <label class="field">Questions par chapitre (1–12)
+        <div class="range-row">
+          <input id="qcm-per-chapter" type="range" min="1" max="12" step="1" value="${cfg.perChapter}">
+          <output id="qcm-per-chapter-val" for="qcm-per-chapter">${cfg.perChapter}</output>
+        </div>
+      </label>
+      <label class="field">Plafond total (20–2000)
+        <input id="qcm-max-total" type="number" min="20" max="2000" step="20" value="${cfg.maxTotal}">
+      </label>
+    </div>
+    <div class="filter-row" role="group" aria-label="Réglages rapides">
+      ${[1, 2, 3, 5, 8, 12].map((n) => `<button type="button" class="chip ${cfg.perChapter === n ? 'chip-active' : ''}" data-qcm-preset="${n}">${n} / chapitre</button>`).join('')}
+    </div>
+    <div class="qcm-config-checks">
+      <label class="check-field"><input id="qcm-include-web" type="checkbox" ${cfg.includeWeb ? 'checked' : ''}> Vive les SVT &amp; PDF</label>
+      <label class="check-field"><input id="qcm-include-personal" type="checkbox" ${cfg.includePersonal ? 'checked' : ''}> Mes notes personnelles</label>
+      <label class="check-field"><input id="qcm-official-only" type="checkbox" ${cfg.officialOnly ? 'checked' : ''}> Modules officiels STL uniquement</label>
+    </div>
+    <div class="setup-actions">
+      <button type="button" class="btn btn-primary" data-action="qcm-config-apply">Appliquer et régénérer</button>
+      <button type="button" class="btn btn-secondary" data-action="sync">⚡ Actualiser la base puis régénérer</button>
+    </div>`;
+}
+
+function readQcmConfigForm() {
+  const cfg = {
+    perChapter: Number($('#qcm-per-chapter')?.value || qcmConfig.perChapter),
+    maxTotal: Number($('#qcm-max-total')?.value || qcmConfig.maxTotal),
+    includeWeb: $('#qcm-include-web')?.checked !== false,
+    includePersonal: $('#qcm-include-personal')?.checked !== false,
+    officialOnly: !!$('#qcm-official-only')?.checked,
+  };
+  return normalizeQcmConfig(cfg);
+}
+
+async function applyQcmConfig(cfg, { notify = true } = {}) {
+  qcmConfig = normalizeQcmConfig(cfg);
+  AUTO_QCM = generateAutoQuestions(KB, qcmConfig);
+  try { localStorage.setItem('revisstl.qcm-config.v1', JSON.stringify(qcmConfig)); } catch {}
+  composeCatalog();
+  render();
+  if (online) {
+    try {
+      const res = await fetch('/api/qcm-config', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(qcmConfig),
+      }).then((r) => r.json());
+      if (res.error) throw new Error(res.error);
+    } catch {}
+  }
+  const localStore = window.__REVISSTL_SAVE_BUNDLE__;
+  if (typeof localStore === 'function') localStore('qcmConfig', qcmConfig);
+  if (notify) toast(`${AUTO_QCM.length} QCM générés depuis la base (${qcmConfig.perChapter} / chapitre).`);
+}
+
 function renderKB() {
+  renderQcmConfig();
   const stats = KB.stats || {};
   $('#kb-stats').innerHTML = [
     ['Sources indexées', String((KB.sources || []).length), ''],
@@ -564,7 +641,7 @@ function startSession(list) {
 function startFiltered(track = null, chapterId = null) {
   const t = track ?? quizTrack ?? 'all';
   const c = chapterId ?? state.prefs.chapterId ?? 'all';
-  const limit = Number($('#quiz-limit')?.value || 10);
+  const limit = Number($('#quiz-limit')?.value || quizLimit || 10);
   let pool = ALL_QUESTIONS.filter((q) => {
     const ch = chapterById(q.chapterId);
     if (!ch) return false;
@@ -877,6 +954,8 @@ function handleAction(action, el) {
     renderCards();
   }
   else if (action === 'sync') triggerSync();
+  else if (action === 'go-qcm-config') { session = null; setView('kb'); }
+  else if (action === 'qcm-config-apply') applyQcmConfig(readQcmConfigForm());
   else if (action === 'delete-personal' && online) {
     fetch('/api/personal/' + encodeURIComponent(el.dataset.id), { method: 'DELETE' })
       .then(() => { toast('Note supprimée. Actualisation du catalogue…'); pollSync(); renderKB(); });
@@ -923,6 +1002,15 @@ document.addEventListener('click', (e) => {
     $$('[data-fiche-track], [data-fiche-review]').forEach((x) => x.classList.toggle('chip-active', x === fr));
     renderFiches(); return;
   }
+  const qp = e.target.closest('[data-qcm-preset]');
+  if (qp) {
+    const el = $('#qcm-per-chapter');
+    if (el) el.value = qp.dataset.qcmPreset;
+    const out = $('#qcm-per-chapter-val');
+    if (out) out.value = qp.dataset.qcmPreset;
+    $$('[data-qcm-preset]').forEach((x) => x.classList.toggle('chip-active', x === qp));
+    return;
+  }
   const qt = e.target.closest('[data-quiz-track]');
   if (qt) {
     quizTrack = qt.dataset.quizTrack;
@@ -946,12 +1034,21 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener('change', (e) => {
   if (e.target.id === 'quiz-chapter') { state = { ...state, prefs: { ...state.prefs, chapterId: e.target.value } }; save(); renderQuiz(); }
+  else if (e.target.id === 'quiz-limit') { quizLimit = Number(e.target.value) || 10; try { localStorage.setItem('revisstl.limit.v1', String(quizLimit)); } catch {} }
   else if (e.target.id === 'court-pace') { courtPace = e.target.value; }
   else if (e.target.id === 'court-limit') { courtLimit = Number(e.target.value) || COURT.caseCount; }
   else if (e.target.id === 'court-seed') { courtSeed = Number(e.target.value) || 2026; }
+  else if (e.target.id === 'qcm-per-chapter') {
+    const out = $('#qcm-per-chapter-val'); if (out) out.value = e.target.value;
+    $$('[data-qcm-preset]').forEach((x) => x.classList.toggle('chip-active', Number(x.dataset.qcmPreset) === Number(e.target.value)));
+  }
 });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'fiche-search') { ficheQuery = e.target.value; ficheLimit = 48; renderFiches(); }
+  else if (e.target.id === 'qcm-per-chapter') {
+    const out = $('#qcm-per-chapter-val'); if (out) out.value = e.target.value;
+    $$('[data-qcm-preset]').forEach((x) => x.classList.toggle('chip-active', Number(x.dataset.qcmPreset) === Number(e.target.value)));
+  }
 });
 
 $('#personal-form').addEventListener('submit', (e) => {
@@ -1015,10 +1112,9 @@ async function pollSync() {
         if (st.state === 'error') { toast('Échec de la mise à jour : ' + st.error); $('#sync-bar').hidden = true; return; }
         const stamp = Date.now();
         const fresh = await import('./kb/kb-data.js?t=' + stamp);
-        const freshQcm = await import('./kb/qcm-auto.js?t=' + stamp);
         const freshVideos = await import('./kb/videos-data.js?t=' + stamp);
         KB = fresh.KNOWLEDGE_BASE;
-        AUTO_QCM = freshQcm.AUTO_QUESTIONS;
+        AUTO_QCM = generateAutoQuestions(KB, qcmConfig);
         VIDEO_INDEX = freshVideos.VIDEO_INDEX;
         composeCatalog();
         $('#sync-bar').hidden = true;
@@ -1032,11 +1128,42 @@ async function pollSync() {
 async function triggerSync() {
   if (!online) { toast('Mode hors ligne : lancez 一键启动.bat pour activer la mise à jour en 1 clic.'); return; }
   showSyncBar('Démarrage de la synchronisation…', 2);
-  await fetch('/api/sync', { method: 'POST' }).then((r) => r.json());
+  await fetch('/api/sync', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(qcmConfig),
+  }).then((r) => r.json());
   pollSync();
 }
 
+//android-bundle-start
+function loadLocalBundle() {
+  try {
+    const raw = localStorage.getItem('revisstl.bundle.v1');
+    if (!raw) return false;
+    const b = JSON.parse(raw);
+    if (!b?.knowledge?.chapters?.length) return false;
+    KB = b.knowledge;
+    if (b.videos?.chapters) VIDEO_INDEX = b.videos;
+    if (b.qcmConfig) qcmConfig = normalizeQcmConfig(b.qcmConfig);
+    AUTO_QCM = generateAutoQuestions(KB, qcmConfig);
+    composeCatalog();
+    return true;
+  } catch { return false; }
+}
+window.__REVISSTL_SAVE_BUNDLE__ = (key, value) => {
+  if (key !== 'qcmConfig') return;
+  try {
+    const raw = localStorage.getItem('revisstl.bundle.v1');
+    if (raw) {
+      const b = JSON.parse(raw);
+      b.qcmConfig = value;
+      localStorage.setItem('revisstl.bundle.v1', JSON.stringify(b));
+    }
+  } catch {}
+};
+//android-bundle-end
+
 async function boot() {
+  loadLocalBundle();
   render();
   try {
     const st = await fetch('/api/status').then((r) => r.json());

@@ -1,15 +1,17 @@
 // Serveur local zéro-dépendance pour RévisSTL : fichiers statiques + synchronisation 1-clic du catalogue.
 import http from 'node:http';
+import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4173);
-const HOST = '127.0.0.1';
+const HOST = process.env.HOST || '127.0.0.1';
 const STATUS = path.join(ROOT, 'kb', 'sync-status.json');
 const PERSONAL = path.join(ROOT, 'kb', 'personal.json');
+const QCM_CONFIG = path.join(ROOT, 'kb', 'qcm-config.json');
 const NO_OPEN = process.argv.includes('--no-open');
 
 const MIME = {
@@ -23,7 +25,13 @@ const MIME = {
 let syncChild = null;
 
 function send(res, code, body, type = 'application/json; charset=utf-8') {
-  res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' });
+  res.writeHead(code, {
+    'Content-Type': type,
+    'Cache-Control': 'no-store',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+  });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
 
@@ -53,11 +61,42 @@ function readPersonal() {
   catch { return { notes: [] }; }
 }
 
+function readQcmConfig() {
+  try { return JSON.parse(fs.readFileSync(QCM_CONFIG, 'utf-8')); }
+  catch { return { perChapter: 3, maxTotal: 1200, includeWeb: true, includePersonal: true, officialOnly: false }; }
+}
+
+function saveQcmConfig(raw) {
+  const clamp = (v, lo, hi, fallback) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.max(lo, Math.min(hi, Math.round(n))) : fallback;
+  };
+  const prev = readQcmConfig();
+  const cfg = {
+    perChapter: clamp(raw.perChapter, 1, 12, prev.perChapter),
+    maxTotal: clamp(raw.maxTotal, 20, 2000, prev.maxTotal),
+    includeWeb: raw.includeWeb !== undefined ? !!raw.includeWeb : prev.includeWeb !== false,
+    includePersonal: raw.includePersonal !== undefined ? !!raw.includePersonal : prev.includePersonal !== false,
+    officialOnly: raw.officialOnly !== undefined ? !!raw.officialOnly : !!prev.officialOnly,
+  };
+  fs.writeFileSync(QCM_CONFIG, JSON.stringify(cfg, null, 2), 'utf-8');
+  return cfg;
+}
+
+function regenerateQcm() {
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'kb', 'qcm-gen-cli.mjs')], {
+    cwd: ROOT, encoding: 'utf-8', timeout: 120000,
+  });
+  if (r.status !== 0) throw new Error(r.stderr || 'Échec de génération des QCM');
+  return r.stdout.trim();
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${HOST}:${PORT}`);
   const pathname = decodeURIComponent(url.pathname);
 
   try {
+    if (req.method === 'OPTIONS') return send(res, 204, '');
     if (pathname === '/api/status' && req.method === 'GET') {
       let kb = {};
       try { kb = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb', 'knowledge.json'), 'utf-8')); } catch {}
@@ -70,7 +109,35 @@ const server = http.createServer(async (req, res) => {
         personalNotes: readPersonal().notes.length,
       });
     }
+    if (pathname === '/api/qcm-config' && req.method === 'GET') {
+      let count = 0;
+      try { count = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb', 'qcm-auto.json'), 'utf-8')).length; } catch {}
+      return send(res, 200, { config: readQcmConfig(), autoQuestions: count });
+    }
+    if (pathname === '/api/qcm-config' && req.method === 'POST') {
+      const cfg = saveQcmConfig(await readJSON(req));
+      const log = regenerateQcm();
+      return send(res, 200, { ok: true, config: cfg, autoQuestions: JSON.parse(fs.readFileSync(path.join(ROOT, 'kb', 'qcm-auto.json'), 'utf-8')).length, log });
+    }
+    if (pathname === '/api/bundle' && req.method === 'GET') {
+      const read = (name, fallback) => {
+        try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'kb', name), 'utf-8')); }
+        catch { return fallback; }
+      };
+      return send(res, 200, {
+        version: 1,
+        generatedAt: read('knowledge.json', {}).generatedAt || '',
+        knowledge: read('knowledge.json', {}),
+        autoQuestions: read('qcm-auto.json', []),
+        videos: read('videos.json', { chapters: {} }),
+        config: readQcmConfig(),
+      });
+    }
     if (pathname === '/api/sync' && req.method === 'POST') {
+      const body = await readJSON(req);
+      if (body && (body.perChapter !== undefined || body.maxTotal !== undefined || body.includeWeb !== undefined || body.includePersonal !== undefined || body.officialOnly !== undefined)) {
+        saveQcmConfig(body);
+      }
       return send(res, 200, startSync());
     }
     if (pathname === '/api/sync/status' && req.method === 'GET') {
@@ -121,6 +188,10 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   console.log(`RévisSTL prêt : http://${HOST}:${PORT}`);
+  if (HOST === '0.0.0.0') {
+    const ips = Object.values(os.networkInterfaces()).flat().filter((n) => n && n.family === 'IPv4' && !n.internal).map((n) => n.address);
+    for (const ip of ips) console.log(`  Adresse tablette : http://${ip}:${PORT}`);
+  }
   if (!NO_OPEN) {
     const cmd = process.platform === 'win32'
       ? `start "" "http://${HOST}:${PORT}"`

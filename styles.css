@@ -370,3 +370,14 @@ h3 { font-size: 1rem; }
   .court-bubble-witness { order: 2; }
   .court-bubble-defender { order: 3; }
 }
+
+/* --- Réglage du nombre de QCM générés depuis la base --- */
+.qcm-config-panel { margin-bottom: 18px; }
+.qcm-config-panel .section-head { align-items: center; flex-wrap: wrap; gap: 10px; }
+.qcm-config-grid { align-items: end; }
+.range-row { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.range-row input[type="range"] { flex: 1 1 120px; min-width: 90px; accent-color: var(--primary); min-height: 44px; }
+.range-row output { min-width: 42px; text-align: center; font-size: 1.05rem; font-weight: 750; color: var(--primary); }
+.qcm-config-checks { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 14px 0; }
+.check-field { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.92rem; cursor: pointer; }
+.check-field input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); flex: 0 0 auto; }

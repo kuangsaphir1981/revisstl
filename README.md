@@ -1,6 +1,6 @@
 # RévisSTL — Biochimie · Biologie · Biotechnologies (Terminale STL)
 
-Application de révision en français pour la **série STL (Sciences et Technologies de Laboratoire)**, spécialité **Biochimie-biologie-biotechnologies** : QCM corrigés (dont des QCM **générés automatiquement depuis la base**), **⚖️ Le Procès de la Biochimie (salle d’audience illustrée, mode « Objection ! »)**, cartes mémoire, fiches issues des programmes officiels, **vidéos YouTube de remédiation proposées après chaque erreur**, carnet d’erreurs et carte des lacunes. Une base de connaissances locale peut être complétée **en un clic** depuis les sources autorisées, et enrichie avec vos propres notes (qui génèrent aussi leurs QCM). Licence MIT.
+Application de révision en français pour la **série STL (Sciences et Technologies de Laboratoire)**, spécialité **Biochimie-biologie-biotechnologies** : QCM corrigés (dont des QCM **générés automatiquement depuis la base, en quantité réglable 1 à 12 par chapitre**), **⚖️ Le Procès de la Biochimie (salle d’audience illustrée, mode « Objection ! »)**, cartes mémoire, fiches issues des programmes officiels, **vidéos YouTube de remédiation proposées après chaque erreur**, carnet d’erreurs et carte des lacunes. Une base de connaissances locale peut être complétée **en un clic** depuis les sources autorisées, enrichie avec vos propres notes (qui génèrent aussi leurs QCM), et **empaquetée en application Android installable sur tablette** avec mises à jour personnalisées. Licence MIT.
 
 Le mode « Procès » adapte la mécanique `courtroom-reaction` du projet [Game-Anything](https://github.com/HKUDS/Game-Anything) (HKUDS, MIT) : l’accusation dépose une affirmation, l’élève la confronte à une pièce à conviction sourcée, puis valide le dossier ou crie « Objection ! » en citant le motif scientifique exact (définition, mécanisme, valeur/condition, méthode).
 
@@ -23,7 +23,7 @@ node server.mjs
 3. **⚖️ Procès** → salle d’audience illustrée (juge, accusation, défense, jury, bulles de dialogue, pièce à conviction) : choisissez parcours, cadence (Libre, Standard 25 s, Live wire 12 s), nombre de dossiers et tirage (`seed`) pour rejouer exactement la même audience. Chaque dossier montre une déposition à vérifier contre une pièce à conviction sourcée ; validez le dossier ou criez « Objection ! » avec le bon motif. Objection juste : +12 jury ; erreur : −8 jury et 1 avertissement ; objectif 60 points avant 3 avertissements. Chaque décision alimente le carnet d’erreurs et propose les vidéos de remédiation.
 4. **Cartes mémoire** → définitions et notions clés ; « À revoir » marque la fiche correspondante dans le tableau de bord.
 5. **Fiches & sources** → fiches recherchables, avec lien vers la source officielle ou le cours d’origine.
-6. **Ma base** → bouton « ⚡ 1 clic : actualiser », ajout/suppression de notes personnelles (converties automatiquement en QCM à la prochaine syncro), consultation des PDF téléchargés.
+6. **Ma base** → **⚙️ Génération automatique des QCM** : réglez le nombre de questions par chapitre (1–12, presets rapides), le plafond total (20–2000) et les sources (Vive les SVT, notes personnelles, modules officiels uniquement), puis « Appliquer et régénérer » : les QCM sont recalculés instantanément depuis la base et le réglage est conservé. Bouton « ⚡ 1 clic : actualiser », ajout/suppression de notes personnelles (converties automatiquement en QCM), consultation des PDF téléchargés.
 
 Pendant un QCM, les touches **1 à 4** permettent de répondre au clavier.
 
@@ -33,16 +33,35 @@ Pendant un QCM, les touches **1 à 4** permettent de répondre au clavier.
 |---|---|
 | Sources | `eduscol.education.gouv.fr` (programmes officiels STL Première/Terminale, sujets specimens, glossaire) + `www.vivelessvt.com` (cours de SVT, fiches PDF) |
 | Modules | 100+ modules : S1–S4, T1–T10, L1–L3 (Terminale BBB), M01–M08 (1re STL), cours SVT, tronc commun |
-| QCM | **251 questions** corrigées : 135 QCM ciblés + **116 QCM générés automatiquement** depuis les concepts officiels (notion ↔ module, 2 par section S/T/L) ; chaque section dispose de QCM |
-| ⚖️ Procès | 251 dossiers rejouables (tirage déterministe) dans une salle d’audience illustrée, 4 motifs d’objection, 3 cadences, pièces à conviction sourcées |
+| QCM | **444 questions** corrigées par défaut : 135 QCM ciblés + **309 QCM générés automatiquement** (1 à 12 par chapitre, jusqu’à 2000 au total, réglable dans l’interface) ; chaque section dispose de QCM |
+| ⚖️ Procès | 444 dossiers rejouables (tirage déterministe) dans une salle d’audience illustrée, 4 motifs d’objection, 3 cadences, pièces à conviction sourcées |
 | Vidéos | **309 vidéos YouTube francophones** indexées sur 103 chapitres + recherche ciblée, proposées automatiquement après une erreur |
 | Fiches | 315 fiches de notions avec attribution de source |
 | Cartes mémoire | 312 cartes (définitions sourcées + QCM reconvertis) |
 | Hors ligne | Programmes PDF et cours HTML conservés dans `kb/sources/` ; l’application fonctionne sans internet une fois la base générée (les liens YouTube nécessitent internet) |
 
-**Mise à jour automatique** : `POST /api/sync` lance `kb/sync.py`, qui télécharge/actualise uniquement les sources autorisées (allowlist), extrait les modules et notions, **régénère les QCM automatiques** (`kb/qcm-auto.js`) et l’index vidéo (`kb/videos-data.js`, cache 14 jours, `--refresh-videos` pour forcer), sans recharger la page. Une note personnelle ajoutée dans « Ma base » est intégrée et génère aussi ses propres QCM à la prochaine synchronisation.
+**Mise à jour automatique** : `POST /api/sync` lance `kb/sync.py`, qui télécharge/actualise uniquement les sources autorisées (allowlist), extrait les modules et notions, puis appelle le générateur unique `kb/qcm-gen.mjs` (`kb/qcm-config.json` = quantité choisie) pour régénérer `kb/qcm-auto.js` et l’index vidéo (`kb/videos-data.js`, cache 14 jours, `--refresh-videos` pour forcer), sans recharger la page. Une note personnelle ajoutée dans « Ma base » est intégrée et génère aussi ses propres QCM.
+
+**API de configuration & paquets** : `GET/POST /api/qcm-config` lit/modifie la quantité et régénère les QCM ; `GET /api/bundle` expose un paquet complet (connaissances + QCM + vidéos + réglage) consommé par l’application Android.
 
 > Vive les SVT est un site de ressources pédagogiques (cours, fiches PDF, sujets de Bac) : il ne publie pas de banque de QCM corrigés. Les QCM automatiques sont donc construits localement à partir des **concepts extraits des programmes officiels eduscol** et de vos notes personnelles, avec source et explication sur chaque question.
+
+## 📱 Application Android (tablette, hors ligne, personnalisable)
+
+L’APK signé est prêt dans **`dist/RevisSTL_v1.0.0.apk`** (~265 Ko). Copiez-le sur la tablette Android (USB, WeChat, drive…), autorisez « Sources inconnues » puis ouvrez-le : l’application s’installe et fonctionne **entièrement hors ligne** (103 chapitres, 315 fiches, 309 vidéos indexées, QCM, cartes, Procès, carnet d’erreurs, réglage du nombre de QCM).
+
+**Mises à jour personnalisées dans l’onglet « Ma base » → « 📱 RévisSTL Android · version personnalisée »** :
+1. **Depuis le serveur** : renseignez l’adresse de l’ordinateur affichée par `一键启动(平板同步).bat` (ex. `http://192.168.1.10:4173`), puis « ⬇ Actualiser depuis le serveur ». Ce bat ouvre le serveur sur le réseau local (`HOST=0.0.0.0`) ; le `一键启动.bat` standard reste limité à `127.0.0.1`.
+2. **Par fichier .json** : exportez le paquet `GET /api/bundle` sur l’ordinateur, transférez-le sur la tablette, puis « 📂 Importer un paquet .json » (ou utilisez le sélecteur de fichiers Android).
+3. **Notes personnelles locales** : ajoutez un cours dans le panneau Android ; il est fusionné dans la base et génère immédiatement ses propres QCM (fonctionne hors ligne).
+4. **Revenir à la base intégrée** : bouton « ↩ Revenir à la base intégrée ».
+5. Le **nombre de QCM générés** reste réglable dans le même onglet (« ⚙️ Génération automatique des QCM »), et la progression se sauvegarde sur la tablette.
+
+**Reconstruire une version personnalisée** :
+1. Modifiez `android/config.json` : `appName` (nom affiché), `apkName` (nom du fichier), `applicationId` (identifiant Play), `versionName`/`versionCode`, `themeColor` (couleur barre d’état & icône), `defaultSyncUrl` (adresse de mise à jour par défaut).
+2. Double-cliquez sur **`android/一键打包APK.bat`** (ou `node android/build.mjs`). L’APK est régénéré et signé dans `dist/` en quelques secondes, sans Gradle ni npm.
+3. **Conservez `android/revisstl.keystore`** : la même clé de signature est obligatoire pour qu’une nouvelle version puisse remplacer l’ancienne sur la tablette sans conflit.
+4. Prérequis de construction : Android SDK `platforms;android-35` + `build-tools;35.0.0` (par défaut `C:\Users\kawai\.android-sdk-revisstl`, surchargeable via `ANDROID_HOME`) et JDK (Android Studio `jbr`, surchargeable via `JAVA_HOME`).
 
 ## Vos données
 
@@ -61,17 +80,20 @@ Progression dans le `localStorage` (`revisbiochim.v1`), notes personnelles et ca
 | `verify/court-check.mjs` | 4 propriétés du mode « Procès » (déterminisme, sources, jugement, barème) |
 | `verify/chapter-check.mjs`, `verify/auto-check.mjs` | 3 propriétés de correspondance chapitre ↔ QCM + 3 propriétés du contenu généré (QCM auto + index vidéo) |
 | `kb/stl-questions.js` | 135 QCM ciblés Terminale STL (programme officiel) |
-| `kb/sync.py` | Collecte allowlist, génération QCM auto et index vidéo → `kb/knowledge.json`, `kb/kb-data.js`, `kb/qcm-auto.js`, `kb/videos-data.js` |
+| `kb/sync.py` | Collecte allowlist (eduscol + Vive les SVT) et index vidéo → `kb/knowledge.json`, `kb/kb-data.js`, `kb/videos-data.js` |
+| `kb/qcm-gen.mjs`, `kb/qcm-gen-cli.mjs`, `kb/qcm-config.json` | Générateur unique de QCM piloté par la quantité configurée (partagé par le serveur, le navigateur et Android) |
 | `kb/kb-data.js`, `kb/qcm-auto.js`, `kb/videos-data.js` | Catalogue, QCM générés et index vidéo (générés, ne pas éditer à la main) |
-| `server.mjs` | Serveur local zéro-dépendance + API `/api/sync`, `/api/personal`, `/api/status` |
-| `一键启动.bat` | Lancement Windows en un double-clic |
+| `server.mjs` | Serveur local zéro-dépendance + API `/api/sync`, `/api/personal`, `/api/status`, `/api/qcm-config`, `/api/bundle` |
+| `一键启动.bat`, `一键启动(平板同步).bat`, `导出平板更新包.bat` | Lancement Windows, mode réseau local pour tablette, export du paquet `.json` hors ligne |
+| `android/` | Projet Android (activité WebView, pont natif, `config.json`, `build.mjs`, `一键打包APK.bat`, `revisstl.keystore`) |
+| `dist/RevisSTL_v1.0.0.apk`, `dist/revisstl-bundle.json` | APK signé installable et paquet de mise à jour hors ligne |
 
 ## Vérification rapide
 
 ```bash
 node --check app.js && node --check court.js && node --check server.mjs
-node verify/check.mjs && node verify/kb-check.mjs && node verify/court-check.mjs && node verify/chapter-check.mjs && node verify/auto-check.mjs
-python kb/sync.py
+node verify/check.mjs && node verify/kb-check.mjs && node verify/court-check.mjs && node verify/chapter-check.mjs && node verify/auto-check.mjs && node verify/qcm-config-check.mjs
+node android/build.mjs && node android/export-bundle.mjs
 ```
 
 ## 中文速览（老板 / 女儿）
@@ -80,3 +102,5 @@ python kb/sync.py
 3. 属实 →「✓ Confirmer le dossier」；有错 → 选「Objection : …」四项中的**正确反驳理由**（定义 / 机制 / 数值条件 / 实验方法），法官会落槌裁决。答错自动进「Mes erreurs」，首页查漏看板同步更新。
 4. 可切换「Libre / 25 s / 12 s」节奏、5/8/12 份卷宗与 `seed` 编号（同 seed 可复现同一套卷宗）。
 5. **QCM 或法庭答错时**会自动推送 2 条对应知识点的 YouTube 法语讲解视频 + 精准搜索链接；点「⚡ Actualiser la base」会一并刷新自动生成的 QCM 与视频索引。
+6. **自定义题量**：进入「Ma base」→「⚙️ Génération automatique des QCM」，拖动滑块/点预设（1~12 题每章）、设总上限，点「Appliquer et régénérer」即时生效；同步时自动沿用该设置。
+7. **安卓平板 App**：把 `dist/RevisSTL_v1.0.0.apk` 传到平板直接安装，内置完整知识库、离线可用。更新方式三选一：① 电脑跑 `一键启动(平板同步).bat`，在 App 里填显示的地址一键更新；② 电脑跑 `导出平板更新包.bat`，把 `dist/revisstl-bundle.json` 传到平板点「📂 Importer un paquet .json」；③ 直接在 App 里加个人笔记自动生成 QCM。要改 App 名称/颜色/包名/版本号/默认服务器地址，编辑 `android/config.json` 后双击 `android/一键打包APK.bat`；**务必保留 `android/revisstl.keystore`** 才能覆盖升级。

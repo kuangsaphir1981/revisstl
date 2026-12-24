@@ -41,3 +41,13 @@ ts	id	event	commit	hash	note	result
 2026-12-24T16:48:29Z	auto-qcm-and-videos	mutate	b635d1a	9189d555cbe50a2f	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/auto-qcm-and-videos.txt	killed 1 of 1
 2026-12-24T16:51:49Z	stl-catalogue-consistency	run	b635d1a	ba3cd0c1666d171e	exit 0, 0.3 s	holds
 2026-12-24T16:51:50Z	stl-catalogue-consistency	sync	b635d1a	ba3cd0c1666d171e	Final sync: 41 allowlisted sources, 103 chapters, 315 fiches, 61 cards, 116 auto QCM, 103 video chapters	holds
+2026-12-24T17:00:55Z	auto-qcm-and-videos	run	7a40cac	4cf21a6fbba64c5d	exit 0, 0.4 s	holds
+2026-12-24T17:00:56Z	auto-qcm-and-videos	sync	7a40cac	4cf21a6fbba64c5d	Configurable generator kb/qcm-gen.mjs shared by sync, server and Android; auto-check.mjs passes	holds
+2026-12-24T17:01:00Z	qcm-volume-control	add	7a40cac	16ea7e0afc5bad6d	Generated QCM volume grows with perChapter, respects maxTotal, honours source filters and always yields four distinct options with a valid answer	unchecked
+2026-12-24T17:01:00Z	qcm-volume-control	run	7a40cac	16ea7e0afc5bad6d	exit 0, 0.5 s	holds
+2026-12-24T17:01:15Z	qcm-volume-control	mutate	7a40cac	16ea7e0afc5bad6d	killed 1, survived 19, invalid 0. 20 planted of 361 possible, seed 1. Report in verify/mutation/qcm-volume-control.txt	killed 1 of 20
+2026-12-24T17:01:56Z	qcm-volume-control	mutate	7a40cac	49ccff7dced8230e	killed 10, survived 20, invalid 0. 30 planted of 369 possible, seed 1. Report in verify/mutation/qcm-volume-control.txt	killed 10 of 30
+2026-12-24T17:02:00Z	auto-qcm-and-videos	run	7a40cac	d2b796bb3cda79b8	exit 0, 0.3 s	holds
+2026-12-24T17:02:01Z	auto-qcm-and-videos	sync	7a40cac	d2b796bb3cda79b8	Global prompt dedup and empty-title fallback in kb/qcm-gen.mjs	holds
+2026-12-24T17:02:01Z	qcm-volume-control	run	7a40cac	49ccff7dced8230e	exit 0, 0.5 s	holds
+2026-12-24T17:02:02Z	qcm-volume-control	sync	7a40cac	49ccff7dced8230e	Mutation 10/30 (33%); strengthened prompt/difficulty/chapter assertions	holds

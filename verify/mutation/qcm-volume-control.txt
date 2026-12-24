@@ -1,0 +1,69 @@
+$ node verify/qcm-config-check.mjs
+mutate qcm-volume-control
+files kb/qcm-gen.mjs
+planted 30 of 369 possible edits (sampled, seed 1, at most 30).
+killed    10. The check failed on a planted defect.
+survived  20. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     10 of 30 caught of the defects that ran, 33.3%.
+
+survivors. Each is a defect the check did not notice.
+  kb/qcm-gen.mjs:35  compare: < becomes <=
+  kb/qcm-gen.mjs:39  number: 0 becomes 1
+  kb/qcm-gen.mjs:62  condition: !t || seen.has(t.toLowerCase()) becomes false
+  kb/qcm-gen.mjs:74  condition: !pt becomes true
+  kb/qcm-gen.mjs:74  condition: !pt becomes false
+  kb/qcm-gen.mjs:86  number: 0 becomes 1
+  kb/qcm-gen.mjs:117  logic: || becomes &&
+  kb/qcm-gen.mjs:130  word: 'moyen' becomes 'Source'
+  kb/qcm-gen.mjs:147  compare: === becomes !==
+  kb/qcm-gen.mjs:148  compare: >= becomes >
+  kb/qcm-gen.mjs:160  condition: out.length >= cfg.maxTotal becomes false
+  kb/qcm-gen.mjs:175  logic: && becomes ||
+  kb/qcm-gen.mjs:181  word: 'facile' becomes 'moyen'
+  kb/qcm-gen.mjs:182  operand: delete kind === 1 &&
+  kb/qcm-gen.mjs:182  number: 1 becomes 0
+  kb/qcm-gen.mjs:189  operand: delete kind === 2 &&
+  kb/qcm-gen.mjs:189  compare: >= becomes >
+  kb/qcm-gen.mjs:208  logic: && becomes ||
+  kb/qcm-gen.mjs:208  logic: && becomes ||
+  kb/qcm-gen.mjs:215  word: 'moyen' becomes 'personnel'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    kb/qcm-gen.mjs:21  compare: !== becomes ===. exit 1
+  survived  kb/qcm-gen.mjs:35  compare: < becomes <=
+  survived  kb/qcm-gen.mjs:39  number: 0 becomes 1
+  survived  kb/qcm-gen.mjs:62  condition: !t || seen.has(t.toLowerCase()) becomes false
+  survived  kb/qcm-gen.mjs:74  condition: !pt becomes true
+  survived  kb/qcm-gen.mjs:74  condition: !pt becomes false
+  survived  kb/qcm-gen.mjs:86  number: 0 becomes 1
+  killed    kb/qcm-gen.mjs:92  compare: === becomes !==. exit 1
+  killed    kb/qcm-gen.mjs:113  logic: || becomes &&. exit 1
+  survived  kb/qcm-gen.mjs:117  logic: || becomes &&
+  survived  kb/qcm-gen.mjs:130  word: 'moyen' becomes 'Source'
+  killed    kb/qcm-gen.mjs:132  logic: || becomes &&. exit 1
+  killed    kb/qcm-gen.mjs:134  number: 4 becomes 5. exit 1
+  survived  kb/qcm-gen.mjs:147  compare: === becomes !==
+  survived  kb/qcm-gen.mjs:148  compare: >= becomes >
+  survived  kb/qcm-gen.mjs:160  condition: out.length >= cfg.maxTotal becomes false
+  killed    kb/qcm-gen.mjs:168  arithmetic: % becomes *. exit 1
+  survived  kb/qcm-gen.mjs:175  logic: && becomes ||
+  survived  kb/qcm-gen.mjs:181  word: 'facile' becomes 'moyen'
+  survived  kb/qcm-gen.mjs:182  operand: delete kind === 1 &&
+  survived  kb/qcm-gen.mjs:182  number: 1 becomes 0
+  killed    kb/qcm-gen.mjs:188  word: 'facile' becomes 'svt-web'. exit 1
+  survived  kb/qcm-gen.mjs:189  operand: delete kind === 2 &&
+  survived  kb/qcm-gen.mjs:189  compare: >= becomes >
+  killed    kb/qcm-gen.mjs:196  word: 'moyen' becomes 'svt-web'. exit 1
+  killed    kb/qcm-gen.mjs:203  word: 'moyen' becomes 'perso-'. exit 1
+  survived  kb/qcm-gen.mjs:208  logic: && becomes ||
+  survived  kb/qcm-gen.mjs:208  logic: && becomes ||
+  survived  kb/qcm-gen.mjs:215  word: 'moyen' becomes 'personnel'
+  killed    kb/qcm-gen.mjs:221  word: 'facile' becomes 'personnel'. exit 1
