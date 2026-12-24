@@ -1300,8 +1300,8 @@
   "options": [
    "Notions fondamentales",
    "Compléments du cours",
-   "sudation requisesudation requise",
-   "frissons et métabolisme sudation"
+   "Enjeux planétaires contemporains",
+   "sudation requisesudation requise"
   ],
   "answer": 0,
   "explanation": "Le module Programme de spécialité SVT en classe de terminale couvre notamment « Notions fondamentales » — Source : https://www.vivelessvt.com/lycee/programme-de-specialite-svt-en-classe-de-terminale/",
@@ -1349,10 +1349,10 @@
   "difficulty": "facile",
   "prompt": "Quelle notion est en lien avec « Les divisions cellulaires des eucaryotes et la réplication de l’ADN » ?",
   "options": [
-   "organisation, de son fonctionnement et des lois qui le régissent, ainsi qu’à la",
-   ") La télophase – la cellule possède deux lots de chromosomes à une seule chroma…",
    "Cette maladie peut toucher plusieurs organes, principalement la peau, les articu",
-   "(nombre de nouveaux cas par an dans une population donnée) sont différentes suiv"
+   ") La télophase – la cellule possède deux lots de chromosomes à une seule chroma…",
+   "L’enseignement des sciences de la vie et de la Terre (SVT) au lycée vise à dispe",
+   "seconde, les enseignements de spécialité des classes de première et terminale co"
   ],
   "answer": 1,
   "explanation": "« ) La télophase – la cellule possède deux lots de chromosomes à une seule chroma… » est en lien avec Les divisions cellulaires des eucaryotes et la réplication de l’ADN — Source : https://www.vivelessvt.com/lycee/reproduction-conforme-de-la-cellule-et-replication-de-ladn/",
@@ -1666,6 +1666,23 @@
   "origin": "kb-auto"
  },
  {
+  "id": "auto-aff-7fecbfd5",
+  "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
+  "ficheId": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-1",
+  "difficulty": "moyen",
+  "prompt": "Parmi ces affirmations, laquelle est associée au module « fiche programme sp c3 a9cialit c3 a9 svt terminale pdf » ?",
+  "options": [
+   "Programme de sciences de la vie et de la Terre de terminale",
+   "4) D’autres mécanismes contribuent à la diversité du vivant",
+   "Télécharger le programme en vigueur pour l’année 2025 / 2026",
+   "Recherchez les 4 façons dont le corps peut perdre sa chaleur"
+  ],
+  "answer": 0,
+  "explanation": "« Programme de sciences de la vie et de la Terre de terminale » est une notion du module fiche programme sp c3 a9cialit c3 a9 svt terminale pdf — Source : https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
   "id": "auto-fb-ab8ab91c",
   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
   "ficheId": "k-pdf-fiche-lyme-frfrpub12159-pdf-1",
@@ -1700,40 +1717,6 @@
   "origin": "kb-auto"
  },
  {
-  "id": "auto-aff-59b7073b",
-  "chapterId": "pdf-fiche-diaporama-echanges-thermiques-pdf",
-  "ficheId": "k-pdf-fiche-diaporama-echanges-thermiques-pdf-1",
-  "difficulty": "moyen",
-  "prompt": "Parmi ces affirmations, laquelle est associée au module « ambiance thermique ambiance thermique » ?",
-  "options": [
-   "Schéma explicatif construit en classe",
-   "Dossier sur le microbiote intestinal",
-   "ambiance thermique ambiance thermique",
-   "Les accidents génétiques de la méiose"
-  ],
-  "answer": 2,
-  "explanation": "« ambiance thermique ambiance thermique » est une notion du module ambiance thermique ambiance thermique — Source : https://www.vivelessvt.com/wp-content/uploads/2022/01/diaporama-echanges-thermiques.pdf",
-  "auto": true,
-  "origin": "kb-auto"
- },
- {
-  "id": "auto-aff-7fecbfd5",
-  "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
-  "ficheId": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-1",
-  "difficulty": "moyen",
-  "prompt": "Parmi ces affirmations, laquelle est associée au module « fiche programme sp c3 a9cialit c3 a9 svt terminale pdf » ?",
-  "options": [
-   "Programme de sciences de la vie et de la Terre de terminale",
-   "4) D’autres mécanismes contribuent à la diversité du vivant",
-   "Télécharger le programme en vigueur pour l’année 2025 / 2026",
-   "Recherchez les 4 façons dont le corps peut perdre sa chaleur"
-  ],
-  "answer": 0,
-  "explanation": "« Programme de sciences de la vie et de la Terre de terminale » est une notion du module fiche programme sp c3 a9cialit c3 a9 svt terminale pdf — Source : https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
-  "auto": true,
-  "origin": "kb-auto"
- },
- {
   "id": "auto-mod-7ea2ff0a",
   "chapterId": "pdf-fiche-enseignement-scientifique-terminale-bo-2023-pdf",
   "ficheId": "k-pdf-fiche-enseignement-scientifique-terminale-bo-2023-pdf-1",
@@ -1747,6 +1730,23 @@
   ],
   "answer": 1,
   "explanation": "« Bulletin officiel n° 25 du 22 juin 2023 » relève du module Bulletin officiel n° 25 du 22 juin 2023 — Source : https://www.vivelessvt.com/wp-content/uploads/2020/09/Enseignement-scientifique-Terminale-BO-2023.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-aff-59b7073b",
+  "chapterId": "pdf-fiche-diaporama-echanges-thermiques-pdf",
+  "ficheId": "k-pdf-fiche-diaporama-echanges-thermiques-pdf-1",
+  "difficulty": "moyen",
+  "prompt": "Parmi ces affirmations, laquelle est associée au module « ambiance thermique ambiance thermique » ?",
+  "options": [
+   "Schéma explicatif construit en classe",
+   "Dossier sur le microbiote intestinal",
+   "ambiance thermique ambiance thermique",
+   "Les accidents génétiques de la méiose"
+  ],
+  "answer": 2,
+  "explanation": "« ambiance thermique ambiance thermique » est une notion du module ambiance thermique ambiance thermique — Source : https://www.vivelessvt.com/wp-content/uploads/2022/01/diaporama-echanges-thermiques.pdf",
   "auto": true,
   "origin": "kb-auto"
  },
@@ -3417,6 +3417,23 @@
   "origin": "kb-auto"
  },
  {
+  "id": "auto-fb-d852639c",
+  "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
+  "ficheId": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-1",
+  "difficulty": "facile",
+  "prompt": "Quelle notion est en lien avec « fiche programme sp c3 a9cialit c3 a9 svt terminale pdf » ?",
+  "options": [
+   "Des animations en ligne pour réviser l’essentiel",
+   "Autre animation en ligne sur le cycle cellulaire",
+   "Travail sur la Nouvelle Calédonie (livre de SVT)",
+   "Les objectifs de l’enseignement des SVT au lycée"
+  ],
+  "answer": 3,
+  "explanation": "« Les objectifs de l’enseignement des SVT au lycée » est en lien avec fiche programme sp c3 a9cialit c3 a9 svt terminale pdf — Source : https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
   "id": "auto-mod-212306dd",
   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
   "ficheId": "k-pdf-fiche-lyme-frfrpub12159-pdf-2",
@@ -3440,47 +3457,13 @@
   "difficulty": "facile",
   "prompt": "Quelle notion est en lien avec « fiche programme d e2 80 99enseignement scientifique de termi » ?",
   "options": [
-   "Cette maladie peut toucher plusieurs organes, principalement la peau, les articu",
-   "(nombre de nouveaux cas par an dans une population donnée) sont différentes suiv",
+   "L’enseignement des sciences de la vie et de la Terre (SVT) au lycée vise à dispe",
+   "seconde, les enseignements de spécialité des classes de première et terminale co",
    "organisation, de son fonctionnement et des lois qui le régissent, ainsi qu’à la",
    ") La télophase – la cellule possède deux lots de chromosomes à une seule chroma…"
   ],
   "answer": 2,
   "explanation": "« organisation, de son fonctionnement et des lois qui le régissent, ainsi qu’à la » est en lien avec fiche programme d e2 80 99enseignement scientifique de termi — Source : https://www.vivelessvt.com/wp-content/uploads/2019/10/Programme-d%E2%80%99enseignement-scientifique-de-terminale.pdf",
-  "auto": true,
-  "origin": "kb-auto"
- },
- {
-  "id": "auto-fb-2f0e9a37",
-  "chapterId": "pdf-fiche-diaporama-echanges-thermiques-pdf",
-  "ficheId": "k-pdf-fiche-diaporama-echanges-thermiques-pdf-2",
-  "difficulty": "facile",
-  "prompt": "Quelle notion est en lien avec « ambiance thermique ambiance thermique » ?",
-  "options": [
-   "hérédité non fondée sur l’ADN",
-   "sudation requisesudation requise",
-   "Enjeux planétaires contemporains",
-   "Retour à la page programme SVT 2nde"
-  ],
-  "answer": 1,
-  "explanation": "« sudation requisesudation requise » est en lien avec ambiance thermique ambiance thermique — Source : https://www.vivelessvt.com/wp-content/uploads/2022/01/diaporama-echanges-thermiques.pdf",
-  "auto": true,
-  "origin": "kb-auto"
- },
- {
-  "id": "auto-fb-d852639c",
-  "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
-  "ficheId": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-1",
-  "difficulty": "facile",
-  "prompt": "Quelle notion est en lien avec « fiche programme sp c3 a9cialit c3 a9 svt terminale pdf » ?",
-  "options": [
-   "Des animations en ligne pour réviser l’essentiel",
-   "Autre animation en ligne sur le cycle cellulaire",
-   "Travail sur la Nouvelle Calédonie (livre de SVT)",
-   "Les objectifs de l’enseignement des SVT au lycée"
-  ],
-  "answer": 3,
-  "explanation": "« Les objectifs de l’enseignement des SVT au lycée » est en lien avec fiche programme sp c3 a9cialit c3 a9 svt terminale pdf — Source : https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
   "auto": true,
   "origin": "kb-auto"
  },
@@ -3498,6 +3481,23 @@
   ],
   "answer": 0,
   "explanation": "Le module Bulletin officiel n° 25 du 22 juin 2023 couvre notamment « Annexe – Programme d’enseignement scientifique de » — Source : https://www.vivelessvt.com/wp-content/uploads/2020/09/Enseignement-scientifique-Terminale-BO-2023.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
+  "id": "auto-fb-2f0e9a37",
+  "chapterId": "pdf-fiche-diaporama-echanges-thermiques-pdf",
+  "ficheId": "k-pdf-fiche-diaporama-echanges-thermiques-pdf-2",
+  "difficulty": "facile",
+  "prompt": "Quelle notion est en lien avec « ambiance thermique ambiance thermique » ?",
+  "options": [
+   "hérédité non fondée sur l’ADN",
+   "sudation requisesudation requise",
+   "Enjeux planétaires contemporains",
+   "Retour à la page programme SVT 2nde"
+  ],
+  "answer": 1,
+  "explanation": "« sudation requisesudation requise » est en lien avec ambiance thermique ambiance thermique — Source : https://www.vivelessvt.com/wp-content/uploads/2022/01/diaporama-echanges-thermiques.pdf",
   "auto": true,
   "origin": "kb-auto"
  },
@@ -5168,6 +5168,23 @@
   "origin": "kb-auto"
  },
  {
+  "id": "auto-mod-89b1822a",
+  "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
+  "ficheId": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-2",
+  "difficulty": "facile",
+  "prompt": "À quel module du programme Terminale STL appartient la notion « Liens avec les autres disciplines scientifiques » ?",
+  "options": [
+   "fiche programme sp c3 a9cialit c3 a9 svt terminale pdf",
+   "Diversification génétique et diversification BAC S SVT",
+   "Neurone et fibre musculaire : la communication nerveuse",
+   "De la diversification des êtres vivants à l’évolution"
+  ],
+  "answer": 0,
+  "explanation": "« Liens avec les autres disciplines scientifiques » relève du module fiche programme sp c3 a9cialit c3 a9 svt terminale pdf — Source : https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
   "id": "auto-rev-037ebcbc",
   "chapterId": "pdf-fiche-lyme-frfrpub12159-pdf",
   "ficheId": "k-pdf-fiche-lyme-frfrpub12159-pdf-3",
@@ -5177,7 +5194,7 @@
    "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
    "L’ensemble des disciplines scientifiques concourt à la compréhension du monde,",
    ") La télophase – la cellule possède deux lots de chromosomes à une seule chroma…",
-   "organisation, de son fonctionnement et des lois qui le régissent, ainsi qu’à la"
+   "L’enseignement des sciences de la vie et de la Terre (SVT) au lycée vise à dispe"
   ],
   "answer": 0,
   "explanation": "Le module l Qu’est-ce que la maladie de Lyme ? couvre notamment « des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme). » — Source : https://www.vivelessvt.com/wp-content/uploads/2020/06/Lyme-FRfrPub12159.pdf",
@@ -5202,6 +5219,23 @@
   "origin": "kb-auto"
  },
  {
+  "id": "auto-aff-f017542e",
+  "chapterId": "pdf-fiche-enseignement-scientifique-terminale-bo-2023-pdf",
+  "ficheId": "k-pdf-fiche-enseignement-scientifique-terminale-bo-2023-pdf-2",
+  "difficulty": "moyen",
+  "prompt": "Parmi ces affirmations, laquelle est associée au module « Bulletin officiel n° 25 du 22 juin 2023 » ?",
+  "options": [
+   "L’ensemble des disciplines scientifiques concourt à la compréhension du monde,",
+   "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
+   ") La télophase – la cellule possède deux lots de chromosomes à une seule chroma…",
+   "L’enseignement des sciences de la vie et de la Terre (SVT) au lycée vise à dispe"
+  ],
+  "answer": 0,
+  "explanation": "« L’ensemble des disciplines scientifiques concourt à la compréhension du monde, » est une notion du module Bulletin officiel n° 25 du 22 juin 2023 — Source : https://www.vivelessvt.com/wp-content/uploads/2020/09/Enseignement-scientifique-Terminale-BO-2023.pdf",
+  "auto": true,
+  "origin": "kb-auto"
+ },
+ {
   "id": "auto-mod-dc32dcd4",
   "chapterId": "pdf-fiche-diaporama-echanges-thermiques-pdf",
   "ficheId": "k-pdf-fiche-diaporama-echanges-thermiques-pdf-2",
@@ -5215,40 +5249,6 @@
   ],
   "answer": 0,
   "explanation": "« MM = production d’énergie métabolique » relève du module ambiance thermique ambiance thermique — Source : https://www.vivelessvt.com/wp-content/uploads/2022/01/diaporama-echanges-thermiques.pdf",
-  "auto": true,
-  "origin": "kb-auto"
- },
- {
-  "id": "auto-mod-89b1822a",
-  "chapterId": "pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf",
-  "ficheId": "k-pdf-fiche-programme-sp-c3-a9cialit-c3-a9-svt-terminale-pdf-2",
-  "difficulty": "facile",
-  "prompt": "À quel module du programme Terminale STL appartient la notion « Liens avec les autres disciplines scientifiques » ?",
-  "options": [
-   "fiche programme sp c3 a9cialit c3 a9 svt terminale pdf",
-   "Diversification génétique et diversification BAC S SVT",
-   "Neurone et fibre musculaire : la communication nerveuse",
-   "De la diversification des êtres vivants à l’évolution"
-  ],
-  "answer": 0,
-  "explanation": "« Liens avec les autres disciplines scientifiques » relève du module fiche programme sp c3 a9cialit c3 a9 svt terminale pdf — Source : https://www.vivelessvt.com/wp-content/uploads/2016/01/programme-sp%C3%A9cialit%C3%A9-SVT-terminale.pdf",
-  "auto": true,
-  "origin": "kb-auto"
- },
- {
-  "id": "auto-aff-f017542e",
-  "chapterId": "pdf-fiche-enseignement-scientifique-terminale-bo-2023-pdf",
-  "ficheId": "k-pdf-fiche-enseignement-scientifique-terminale-bo-2023-pdf-2",
-  "difficulty": "moyen",
-  "prompt": "Parmi ces affirmations, laquelle est associée au module « Bulletin officiel n° 25 du 22 juin 2023 » ?",
-  "options": [
-   "L’ensemble des disciplines scientifiques concourt à la compréhension du monde,",
-   "des enfants et des adultes dans une ville du Connecticut aux Etats-Unis (Lyme).",
-   ") La télophase – la cellule possède deux lots de chromosomes à une seule chroma…",
-   "Cette maladie peut toucher plusieurs organes, principalement la peau, les articu"
-  ],
-  "answer": 0,
-  "explanation": "« L’ensemble des disciplines scientifiques concourt à la compréhension du monde, » est une notion du module Bulletin officiel n° 25 du 22 juin 2023 — Source : https://www.vivelessvt.com/wp-content/uploads/2020/09/Enseignement-scientifique-Terminale-BO-2023.pdf",
   "auto": true,
   "origin": "kb-auto"
  }

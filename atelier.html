@@ -1,47 +1,47 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RévisSTL Atelier — 生命科学与医学 / 化学与材料科学互动学习工坊，配平、投料、点火，在玩中学。">
-  <title>RévisSTL · 科学工坊 | 一个原子都不浪费</title>
+  <meta name="description" content="RévisSTL Atelier — Sciences du vivant & médecine / Chimie & science des matériaux : équilibre, dose, allume.">
+  <title>RévisSTL · Atelier scientifique | Pas un atome de perdu</title>
   <link rel="stylesheet" href="atelier.css">
 </head>
 <body>
   <header class="agx-topbar">
     <div class="agx-brand">
       <span class="agx-logo" aria-hidden="true">◆</span>
-      <span class="agx-brand-name">AGX <b>科学工坊</b></span>
+      <span class="agx-brand-name">AGX <b>Atelier</b></span>
       <span class="agx-brand-sub">RévisSTL · Game-Anything</span>
     </div>
-    <nav class="agx-nav" aria-label="工坊工具">
-      <a class="agx-btn" href="index.html">← 返回 RévisSTL</a>
-      <button type="button" class="agx-btn" id="btn-lang">FR</button>
-      <button type="button" class="agx-btn" id="btn-sound">🔊 声音开</button>
-      <button type="button" class="agx-btn" id="btn-full">⛶ 全屏</button>
+    <nav class="agx-nav" aria-label="Outils de l'atelier">
+      <a class="agx-btn" href="index.html">← Retour à RévisSTL</a>
+      <button type="button" class="agx-btn" id="btn-lang">中文</button>
+      <button type="button" class="agx-btn" id="btn-sound">🔊 Son on</button>
+      <button type="button" class="agx-btn" id="btn-full">⛶ Plein écran</button>
     </nav>
   </header>
 
-  <section class="discipline-bar" aria-label="学科分类">
+  <section class="discipline-bar" aria-label="Disciplines">
     <div class="disc-tabs" id="disc-tabs"></div>
     <div class="disc-progress" id="disc-progress"></div>
   </section>
 
-  <nav class="level-strip" id="level-strip" aria-label="选择订单关卡"></nav>
+  <nav class="level-strip" id="level-strip" aria-label="Choisir une commande"></nav>
 
   <main class="workshop" id="workshop">
     <!-- 顶部 HUD：木牌 + 订单卡 + 房租/金币 -->
     <div class="hud">
       <div class="hud-title wood-card">
-        <div class="wood-title" id="hud-game-title">一个原子都不浪费</div>
-        <div class="wood-sub" id="hud-game-sub">配平方程式，按比例投料，刚好做够订单。</div>
+        <div class="wood-title" id="hud-game-title">Pas un atome de perdu</div>
+        <div class="wood-sub" id="hud-game-sub">Équilibre, dose, allume : livre exactement la commande.</div>
       </div>
       <div class="hud-order cream-card" id="hud-order"></div>
       <div class="hud-meta cream-card" id="hud-meta"></div>
     </div>
 
     <!-- 方程式配平板 -->
-    <div class="equation-bar" id="equation-bar" aria-label="化学方程式配平"></div>
+    <div class="equation-bar" id="equation-bar" aria-label="Équilibrage de l'équation"></div>
 
     <!-- 手绘工坊场景 -->
     <div class="scene-wrap" id="scene-wrap">
@@ -155,8 +155,8 @@
       <!-- 场景叠加元素 -->
       <div class="npc-bubble" id="npc-bubble">
         <div class="npc-avatar" aria-hidden="true">🧙‍♀️</div>
-        <div class="npc-text" id="npc-text">新订单！先倒料，再拉拉杆。</div>
-        <button type="button" class="bubble-close" id="btn-bubble-close" aria-label="关闭提示">×</button>
+        <div class="npc-text" id="npc-text">Nouvelle commande ! Équilibre, verse les réactifs, puis allume.</div>
+        <button type="button" class="bubble-close" id="btn-bubble-close" aria-label="Fermer l'indice">×</button>
       </div>
       <div class="scale-readout scale-readout-left" id="scale-left" aria-live="polite"></div>
       <div class="scale-readout scale-readout-right" id="scale-right" aria-live="polite"></div>
@@ -168,9 +168,9 @@
     <div class="bench">
       <div class="reagents" id="reagents"></div>
       <div class="bench-controls">
-        <button type="button" class="ignite-btn" id="btn-ignite">🔥 <span>点火</span></button>
-        <button type="button" class="stoke-btn" id="btn-stoke">添火</button>
-        <button type="button" class="reset-btn" id="btn-reset">⟲ <span>重来</span></button>
+        <button type="button" class="ignite-btn" id="btn-ignite">🔥 <span>Allumer</span></button>
+        <button type="button" class="stoke-btn" id="btn-stoke">Raviver</button>
+        <button type="button" class="reset-btn" id="btn-reset">⟲ <span>Recommencer</span></button>
       </div>
       <div class="products" id="products"></div>
     </div>
@@ -180,8 +180,8 @@
   </main>
 
   <footer class="agx-foot">
-    <span>玩法与学科分类参照 <b>Game-Anything · README_zh.md</b>（🧬 生命科学与医学 / 🧪 化学与材料科学），界面致敬《一个原子都不浪费》。</span>
-    <span>知识节点与法语讲解视频来自 RévisSTL 本地知识库（éduscol + Vive les SVT）。</span>
+    <span>Mécanique et disciplines inspirées de <b>Game-Anything · README_zh.md</b> (🧬 Sciences du vivant & médecine / 🧪 Chimie & science des matériaux), interface d'après « Pas un atome de perdu ».</span>
+    <span>Notions et vidéos de remédiation issues de la base locale RévisSTL (éduscol + Vive les SVT).</span>
   </footer>
 
   <script src="atelier-data.js"></script>

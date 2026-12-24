@@ -4,7 +4,7 @@ Application de révision en français pour la **série STL (Sciences et Technolo
 
 Le mode « Procès » adapte la mécanique `courtroom-reaction` du projet [Game-Anything](https://github.com/HKUDS/Game-Anything) (HKUDS, MIT) : l’accusation dépose une affirmation, l’élève la confronte à une pièce à conviction sourcée, puis valide le dossier ou crie « Objection ! » en citant le motif scientifique exact (définition, mécanisme, valeur/condition, méthode).
 
-**🔬 Atelier scientifique** (`atelier.html`, onglet « Atelier ») : jeu d’atelier chaleureux inspiré de *Pas un atome de perdu* (`reaction`) et des deux disciplines du [README_zh.md](https://github.com/HKUDS/Game-Anything/blob/main/README_zh.md) — **🧬 Sciences du vivant & médecine** (ATP, photosynthèse, fermentation, liaison peptidique, catalase, urée) et **🧪 Chimie & science des matériaux** (MgO, H₂O, Haber, calcination, neutralisation, corrosion). Équilibrer l’équation, verser les réactifs au bon rapport, allumer le four et livrer juste la commande : chaque erreur affiche l’explication et propose 2 vidéos YouTube de la base RévisSTL. Interface bilingue 中文 / Français, utilisable hors ligne et incluse dans l’APK.
+**🔬 Atelier scientifique** (`atelier.html`, onglet « Atelier ») : jeu d’atelier chaleureux inspiré de *Pas un atome de perdu* (`reaction`) et des deux disciplines du [README_zh.md](https://github.com/HKUDS/Game-Anything/blob/main/README_zh.md) — **🧬 Sciences du vivant & médecine** (ATP, photosynthèse, fermentation, liaison peptidique, catalase, urée) et **🧪 Chimie & science des matériaux** (MgO, H₂O, Haber, calcination, neutralisation, corrosion). Équilibrer l’équation, verser les réactifs au bon rapport, allumer le four et livrer juste la commande : chaque erreur affiche l’explication et propose 2 vidéos YouTube de la base RévisSTL. Interface en français par défaut (bascule 中文 / Français possible), utilisable hors ligne et incluse dans l’APK.
 
 ## Démarrer en 1 clic (Windows)
 
@@ -25,7 +25,7 @@ node server.mjs
 3. **⚖️ Procès** → salle d’audience illustrée (juge, accusation, défense, jury, bulles de dialogue, pièce à conviction) : choisissez parcours, cadence (Libre, Standard 25 s, Live wire 12 s), nombre de dossiers et tirage (`seed`) pour rejouer exactement la même audience. Chaque dossier montre une déposition à vérifier contre une pièce à conviction sourcée ; validez le dossier ou criez « Objection ! » avec le bon motif. Objection juste : +12 jury ; erreur : −8 jury et 1 avertissement ; objectif 60 points avant 3 avertissements. Chaque décision alimente le carnet d’erreurs et propose les vidéos de remédiation.
 4. **Cartes mémoire** → définitions et notions clés ; « À revoir » marque la fiche correspondante dans le tableau de bord.
 5. **Fiches & sources** → fiches recherchables, avec lien vers la source officielle ou le cours d’origine.
-6. **🔬 Atelier** → jeu « 一个原子都不浪费 » : choisissez 🧬 生命科学与医学 ou 🧪 化学与材料科学, équilibrez les coefficients (clic = +1, Maj+clic = −1), versez les réactifs (`1`/`2`/`3` au clavier), puis « 点火 » (`Entrée`). Bilingue 中文 / FR, vidéos de remédiation intégrées.
+6. **🔬 Atelier** → jeu « Pas un atome de perdu » : choisissez 🧬 Sciences du vivant & médecine ou 🧪 Chimie & science des matériaux, équilibrez les coefficients (clic = +1, Maj+clic = −1), versez les réactifs (`1`/`2`/`3` au clavier), puis « Allumer » (`Entrée`). Français par défaut (bascule 中文 possible), vidéos de remédiation intégrées.
 7. **Ma base** → **⚙️ Génération automatique des QCM** : réglez le nombre de questions par chapitre (1–12, presets rapides), le plafond total (20–2000) et les sources (Vive les SVT, notes personnelles, modules officiels uniquement), puis « Appliquer et régénérer » : les QCM sont recalculés instantanément depuis la base et le réglage est conservé. Bouton « ⚡ 1 clic : actualiser », ajout/suppression de notes personnelles (converties automatiquement en QCM), consultation des PDF téléchargés.
 
 Pendant un QCM, les touches **1 à 4** permettent de répondre au clavier.
@@ -38,7 +38,7 @@ Pendant un QCM, les touches **1 à 4** permettent de répondre au clavier.
 | Modules | 100+ modules : S1–S4, T1–T10, L1–L3 (Terminale BBB), M01–M08 (1re STL), cours SVT, tronc commun |
 | QCM | **444 questions** corrigées par défaut : 135 QCM ciblés + **309 QCM générés automatiquement** (1 à 12 par chapitre, jusqu’à 2000 au total, réglable dans l’interface) ; chaque section dispose de QCM |
 | ⚖️ Procès | 444 dossiers rejouables (tirage déterministe) dans une salle d’audience illustrée, 4 motifs d’objection, 3 cadences, pièces à conviction sourcées |
-| 🔬 Atelier | 12 commandes jouables (6 🧬 生命科学与医学 + 6 🧪 化学与材料科学), équilibrage, dosage moléculaire, 6 commandes par niveau, loyer/vies, bilingue 中文/FR, remédiation vidéo |
+| 🔬 Atelier | 12 commandes jouables (6 🧬 Sciences du vivant & médecine + 6 🧪 Chimie & science des matériaux), équilibrage, dosage moléculaire, 6 commandes par niveau, loyer/vies, français par défaut (option 中文), remédiation vidéo |
 | Vidéos | **309 vidéos YouTube francophones** indexées sur 103 chapitres + recherche ciblée, proposées automatiquement après une erreur |
 | Fiches | 315 fiches de notions avec attribution de source |
 | Cartes mémoire | 312 cartes (définitions sourcées + QCM reconvertis) |
@@ -108,5 +108,5 @@ node android/build.mjs && node android/export-bundle.mjs
 4. 可切换「Libre / 25 s / 12 s」节奏、5/8/12 份卷宗与 `seed` 编号（同 seed 可复现同一套卷宗）。
 5. **QCM 或法庭答错时**会自动推送 2 条对应知识点的 YouTube 法语讲解视频 + 精准搜索链接；点「⚡ Actualiser la base」会一并刷新自动生成的 QCM 与视频索引。
 6. **自定义题量**：进入「Ma base」→「⚙️ Génération automatique des QCM」，拖动滑块/点预设（1~12 题每章）、设总上限，点「Appliquer et régénérer」即时生效；同步时自动沿用该设置。
-8. **🔬 科学工坊**（顶部「🔬 Atelier」或首页按钮）：复刻 Game-Anything《一个原子都不浪费》的暖色手绘工坊界面，覆盖 README_zh.md 的 🧬 生命科学与医学 / 🧪 化学与材料科学 两大学科共 12 关；点圆形系数槽配平、点「倒入」投料、点「点火」交付，答错自动推对应章节的法语 YouTube 讲解。支持中文/法语切换，APK 内也自带。
+8. **🔬 科学工坊**（顶部「🔬 Atelier」或首页按钮）：复刻 Game-Anything《一个原子都不浪费》的暖色手绘工坊界面，覆盖 README_zh.md 的 🧬 生命科学与医学 / 🧪 化学与材料科学 两大学科共 12 关；点圆形系数槽配平、点「倒入」投料、点「点火」交付，答错自动推对应章节的法语 YouTube 讲解。默认法语界面（与 RévisSTL 一致，可点 FR/中文 切换中文），APK 内也自带。
 9. **安卓平板 App**：把 `dist/RevisSTL_v1.0.0.apk` 传到平板直接安装，内置完整知识库、离线可用。更新方式三选一：① 电脑跑 `一键启动(平板同步).bat`，在 App 里填显示的地址一键更新；② 电脑跑 `导出平板更新包.bat`，把 `dist/revisstl-bundle.json` 传到平板点「📂 Importer un paquet .json」；③ 直接在 App 里加个人笔记自动生成 QCM。要改 App 名称/颜色/包名/版本号/默认服务器地址，编辑 `android/config.json` 后双击 `android/一键打包APK.bat`；**务必保留 `android/revisstl.keystore`** 才能覆盖升级。

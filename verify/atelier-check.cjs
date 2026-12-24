@@ -31,25 +31,27 @@ function serve() {
   const BASE = process.env.ATELIER_URL || base;
   const exe = process.env.PLAYWRIGHT_CHROME || 'C:/Users/kawai/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
   const browser = await chromium.launch({ headless: true, executablePath: fs.existsSync(exe) ? exe : undefined });
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'zh-CN' });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'fr-FR' });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(BASE + '/atelier.html', { waitUntil: 'load' });
   await page.waitForSelector('#equation-bar .coeff-btn');
 
-  // 1. 初始化：方程系数已初始化，无 undefined
+  // 1. 初始化：默认法语，方程系数已初始化，无 undefined
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'fr');
   const eqText = await page.textContent('#equation-bar');
   assert.ok(!/undefined/.test(eqText), `equation has undefined: ${eqText}`);
-  assert.ok(eqText.includes('配平未完成'), 'initial equation should be unbalanced');
+  assert.ok(eqText.includes('Équation non équilibrée'), 'initial equation should be unbalanced');
   assert.equal(await page.locator('#equation-bar .coeff-btn').count(), 3);
-  assert.ok((await page.textContent('#hud-order')).includes('订单 1/6'));
-  console.log('PASS 1 init:', eqText.replace(/\s+/g, ' ').trim());
+  assert.ok((await page.textContent('#hud-order')).includes('Commande 1/6'));
+  assert.ok((await page.textContent('#btn-ignite')).includes('Allumer'));
+  console.log('PASS 1 init (fr default):', eqText.replace(/\s+/g, ' ').trim());
 
-  // 2. 两大学科与关卡
+  // 2. 两大学科与关卡（法语）
   assert.equal(await page.locator('.disc-tab').count(), 2);
-  assert.ok((await page.textContent('#disc-tabs')).includes('生命科学与医学'));
-  assert.ok((await page.textContent('#disc-tabs')).includes('化学与材料科学'));
+  assert.ok((await page.textContent('#disc-tabs')).includes('Sciences du vivant & médecine'));
+  assert.ok((await page.textContent('#disc-tabs')).includes('Chimie & science des matériaux'));
   await page.click('[data-disc="bio"]');
   assert.equal(await page.locator('#level-strip .level-chip').count(), 6);
   assert.ok((await page.textContent('#hud-order')).includes('ATP'));
@@ -61,7 +63,7 @@ function serve() {
   await page.click('#btn-ignite');
   await page.waitForSelector('#feedback-panel:not([hidden])');
   const bad = await page.textContent('#feedback-panel');
-  assert.ok(bad.includes('配平'), `missing balance message: ${bad}`);
+  assert.ok(bad.includes('équilibrée'), `missing balance message: ${bad}`);
   const vidLinks = await page.locator('#feedback-panel a[href*="youtube.com"]').count();
   assert.ok(vidLinks >= 1, 'missing remediation video link');
   assert.equal(await page.locator('.rent-dot.lost').count(), 1);
@@ -73,23 +75,27 @@ function serve() {
   // 系数 2,1,2
   await page.click('[data-coeff="0"]'); // 1 -> 2
   await page.click('[data-coeff="2"]'); // 1 -> 2
-  assert.ok((await page.textContent('#equation-bar')).includes('配平正确'));
-  const target = Number((await page.textContent('#hud-order')).match(/做 (\d+) mol/)[1]);
+  assert.ok((await page.textContent('#equation-bar')).includes('Équation équilibrée'));
+  const target = Number((await page.textContent('#hud-order')).match(/(\d+)\s+mol/)[1]);
   // 2 Mg + 1 O₂ → 2 MgO：产出 target mol 需 target mol Mg 与 target/2 mol O₂
   for (let i = 0; i < target; i++) await page.click('[data-pour="0"]');
   for (let i = 0; i < target / 2; i++) await page.click('[data-pour="1"]');
   assert.ok((await page.textContent('#scale-left')).includes(`${target} Mg`));
   await page.click('#btn-ignite');
-  await page.waitForFunction(() => document.querySelector('#hud-order')?.textContent.includes('订单 2/6'));
+  await page.waitForFunction(() => document.querySelector('#hud-order')?.textContent.includes('Commande 2/6'));
   await page.waitForTimeout(600);
   assert.ok((await page.textContent('#hud-meta')).includes('🪙 14') || (await page.textContent('#hud-meta')).includes('🪙 12'));
   console.log('PASS 4 balanced + exact pour + ignite → order 2/6');
 
-  // 5. 法语切换
+  // 5. 中文可选切换并恢复法语
   await page.click('#btn-lang');
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-CN');
+  assert.ok((await page.textContent('#hud-order')).includes('订单'));
+  assert.ok((await page.textContent('#btn-ignite')).includes('点火'));
+  await page.click('#btn-lang');
+  assert.equal(await page.evaluate(() => document.documentElement.lang), 'fr');
   assert.ok((await page.textContent('#hud-order')).includes('Commande'));
-  await page.click('#btn-lang');
-  console.log('PASS 5 zh/fr toggle');
+  console.log('PASS 5 fr/zh optional toggle');
 
   // 6. 多分辨率无横向溢出 + 截图
   for (const [name, w, h] of [

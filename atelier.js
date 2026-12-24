@@ -80,14 +80,16 @@
 
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const L = () => UI[state.lang] || UI.zh;
-  const txt = (obj) => (obj && (obj[state.lang] || obj.zh || obj.fr)) || '';
+  const L = () => UI[state.lang] || UI.fr;
+  const txt = (obj) => (obj && (obj[state.lang] || obj.fr || obj.zh)) || '';
+  const sep = () => (state.lang === 'fr' ? ' :' : '：');
 
   function loadState() {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch {}
     return {
-      lang: saved.lang === 'fr' ? 'fr' : 'zh',
+      // RévisSTL s'adresse à des élèves de Terminale STL : le français est la langue par défaut.
+      lang: saved.lang === 'zh' ? 'zh' : 'fr',
       disc: saved.disc === 'chimie' ? 'chimie' : 'bio',
       orderId: saved.orderId || null,
       completed: saved.completed && typeof saved.completed === 'object' ? saved.completed : {},
@@ -311,11 +313,11 @@
           return op + n + ' ' + sym;
         }).join(''))}</span>
       </div>
-      <p class="feedback-explain"><b>${u.detail}：</b>${esc(txt(o.explain))}</p>
-      ${videoCards ? `<div class="video-help"><span style="font-size:.8rem;font-weight:750;color:#6b4a34">${u.videos}：</span>${videoCards}</div>` : ''}
+      <p class="feedback-explain"><b>${u.detail}${sep()}</b>${esc(txt(o.explain))}</p>
+      ${videoCards ? `<div class="video-help"><span style="font-size:.8rem;font-weight:750;color:#6b4a34">${u.videos}${sep()}</span>${videoCards}</div>` : ''}
       <div class="feedback-actions">
         <button type="button" data-fb="next">${esc(res.nextLabel || (res.ok ? u.next : u.retry))}</button>
-        <button type="button" class="secondary" data-fb="hint">${u.hint}：${esc(txt(o.hint))}</button>
+        <button type="button" class="secondary" data-fb="hint">${u.hint}${sep()} ${esc(txt(o.hint))}</button>
       </div>
       <div style="margin-top:8px"><a class="video-link" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">🔎 ${u.searchVideo}</a></div>`;
   }
@@ -460,7 +462,7 @@
     state.heat = 100;
     renderFeedback(null);
     renderScales(); renderBench();
-    toast(u.hint + '：' + txt(o.hint));
+    toast(u.hint + sep() + ' ' + txt(o.hint));
   }
 
   function toggleLang() {

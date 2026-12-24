@@ -56,3 +56,9 @@ ts	id	event	commit	hash	note	result
 2026-12-24T17:20:25Z	atelier-discipline-games	sync	a46c51f	5bfde029d2101fbc	Reaction-style workshop covering README_zh.md life-science & chemistry disciplines; Playwright E2E passes	holds
 2026-12-24T17:21:58Z	atelier-discipline-games	mutate	a46c51f	5bfde029d2101fbc	killed 0, survived 20, invalid 0. 20 planted of 661 possible, seed 1. Report in verify/mutation/atelier-discipline-games.txt	killed 0 of 20
 2026-12-24T17:25:10Z	atelier-discipline-games	mutate	a46c51f	5bfde029d2101fbc	killed 6 (3 by a timeout), survived 14, invalid 0. 20 planted of 661 possible, seed 1. Report in verify/mutation/atelier-discipline-games.txt	killed 6 of 20
+2026-12-24T17:32:49Z	stl-catalogue-consistency	run	710df5b	aa971e58ba8ba056	exit 0, 0.4 s	holds
+2026-12-24T17:32:50Z	stl-catalogue-consistency	sync	710df5b	aa971e58ba8ba056	No knowledge-base change; default language fix in atelier only	holds
+2026-12-24T17:32:51Z	auto-qcm-and-videos	run	710df5b	c82a0d01a70d29ce	exit 0, 0.4 s	holds
+2026-12-24T17:32:51Z	auto-qcm-and-videos	sync	710df5b	c82a0d01a70d29ce	No QCM generator change; atelier default language fix only	holds
+2026-12-24T17:32:52Z	atelier-discipline-games	run	710df5b	6d0e828b227b743c	exit 0, 4.2 s	holds
+2026-12-24T17:32:56Z	atelier-discipline-games	sync	710df5b	6d0e828b227b743c	Atelier defaults to French with optional Chinese toggle; E2E passes	holds
