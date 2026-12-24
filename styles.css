@@ -54,13 +54,13 @@ h3 { font-size: 1rem; }
 .brand-name { font-weight: 750; font-size: 1.05rem; line-height: 1.15; }
 .brand-sub { font-size: 0.78rem; color: var(--muted); }
 .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
-.tab { min-width: 44px; border: 0; background: transparent; color: var(--muted); padding: 9px 13px; min-height: 44px; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.tab { min-width: 44px; border: 0; background: transparent; color: var(--muted); padding: 9px 13px; min-height: 44px; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; }
 .tab:hover { background: var(--surface-2); color: var(--ink); }
 .tab[aria-current="page"] { background: var(--primary); color: #fff; }
 .tab-count { display: inline-block; min-width: 20px; padding: 0 5px; margin-left: 4px; border-radius: 999px; background: rgba(0, 0, 0, 0.12); font-size: 0.75rem; text-align: center; }
 .tab[aria-current="page"] .tab-count { background: rgba(255, 255, 255, 0.25); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid transparent; border-radius: 10px; padding: 10px 16px; font: inherit; font-weight: 650; cursor: pointer; min-height: 44px; text-align: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid transparent; border-radius: 10px; padding: 10px 16px; font: inherit; font-weight: 650; cursor: pointer; min-height: 44px; text-align: center; text-decoration: none; }
 .btn-primary { background: var(--primary); color: #fff; }
 .btn-primary:hover { background: var(--primary-dark); }
 .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }

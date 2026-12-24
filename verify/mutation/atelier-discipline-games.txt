@@ -1,0 +1,53 @@
+$ node verify/atelier-check.cjs
+mutate atelier-discipline-games
+files atelier.js
+planted 20 of 661 possible edits (sampled, seed 1, at most 20).
+killed    6 (3 by a timeout). The check failed on a planted defect.
+survived  14. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     6 of 20 caught of the defects that ran, 30%. Without the 3 that only ran out of time: 3 of 20, 15%.
+
+survivors. Each is a defect the check did not notice.
+  atelier.js:75  word: 'Niveau' becomes 'Recommencer'
+  atelier.js:144  word: 'sawtooth' becomes 'Recommencer'
+  atelier.js:146  arithmetic: * becomes /
+  atelier.js:146  arithmetic: + becomes -
+  atelier.js:150  arithmetic: + becomes -
+  atelier.js:178  number: 0 becomes 1
+  atelier.js:179  word: 'fr' becomes 'Rejouer'
+  atelier.js:301  number: 0 becomes 1
+  atelier.js:437  boolean: true becomes false
+  atelier.js:494  number: 0 becomes 1
+  atelier.js:502  condition: e.key === '1' || e.key === '2' || e.key === '3' becomes true
+  atelier.js:503  word: 'Enter' becomes 'Allumer'
+  atelier.js:503  word: 'Enter' becomes 'Rejouer'
+  atelier.js:508  word: 'chimie' becomes 'Recommencer'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  atelier.js:75  word: 'Niveau' becomes 'Recommencer'
+  killed    atelier.js:90  word: 'zh' becomes 'Allumer'. exit 1
+  killed    atelier.js:90  word: 'zh' becomes 'Recommencer'. exit 1
+  survived  atelier.js:144  word: 'sawtooth' becomes 'Recommencer'
+  survived  atelier.js:146  arithmetic: * becomes /
+  survived  atelier.js:146  arithmetic: + becomes -
+  survived  atelier.js:150  arithmetic: + becomes -
+  survived  atelier.js:178  number: 0 becomes 1
+  survived  atelier.js:179  word: 'fr' becomes 'Rejouer'
+  killed    atelier.js:188  compare: === becomes !==. timed out after 18 s
+  survived  atelier.js:301  number: 0 becomes 1
+  killed    atelier.js:345  number: 1 becomes 0. timed out after 18 s
+  killed    atelier.js:359  condition: !Number.isInteger(i) || i < 0 || i >= o.left.length becomes true. exit 1
+  killed    atelier.js:395  arithmetic: * becomes /. timed out after 18 s
+  survived  atelier.js:437  boolean: true becomes false
+  survived  atelier.js:494  number: 0 becomes 1
+  survived  atelier.js:502  condition: e.key === '1' || e.key === '2' || e.key === '3' becomes true
+  survived  atelier.js:503  word: 'Enter' becomes 'Allumer'
+  survived  atelier.js:503  word: 'Enter' becomes 'Rejouer'
+  survived  atelier.js:508  word: 'chimie' becomes 'Recommencer'

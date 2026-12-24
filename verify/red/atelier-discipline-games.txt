@@ -1,0 +1,22 @@
+# made by 100x verify mutate
+# command: node verify/atelier-check.cjs
+# defect: atelier.js:90 word: 'zh' becomes 'Allumer'
+# exit: 1
+# digest: b20a72810ab12195
+FAIL  atelier-discipline-games. a planted defect made the check fail at atelier.js:90: word: 'zh' becomes 'Allumer' (exit 1)
+PASS 1 init: 1Mg+1O₂→1MgO配平未完成
+PASS 2 disciplines & levels
+PASS 3 mistake feedback + YouTube remediation
+PASS 4 balanced + exact pour + ignite → order 2/6
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok((await page.textContent('#hud-order')).includes('Commande'))
+
+    at <project>\verify\atelier-check.cjs:90:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

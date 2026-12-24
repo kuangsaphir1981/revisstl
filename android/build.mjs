@@ -83,6 +83,12 @@ fs.appendFileSync(path.join(PUB, 'styles.css'),
   + '.android-panel h3 { margin: 18px 0 10px; font-size: 1rem; }\n'
   + '.android-panel .personal-form { display: grid; gap: 10px; margin: 12px 0; }\n');
 fs.copyFileSync(path.join(ANDROID, 'web', 'bridge.js'), path.join(PUB, 'bridge.js'));
+// Atelier scientifique (reaction-style) : fichiers classiques, utilisables en file:// sans CORS.
+for (const rel of ['atelier.html', 'atelier.css', 'atelier-data.js', 'atelier.js']) {
+  fs.copyFileSync(path.join(ROOT, rel), path.join(PUB, rel));
+}
+ensure(path.join(PUB, 'kb'));
+fs.copyFileSync(path.join(ROOT, 'kb', 'videos.json'), path.join(PUB, 'kb', 'videos.json'));
 
 // 2. Ressources Android personnalisées.
 const xml = (rel, map) => {

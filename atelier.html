@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RévisSTL Atelier — 生命科学与医学 / 化学与材料科学互动学习工坊，配平、投料、点火，在玩中学。">
+  <title>RévisSTL · 科学工坊 | 一个原子都不浪费</title>
+  <link rel="stylesheet" href="atelier.css">
+</head>
+<body>
+  <header class="agx-topbar">
+    <div class="agx-brand">
+      <span class="agx-logo" aria-hidden="true">◆</span>
+      <span class="agx-brand-name">AGX <b>科学工坊</b></span>
+      <span class="agx-brand-sub">RévisSTL · Game-Anything</span>
+    </div>
+    <nav class="agx-nav" aria-label="工坊工具">
+      <a class="agx-btn" href="index.html">← 返回 RévisSTL</a>
+      <button type="button" class="agx-btn" id="btn-lang">FR</button>
+      <button type="button" class="agx-btn" id="btn-sound">🔊 声音开</button>
+      <button type="button" class="agx-btn" id="btn-full">⛶ 全屏</button>
+    </nav>
+  </header>
+
+  <section class="discipline-bar" aria-label="学科分类">
+    <div class="disc-tabs" id="disc-tabs"></div>
+    <div class="disc-progress" id="disc-progress"></div>
+  </section>
+
+  <nav class="level-strip" id="level-strip" aria-label="选择订单关卡"></nav>
+
+  <main class="workshop" id="workshop">
+    <!-- 顶部 HUD：木牌 + 订单卡 + 房租/金币 -->
+    <div class="hud">
+      <div class="hud-title wood-card">
+        <div class="wood-title" id="hud-game-title">一个原子都不浪费</div>
+        <div class="wood-sub" id="hud-game-sub">配平方程式，按比例投料，刚好做够订单。</div>
+      </div>
+      <div class="hud-order cream-card" id="hud-order"></div>
+      <div class="hud-meta cream-card" id="hud-meta"></div>
+    </div>
+
+    <!-- 方程式配平板 -->
+    <div class="equation-bar" id="equation-bar" aria-label="化学方程式配平"></div>
+
+    <!-- 手绘工坊场景 -->
+    <div class="scene-wrap" id="scene-wrap">
+      <svg class="scene-bg" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5b3825"/><stop offset="55%" stop-color="#7b4c31"/><stop offset="100%" stop-color="#4a2d1d"/>
+          </linearGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a5683c"/><stop offset="100%" stop-color="#6b3e22"/>
+          </linearGradient>
+          <radialGradient id="lamp" cx="50%" cy="20%" r="60%">
+            <stop offset="0%" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="100%" stop-color="#ffcf7a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8c3e26"/><stop offset="100%" stop-color="#4e2417"/>
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity=".45"/><stop offset="100%" stop-color="#a7d5dd" stop-opacity=".18"/>
+          </linearGradient>
+        </defs>
+        <!-- 墙与地板 -->
+        <rect width="1000" height="380" fill="url(#wall)"/>
+        <rect y="255" width="1000" height="125" fill="url(#floor)"/>
+        <path d="M0 255 H1000" stroke="#3a2114" stroke-width="5"/>
+        <g opacity=".18" stroke="#2d180e" stroke-width="2">
+          <path d="M0 60 H1000 M0 120 H1000 M0 180 H1000 M0 240 H1000"/>
+          <path d="M80 0 V255 M240 0 V255 M400 0 V255 M560 0 V255 M720 0 V255 M880 0 V255"/>
+        </g>
+        <!-- 暖灯晕 -->
+        <ellipse cx="500" cy="90" rx="440" ry="220" fill="url(#lamp)"/>
+        <!-- 左侧木架与瓶罐 -->
+        <g stroke="#2c180e" stroke-width="3" stroke-linejoin="round">
+          <rect x="18" y="52" width="180" height="12" rx="3" fill="#4f2d1a"/>
+          <rect x="18" y="142" width="180" height="12" rx="3" fill="#4f2d1a"/>
+          <rect x="28" y="22" width="34" height="30" rx="6" fill="#c39a63"/>
+          <rect x="72" y="12" width="28" height="40" rx="8" fill="#7fa8a0"/>
+          <rect x="110" y="30" width="44" height="22" rx="5" fill="#b96e47"/>
+          <rect x="40" y="106" width="38" height="36" rx="7" fill="#d5b478"/>
+          <rect x="92" y="98" width="30" height="44" rx="6" fill="#8fa7c1"/>
+          <rect x="140" y="114" width="36" height="28" rx="5" fill="#c8895b"/>
+        </g>
+        <!-- 砖炉拱门 -->
+        <g>
+          <path d="M335 255 V120 Q500 -5 665 120 V255 Z" fill="url(#brick)" stroke="#2f150c" stroke-width="6"/>
+          <path d="M380 255 V145 Q500 45 620 145 V255 Z" fill="#2b140c"/>
+          <ellipse cx="500" cy="252" rx="118" ry="24" fill="#e07b32" opacity=".55"/>
+          <path d="M430 250 Q445 205 462 232 Q480 185 500 226 Q520 188 538 232 Q555 204 570 250 Z" fill="#f4a63a" opacity=".9"/>
+          <path d="M455 250 Q470 218 485 238 Q500 208 515 238 Q532 216 545 250 Z" fill="#ffe28a"/>
+          <g stroke="#36190f" stroke-width="2" opacity=".45">
+            <path d="M350 142 H650 M345 178 H655 M340 214 H660"/>
+            <path d="M400 120 V142 M500 94 V142 M600 120 V142 M370 142 V178 M450 142 V178 M550 142 V178 M630 142 V178"/>
+          </g>
+        </g>
+        <!-- 右侧柜台与工具 -->
+        <g stroke="#2c180e" stroke-width="3">
+          <rect x="760" y="52" width="220" height="12" rx="3" fill="#4f2d1a"/>
+          <rect x="780" y="18" width="42" height="34" rx="7" fill="#b9c9a5"/>
+          <rect x="836" y="26" width="30" height="26" rx="6" fill="#cf9e6a"/>
+          <rect x="882" y="10" width="46" height="42" rx="8" fill="#96b3a0"/>
+          <rect x="735" y="248" width="265" height="16" rx="4" fill="#5c341e"/>
+        </g>
+        <!-- 蜡烛 -->
+        <g transform="translate(62,255)">
+          <rect x="-8" y="-54" width="16" height="54" rx="3" fill="#f5e6c8" stroke="#3b2416" stroke-width="2"/>
+          <path d="M0 -72 Q10 -60 0 -54 Q-10 -60 0 -72" fill="#ffd166"/>
+          <ellipse cx="0" cy="2" rx="22" ry="5" fill="#3b2416" opacity=".5"/>
+        </g>
+        <!-- 天平（左右两根立柱，中间读数由 HTML 叠加） -->
+        <g stroke="#2c180e" stroke-width="3" stroke-linejoin="round">
+          <path d="M176 255 V150 M140 255 L176 244 L212 255" fill="none" stroke="#b98a4e" stroke-width="7" stroke-linecap="round"/>
+          <path d="M126 150 H226" stroke="#e3b96e" stroke-width="5" stroke-linecap="round"/>
+          <path d="M132 150 L112 182 H152 Z" fill="#d7a85b"/>
+          <path d="M220 150 L200 182 H240 Z" fill="#d7a85b"/>
+          <circle cx="176" cy="146" r="7" fill="#f2cf84"/>
+        </g>
+        <g stroke="#2c180e" stroke-width="3" stroke-linejoin="round">
+          <path d="M822 255 V150 M786 255 L822 244 L858 255" fill="none" stroke="#b98a4e" stroke-width="7" stroke-linecap="round"/>
+          <path d="M772 150 H872" stroke="#e3b96e" stroke-width="5" stroke-linecap="round"/>
+          <path d="M778 150 L758 182 H798 Z" fill="#d7a85b"/>
+          <path d="M866 150 L846 182 H886 Z" fill="#d7a85b"/>
+          <circle cx="822" cy="146" r="7" fill="#f2cf84"/>
+        </g>
+        <!-- 大圆底烧瓶 + 炉座 -->
+        <g>
+          <rect x="435" y="246" width="130" height="18" rx="4" fill="#3f2618" stroke="#241208" stroke-width="3"/>
+          <path d="M480 112 V158 C450 178 428 206 428 232 C428 258 460 272 500 272 C540 272 572 258 572 232 C572 206 550 178 520 158 V112"
+                fill="url(#glass)" stroke="#f6e7c9" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="472" y="102" width="56" height="12" rx="5" fill="#e9d7b4" stroke="#3b2416" stroke-width="2"/>
+          <path id="flask-liquid" d="M436 232 Q468 222 500 232 T564 232 C564 256 536 270 500 270 C464 270 436 256 436 232 Z"
+                fill="#d9a45c" opacity=".78"/>
+          <path d="M452 206 Q444 224 450 244" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".45" fill="none"/>
+          <g id="flask-bubbles"></g>
+        </g>
+        <!-- 右侧小猫 -->
+        <g transform="translate(918,254)" stroke="#2b180d" stroke-width="2.5" stroke-linejoin="round">
+          <ellipse cx="0" cy="-12" rx="22" ry="18" fill="#d98c4a"/>
+          <circle cx="4" cy="-34" r="15" fill="#e29a55"/>
+          <path d="M-7 -46 L-11 -60 L1 -49 M12 -47 L20 -60 L18 -43" fill="#e29a55"/>
+          <path d="M22 -14 Q42 -28 38 -46" fill="none" stroke="#d98c4a" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="0" cy="-36" r="2" fill="#241208"/><circle cx="10" cy="-36" r="2" fill="#241208"/>
+          <path d="M-2 -28 Q5 -23 11 -28" fill="none" stroke="#241208" stroke-width="2"/>
+        </g>
+        <!-- 金币堆 -->
+        <g transform="translate(870,286)" stroke="#7c4d16" stroke-width="1.5">
+          <ellipse cx="0" cy="0" rx="13" ry="5" fill="#f6c955"/><ellipse cx="18" cy="2" rx="13" ry="5" fill="#e9b443"/>
+          <ellipse cx="9" cy="-7" rx="13" ry="5" fill="#ffd970"/><ellipse cx="9" cy="-14" rx="13" ry="5" fill="#f6c955"/>
+        </g>
+      </svg>
+
+      <!-- 场景叠加元素 -->
+      <div class="npc-bubble" id="npc-bubble">
+        <div class="npc-avatar" aria-hidden="true">🧙‍♀️</div>
+        <div class="npc-text" id="npc-text">新订单！先倒料，再拉拉杆。</div>
+        <button type="button" class="bubble-close" id="btn-bubble-close" aria-label="关闭提示">×</button>
+      </div>
+      <div class="scale-readout scale-readout-left" id="scale-left" aria-live="polite"></div>
+      <div class="scale-readout scale-readout-right" id="scale-right" aria-live="polite"></div>
+      <div class="flask-caption" id="flask-caption">100%</div>
+      <div class="scene-toast" id="scene-toast" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <!-- 底部试剂操作台 -->
+    <div class="bench">
+      <div class="reagents" id="reagents"></div>
+      <div class="bench-controls">
+        <button type="button" class="ignite-btn" id="btn-ignite">🔥 <span>点火</span></button>
+        <button type="button" class="stoke-btn" id="btn-stoke">添火</button>
+        <button type="button" class="reset-btn" id="btn-reset">⟲ <span>重来</span></button>
+      </div>
+      <div class="products" id="products"></div>
+    </div>
+
+    <!-- 反馈 / 教学卡（错题推 YouTube 讲解） -->
+    <section class="feedback-panel" id="feedback-panel" hidden aria-live="polite"></section>
+  </main>
+
+  <footer class="agx-foot">
+    <span>玩法与学科分类参照 <b>Game-Anything · README_zh.md</b>（🧬 生命科学与医学 / 🧪 化学与材料科学），界面致敬《一个原子都不浪费》。</span>
+    <span>知识节点与法语讲解视频来自 RévisSTL 本地知识库（éduscol + Vive les SVT）。</span>
+  </footer>
+
+  <script src="atelier-data.js"></script>
+  <script src="atelier.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* Atelier scientifique : 属性 + 端到端交互 + 多分辨率截图验证 */
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const http = require('node:http');
+try { module.paths.push('C:/Users/kawai/AppData/Local/npm-cache/_npx/0b9ff77863cb6e9f/node_modules'); } catch {}
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..');
+const SHOTS = path.join(__dirname, 'shots');
+fs.mkdirSync(SHOTS, { recursive: true });
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
+
+function serve() {
+  return new Promise((resolve) => {
+    const srv = http.createServer((req, res) => {
+      const rel = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname).replace(/^\/+/, '') || 'atelier.html';
+      const full = path.resolve(ROOT, rel);
+      if (!full.startsWith(ROOT + path.sep) || !fs.existsSync(full) || !fs.statSync(full).isFile()) {
+        res.writeHead(404); res.end('not found'); return;
+      }
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(full)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+      res.end(fs.readFileSync(full));
+    });
+    srv.listen(0, '127.0.0.1', () => resolve({ srv, base: `http://127.0.0.1:${srv.address().port}` }));
+  });
+}
+
+(async () => {
+  const { srv, base } = await serve();
+  const BASE = process.env.ATELIER_URL || base;
+  const exe = process.env.PLAYWRIGHT_CHROME || 'C:/Users/kawai/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
+  const browser = await chromium.launch({ headless: true, executablePath: fs.existsSync(exe) ? exe : undefined });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'zh-CN' });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(BASE + '/atelier.html', { waitUntil: 'load' });
+  await page.waitForSelector('#equation-bar .coeff-btn');
+
+  // 1. 初始化：方程系数已初始化，无 undefined
+  const eqText = await page.textContent('#equation-bar');
+  assert.ok(!/undefined/.test(eqText), `equation has undefined: ${eqText}`);
+  assert.ok(eqText.includes('配平未完成'), 'initial equation should be unbalanced');
+  assert.equal(await page.locator('#equation-bar .coeff-btn').count(), 3);
+  assert.ok((await page.textContent('#hud-order')).includes('订单 1/6'));
+  console.log('PASS 1 init:', eqText.replace(/\s+/g, ' ').trim());
+
+  // 2. 两大学科与关卡
+  assert.equal(await page.locator('.disc-tab').count(), 2);
+  assert.ok((await page.textContent('#disc-tabs')).includes('生命科学与医学'));
+  assert.ok((await page.textContent('#disc-tabs')).includes('化学与材料科学'));
+  await page.click('[data-disc="bio"]');
+  assert.equal(await page.locator('#level-strip .level-chip').count(), 6);
+  assert.ok((await page.textContent('#hud-order')).includes('ATP'));
+  await page.click('[data-order="photo"]');
+  assert.equal(await page.locator('#equation-bar .coeff-btn').count(), 4);
+  console.log('PASS 2 disciplines & levels');
+
+  // 3. 错误点火 → 扣红点 + 教学卡 + YouTube 链接
+  await page.click('#btn-ignite');
+  await page.waitForSelector('#feedback-panel:not([hidden])');
+  const bad = await page.textContent('#feedback-panel');
+  assert.ok(bad.includes('配平'), `missing balance message: ${bad}`);
+  const vidLinks = await page.locator('#feedback-panel a[href*="youtube.com"]').count();
+  assert.ok(vidLinks >= 1, 'missing remediation video link');
+  assert.equal(await page.locator('.rent-dot.lost').count(), 1);
+  console.log('PASS 3 mistake feedback + YouTube remediation');
+
+  // 4. 正确配平 + 精准投料 + 点火 → 过关前进
+  await page.click('[data-disc="chimie"]');
+  await page.click('[data-order="mgo"]');
+  // 系数 2,1,2
+  await page.click('[data-coeff="0"]'); // 1 -> 2
+  await page.click('[data-coeff="2"]'); // 1 -> 2
+  assert.ok((await page.textContent('#equation-bar')).includes('配平正确'));
+  const target = Number((await page.textContent('#hud-order')).match(/做 (\d+) mol/)[1]);
+  // 2 Mg + 1 O₂ → 2 MgO：产出 target mol 需 target mol Mg 与 target/2 mol O₂
+  for (let i = 0; i < target; i++) await page.click('[data-pour="0"]');
+  for (let i = 0; i < target / 2; i++) await page.click('[data-pour="1"]');
+  assert.ok((await page.textContent('#scale-left')).includes(`${target} Mg`));
+  await page.click('#btn-ignite');
+  await page.waitForFunction(() => document.querySelector('#hud-order')?.textContent.includes('订单 2/6'));
+  await page.waitForTimeout(600);
+  assert.ok((await page.textContent('#hud-meta')).includes('🪙 14') || (await page.textContent('#hud-meta')).includes('🪙 12'));
+  console.log('PASS 4 balanced + exact pour + ignite → order 2/6');
+
+  // 5. 法语切换
+  await page.click('#btn-lang');
+  assert.ok((await page.textContent('#hud-order')).includes('Commande'));
+  await page.click('#btn-lang');
+  console.log('PASS 5 zh/fr toggle');
+
+  // 6. 多分辨率无横向溢出 + 截图
+  for (const [name, w, h] of [
+    ['desktop', 1280, 900], ['tablet-landscape', 1024, 768],
+    ['tablet-portrait', 768, 1024], ['phone', 390, 844],
+  ]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.waitForTimeout(120);
+    const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(ov <= 1, `${name} horizontal overflow ${ov}px`);
+    await page.screenshot({ path: path.join(SHOTS, `atelier-${name}.png`), fullPage: true });
+    console.log(`PASS 6 layout ${name} (${w}x${h}) overflow=${ov}`);
+  }
+  assert.equal(errors.length, 0, `pageerror: ${errors.join('; ')}`);
+  console.log('ALL ATELIER CHECKS PASSED');
+  await browser.close();
+  srv.close();
+})().catch((e) => { console.error(e); process.exit(1); });
