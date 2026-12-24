@@ -124,6 +124,21 @@ export function weakChapters(state, chapters, questions) {
     });
 }
 
+export function moduleOf(id) {
+  return String(id || '').replace(/\.\d+$/, '');
+}
+
+// Official programmes use fine-grained chapters (S3.2, T9.1) while the curated
+// QCM bank is tagged at module level (stl-s3). A sub-section inherits module
+// questions; a module includes every sub-section's questions.
+export function questionsForChapter(chapterId, questions) {
+  if (!chapterId || chapterId === 'all') return questions.slice();
+  const module = moduleOf(chapterId);
+  const isSub = module !== chapterId;
+  return questions.filter((q) => q.chapterId === chapterId
+    || (isSub ? q.chapterId === module : q.chapterId.startsWith(`${module}.`)));
+}
+
 export function buildSession(state, questions, chapters, { mode = 'all', subject = 'all', chapterId = 'all', limit = 10 } = {}) {
   const s = normalizeState(state);
   const byId = new Map(questions.map((q) => [q.id, q]));
@@ -144,7 +159,7 @@ export function buildSession(state, questions, chapters, { mode = 'all', subject
       .map((id) => byId.get(id));
   } else {
     if (subject !== 'all') pool = pool.filter((q) => subjectOf(q.chapterId) === subject);
-    if (chapterId !== 'all') pool = pool.filter((q) => q.chapterId === chapterId);
+    if (chapterId !== 'all') pool = questionsForChapter(chapterId, pool);
   }
   return pool.slice(0, Math.max(1, limit));
 }

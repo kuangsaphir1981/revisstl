@@ -25,3 +25,11 @@ ts	id	event	commit	hash	note	result
 2026-12-24T15:39:16Z	stl-question-bank-integrity	mutate	627ee56	0dcd06882b0b21d9	killed 1, survived 0, invalid 0. 1 planted. Report in verify/mutation/stl-question-bank-integrity.txt	killed 1 of 1
 2026-12-24T15:39:17Z	waived-kb-sync-py	waive	627ee56		Python allowlist sync script and zero-dependency Node static/API server glue; their generated catalogue is verified by stl-catalogue-consistency and endpoints by HTTP checks	waived
 2026-12-24T15:39:17Z	waived-server-mjs	waive	627ee56		Python allowlist sync script and zero-dependency Node static/API server glue; their generated catalogue is verified by stl-catalogue-consistency and endpoints by HTTP checks	waived
+2026-12-24T16:25:56Z	mistakes-consistency	run	435725e	5391f9a3500680c8	exit 0, 0.4 s	holds
+2026-12-24T16:25:57Z	mistakes-consistency	sync	435725e	5391f9a3500680c8	Added moduleOf/questionsForChapter chapter inheritance in logic.js; 8 logic checks pass	holds
+2026-12-24T16:25:58Z	answer-transition	run	435725e	5391f9a3500680c8	exit 0, 0.3 s	holds
+2026-12-24T16:26:00Z	answer-transition	sync	435725e	5391f9a3500680c8	Answer transition intact after chapter resolution refactor	holds
+2026-12-24T16:26:01Z	stl-catalogue-consistency	run	435725e	d844a8871084d3ac	exit 0, 0.3 s	holds
+2026-12-24T16:26:02Z	stl-catalogue-consistency	sync	435725e	d844a8871084d3ac	Catalogue unchanged: 41 sources, 103 chapters, 315 fiches, 61 cards; 4 KB checks pass	holds
+2026-12-24T16:26:03Z	stl-question-bank-integrity	run	435725e	00cebd4140d22e26	exit 0, 0.4 s	holds
+2026-12-24T16:26:05Z	stl-question-bank-integrity	sync	435725e	00cebd4140d22e26	Added 2 L4 QCM (bioinformatique, ethique et numerique) => 135 questions; all 58 official S/T/L sections reachable	holds

@@ -267,8 +267,9 @@ def parse_official_bbb(text: str, doc_url: str, doc_title: str, track: str):
             continue
         subject = "chimie" if sec["code"].startswith(("T5", "S1")) and any("enthalpie" in c.lower() or "oxydo" in c.lower() for c in concepts) else "svt"
         ch_id = f"stl-{sec['code'].lower()}"
+        code_track = "stl-S" if sec["code"].startswith("S") else "stl-T" if sec["code"].startswith("T") else "stl-L"
         chapters.append({
-            "id": ch_id, "subject": subject, "track": track,
+            "id": ch_id, "subject": subject, "track": code_track,
             "title": f"{sec['code']} — {sec['title']}",
             "subtitle": "Programme officiel Terminale STL · " + ("Concepts scientifiques" if sec["code"].startswith("S") else "Technologies et laboratoire" if sec["code"].startswith("T") else "Démarche au laboratoire"),
             "source": doc_url,

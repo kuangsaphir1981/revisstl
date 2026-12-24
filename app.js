@@ -5,7 +5,7 @@ import { GROUNDS, PACES, COURT, buildCases, judgeCase, courtProgress } from './c
 import {
   STORAGE_KEY, emptyState, normalizeState, applyAnswer, setMistakeMastered,
   removeMistake, toggleFicheReview, openMistakes, chapterStats, weakChapters,
-  buildSession, exportJSON, importJSON,
+  buildSession, questionsForChapter, moduleOf, exportJSON, importJSON,
 } from './logic.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -27,15 +27,17 @@ const TRACKS = [
 const trackLabel = (id) => TRACKS.find((t) => t.id === id)?.label || id;
 
 function trackOf(ch) {
+  const id = String(ch.id || '');
+  // Official S/T/L codes are authoritative; generated KB metadata may tag them all stl-S.
+  if (/^stl-s\d/i.test(id)) return 'stl-S';
+  if (/^stl-t\d/i.test(id)) return 'stl-T';
+  if (/^stl-l\d/i.test(id)) return 'stl-L';
+  if (/^stl-p1/i.test(id)) return 'stl-P1';
+  if (/^stl-ch/i.test(id)) return 'chimie';
+  if (/^stl-svt/i.test(id)) return 'svt-web';
   if (ch.track) return ch.track;
-  if (/^stl-s\d/i.test(ch.id)) return 'stl-S';
-  if (/^stl-t\d/i.test(ch.id)) return 'stl-T';
-  if (/^stl-l\d/i.test(ch.id)) return 'stl-L';
-  if (/^stl-p1/i.test(ch.id)) return 'stl-P1';
-  if (/^stl-ch/i.test(ch.id)) return 'chimie';
-  if (/^stl-svt/i.test(ch.id)) return 'svt-web';
-  if (/^(web-|pdf-)/i.test(ch.id)) return 'svt-web';
-  if (/^perso-/i.test(ch.id)) return 'personnel';
+  if (/^(web-|pdf-)/i.test(id)) return 'svt-web';
+  if (/^perso-/i.test(id)) return 'personnel';
   return 'tronc-commun';
 }
 
@@ -43,11 +45,71 @@ let KB = kbModule.KNOWLEDGE_BASE;
 let ALL_CHAPTERS = [], ALL_QUESTIONS = [], ALL_FICHES = [], ALL_CARDS = [];
 const chapterById = (id) => ALL_CHAPTERS.find((c) => c.id === id);
 
+const STOP_WORDS = new Set(['avec', 'dans', 'pour', 'sans', 'sur', 'par', 'des', 'les', 'une', 'est', 'sont', 'que', 'qui', 'son', 'ses', 'cette', 'ces', 'aux', 'plus', 'comme', 'entre', 'lors', 'avant', 'apres', 'chez', 'dont', 'elle', 'ils', 'ont', 'été', 'etre', 'faire', 'donc', 'alors', 'ainsi', 'tout', 'tous', 'toute', 'toutes', 'chaque', 'quel', 'quelle', 'quels', 'quelles', 'leur', 'leurs', 'mais', 'être', 'ainsi', 'peut', 'peuvent', 'différent', 'différente', 'autre', 'autres']);
+const wordsOf = (s) => (String(s || '').toLowerCase().match(/[a-zà-ÿ]{4,}/g) || []).filter((w) => !STOP_WORDS.has(w));
+
 function composeCatalog() {
   const map = new Map();
   for (const c of BASE_CHAPTERS) map.set(c.id, { ...c, track: trackOf(c) });
   for (const c of KB.chapters || []) map.set(c.id, { ...c, track: trackOf(c) });
+
+  // Official S/T/L chapters are fine-grained (S3.2, T9.1) while the curated QCM
+  // bank is tagged at module level (stl-s3). Assign each question to the best
+  // matching sub-section by title keywords, balancing sub-sections with no hit.
+  const subByParent = new Map();
+  const subWords = new Map();
+  for (const c of map.values()) {
+    const parent = moduleOf(c.id);
+    if (parent === c.id) continue;
+    if (!subByParent.has(parent)) subByParent.set(parent, []);
+    subByParent.get(parent).push(c);
+    subWords.set(c.id, new Set(wordsOf(c.title.replace(/^[STLTP]\d+(?:\.\d+)?\s*[—–-]?/, ''))));
+  }
+  for (const list of subByParent.values()) list.sort((a, b) => a.id.localeCompare(b.id, 'fr'));
+
+  const groups = new Map();
+  const remapped = [];
   for (const q of [...STL_QUESTIONS, ...BASE_QUESTIONS]) {
+    const parent = moduleOf(q.chapterId);
+    if (!subByParent.has(parent)) { remapped.push(q); continue; }
+    if (!groups.has(parent)) groups.set(parent, []);
+    groups.get(parent).push(q);
+  }
+  for (const [parent, list] of groups) {
+    const subs = subByParent.get(parent);
+    const scored = list.map((q) => {
+      const qw = new Set(wordsOf(`${q.prompt} ${q.options.join(' ')} ${q.explanation}`));
+      return { q, scores: subs.map((s) => {
+        let score = 0;
+        for (const w of subWords.get(s.id) || []) if (qw.has(w)) score += 1;
+        return score;
+      }) };
+    });
+    const taken = new Set();
+    const pick = (idx) => {
+      let best = null;
+      let bestScore = -1;
+      for (const item of scored) {
+        if (taken.has(item.q.id) || item.scores[idx] <= bestScore) continue;
+        best = item; bestScore = item.scores[idx];
+      }
+      if (best) taken.add(best.q.id);
+      return best;
+    };
+    // Garantit d'abord une question par sous-section, puis répartit le reste par pertinence.
+    for (let idx = 0; idx < subs.length; idx++) {
+      const item = pick(idx);
+      if (item) remapped.push({ ...item.q, chapterId: subs[idx].id });
+    }
+    for (const item of scored) {
+      if (taken.has(item.q.id)) continue;
+      let bestIdx = 0;
+      for (let idx = 1; idx < subs.length; idx++) if (item.scores[idx] > item.scores[bestIdx]) bestIdx = idx;
+      remapped.push({ ...item.q, chapterId: subs[bestIdx].id });
+    }
+  }
+
+  for (const q of remapped) {
     if (!map.has(q.chapterId)) {
       const code = q.chapterId.replace(/^stl-/, '').toUpperCase();
       const OFFICIAL_MODULE_TITLES = {
@@ -74,7 +136,7 @@ function composeCatalog() {
     }
   }
   ALL_CHAPTERS = [...map.values()];
-  ALL_QUESTIONS = [...STL_QUESTIONS, ...BASE_QUESTIONS];
+  ALL_QUESTIONS = remapped;
   ALL_FICHES = [...(KB.fiches || []), ...BASE_FICHES];
   // Cartes substantielles : définitions extraites + QCM corrigés reconvertis en questions de rappel.
   ALL_CARDS = [
@@ -256,12 +318,19 @@ function renderQuiz() {
   $('#quiz-setup').hidden = false;
   const tracks = TRACKS.map((t) => `<button type="button" class="chip ${quizTrack === t.id ? 'chip-active' : ''}" data-quiz-track="${t.id}">${esc(t.label)}</button>`).join('');
   const chaptersOfTrack = ALL_CHAPTERS.filter((c) => quizTrack !== 'all' ? trackOf(c) === quizTrack : true);
-  const options = chaptersOfTrack.map((c) => `<option value="${esc(c.id)}" ${state.prefs.chapterId === c.id ? 'selected' : ''}>${esc(c.title)}</option>`).join('');
-  const count = ALL_QUESTIONS.filter((q) => {
+  const countFor = (c) => questionsForChapter(c.id, ALL_QUESTIONS).length;
+  const withQuestions = chaptersOfTrack.filter((c) => countFor(c) > 0);
+  const options = withQuestions.slice()
+    .sort((a, b) => countFor(b) - countFor(a) || a.title.localeCompare(b.title, 'fr'))
+    .map((c) => `<option value="${esc(c.id)}" ${state.prefs.chapterId === c.id ? 'selected' : ''}>${esc(c.title)} (${countFor(c)})</option>`).join('');
+  const inTrack = ALL_QUESTIONS.filter((q) => {
     const c = chapterById(q.chapterId);
-    return c && (quizTrack !== 'all' ? trackOf(c) === quizTrack : true)
-      && (state.prefs.chapterId === 'all' || q.chapterId === state.prefs.chapterId);
-  }).length;
+    return c && (quizTrack !== 'all' ? trackOf(c) === quizTrack : true);
+  });
+  const count = state.prefs.chapterId === 'all'
+    ? inTrack.length
+    : questionsForChapter(state.prefs.chapterId, inTrack).length;
+  const emptyNote = chaptersOfTrack.length - withQuestions.length;
   $('#quiz-setup').innerHTML = `
     <h2>Préparer une séance</h2>
     <div class="filter-row" role="group" aria-label="Choisir un parcours">${tracks}</div>
@@ -274,7 +343,7 @@ function renderQuiz() {
       <button type="button" class="btn btn-secondary" data-action="start-weak">Réviser mes faiblesses</button>
       <button type="button" class="btn btn-secondary" data-action="start-mistakes" ${openMistakes(state).length ? '' : 'disabled'}>Refaire mes erreurs (${openMistakes(state).length})</button>
     </div>
-    <p class="muted" id="quiz-pool-note">${count} question${count > 1 ? 's' : ''} disponible${count > 1 ? 's' : ''} dans ce parcours.</p>`;
+    <p class="muted" id="quiz-pool-note">${count} question${count > 1 ? 's' : ''} disponible${count > 1 ? 's' : ''} dans ce parcours.${emptyNote ? ` ${emptyNote} chapitre${emptyNote > 1 ? 's' : ''} sans QCM : consultez « Fiches & sources ».` : ''}</p>`;
 }
 
 function renderQuizRun() {
@@ -468,13 +537,13 @@ function startFiltered(track = null, chapterId = null) {
   const t = track ?? quizTrack ?? 'all';
   const c = chapterId ?? state.prefs.chapterId ?? 'all';
   const limit = Number($('#quiz-limit')?.value || 10);
-  const pool = ALL_QUESTIONS.filter((q) => {
+  let pool = ALL_QUESTIONS.filter((q) => {
     const ch = chapterById(q.chapterId);
     if (!ch) return false;
     if (t !== 'all' && trackOf(ch) !== t) return false;
-    if (c !== 'all' && q.chapterId !== c) return false;
     return true;
   });
+  if (c !== 'all') pool = questionsForChapter(c, pool);
   // Mélange déterministe par session pour varier les questions
   const shuffled = pool.slice().sort(() => Math.random() - 0.5);
   startSession(shuffled.slice(0, limit));

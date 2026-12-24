@@ -19,7 +19,7 @@ node server.mjs
 ## Par où commencer
 
 1. **Tableau de bord** → « Réviser mes faiblesses » lance une séance ciblée sur vos modules faibles et erreurs ouvertes.
-2. **QCM** → filtrez par parcours (STL · S Concepts, STL · T Labo, STL · L Projet & risques, 1re STL, Vive les SVT, Tronc commun), par module et par nombre de questions.
+2. **QCM** → filtrez par parcours (STL · S Concepts, STL · T Labo, STL · L Projet & risques, 1re STL, Vive les SVT, Tronc commun), par module et par nombre de questions. Les sections officielles fines (ex. `S3.2 — Réplication`) héritent des QCM de leur module ; seules les sections ayant des questions sont listées, les autres restent consultables dans « Fiches & sources ».
 3. **⚖️ Procès** → mode « preuve → objection » : choisissez parcours, cadence (Libre, Standard 25 s, Live wire 12 s), nombre de dossiers et tirage (`seed`) pour rejouer exactement la même audience. Chaque dossier montre une déposition à vérifier contre une pièce à conviction sourcée ; validez le dossier ou objectez avec le bon motif. Objection juste : +12 jury ; erreur : −8 jury et 1 avertissement ; objectif 60 points avant 3 avertissements. Chaque décision alimente le carnet d’erreurs.
 4. **Cartes mémoire** → définitions et notions clés ; « À revoir » marque la fiche correspondante dans le tableau de bord.
 5. **Fiches & sources** → fiches recherchables, avec lien vers la source officielle ou le cours d’origine.
@@ -33,8 +33,8 @@ Pendant un QCM, les touches **1 à 4** permettent de répondre au clavier.
 |---|---|
 | Sources | `eduscol.education.gouv.fr` (programmes officiels STL Première/Terminale, sujets specimens, glossaire) + `www.vivelessvt.com` (cours de SVT, fiches PDF) |
 | Modules | 100+ modules : S1–S4, T1–T10, L1–L3 (Terminale BBB), M01–M08 (1re STL), cours SVT, tronc commun |
-| QCM | 133 questions corrigées et expliquées, alignées sur le programme officiel |
-| ⚖️ Procès | 133 dossiers rejouables (tirage déterministe), 4 motifs d’objection, 3 cadences, pièces à conviction sourcées |
+| QCM | 135 questions corrigées et expliquées, alignées sur le programme officiel ; chaque section S/T/L (S3.2, T9.2, L4.1…) dispose de QCM |
+| ⚖️ Procès | 135 dossiers rejouables (tirage déterministe), 4 motifs d’objection, 3 cadences, pièces à conviction sourcées |
 | Fiches | 315 fiches de notions avec attribution de source |
 | Cartes mémoire | 194 cartes (définitions sourcées + QCM reconvertis) |
 | Hors ligne | Programmes PDF et cours HTML conservés dans `kb/sources/` ; l’application fonctionne sans internet une fois la base générée |
