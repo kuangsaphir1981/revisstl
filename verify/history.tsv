@@ -1,0 +1,7 @@
+ts	id	event	commit	hash	note	result
+2026-12-24T13:53:36Z	mistakes-consistency	add	no-commit	c6fa511a688c83b4	Open mistakes equal distinct open question ids and chapter mastery rate stays between 0 and 1 after every answer	unchecked
+2026-12-24T13:53:37Z	answer-transition	add	no-commit	c6fa511a688c83b4	A wrong answer opens a mistake with the chosen index, and a later right answer marks that mistake mastered without deleting answer history	unchecked
+2026-12-24T13:53:38Z	mistakes-consistency	run	no-commit	c6fa511a688c83b4	exit 0, 0.3 s	holds
+2026-12-24T13:53:39Z	answer-transition	run	no-commit	c6fa511a688c83b4	exit 0, 0.3 s	holds
+2026-12-24T13:53:40Z	waived-app-js	waive	no-commit		UI rendering glue and static French curriculum content; all state transitions live in logic.js and are covered by the two sampled checks	waived
+2026-12-24T13:53:40Z	waived-data-js	waive	no-commit		UI rendering glue and static French curriculum content; all state transitions live in logic.js and are covered by the two sampled checks	waived

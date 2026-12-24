@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RévisBioChim : révision, QCM, carnet d'erreurs et détection des lacunes pour la Terminale SVT et Chimie.">
+  <title>RévisBioChim — Révision SVT &amp; Chimie · Terminale</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">BC</span>
+        <div>
+          <div class="brand-name">RévisBioChim</div>
+          <div class="brand-sub">Terminale · SVT &amp; Chimie</div>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Navigation principale">
+        <button type="button" class="tab" data-view="dashboard" aria-current="page">Tableau de bord</button>
+        <button type="button" class="tab" data-view="quiz">QCM</button>
+        <button type="button" class="tab" data-view="mistakes">Mes erreurs <span class="tab-count" id="nav-mistake-count">0</span></button>
+        <button type="button" class="tab" data-view="fiches">Fiches</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section id="view-dashboard" class="view" aria-labelledby="dash-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Programme de Terminale</p>
+          <h1 id="dash-title">Transformez chaque erreur en point gagné.</h1>
+          <p class="hero-text">Répondez à un QCM : vos erreurs sont enregistrées automatiquement et vos chapitres faibles apparaissent aussitôt, avec une séance ciblée prête à lancer.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-action="start-weak">Réviser mes faiblesses</button>
+            <button type="button" class="btn btn-secondary" data-action="go-quiz">Choisir un QCM</button>
+          </div>
+        </div>
+        <div class="hero-panel" id="hero-panel" aria-live="polite"></div>
+      </div>
+
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>Chapitres à renforcer</h2>
+          <p class="muted">Classés par maîtrise, erreurs ouvertes en priorité.</p>
+        </div>
+      </div>
+      <div id="weak-list" class="chapter-list"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>Tous les chapitres</h2>
+          <p class="muted">6 chapitres SVT et 6 chapitres Chimie.</p>
+        </div>
+      </div>
+      <div id="all-chapters" class="chapter-grid"></div>
+    </section>
+
+    <section id="view-quiz" class="view" hidden aria-labelledby="quiz-title">
+      <div class="section-head">
+        <div>
+          <h1 id="quiz-title">Session de QCM</h1>
+          <p class="muted">36 questions de Terminale, corrigées et expliquées.</p>
+        </div>
+      </div>
+      <div id="quiz-setup" class="panel"></div>
+      <div id="quiz-run" class="quiz-run" hidden aria-live="polite"></div>
+    </section>
+
+    <section id="view-mistakes" class="view" hidden aria-labelledby="mistakes-title">
+      <div class="section-head">
+        <div>
+          <h1 id="mistakes-title">Carnet d’erreurs</h1>
+          <p class="muted">Chaque erreur garde votre réponse, la bonne réponse et l’explication.</p>
+        </div>
+        <div class="row-actions" id="mistake-actions"></div>
+      </div>
+      <div class="filter-row" id="mistake-filters" role="group" aria-label="Filtrer les erreurs">
+        <button type="button" class="chip chip-active" data-mistake-filter="open">À revoir</button>
+        <button type="button" class="chip" data-mistake-filter="mastered">Maîtrisées</button>
+        <button type="button" class="chip" data-mistake-filter="all">Toutes</button>
+      </div>
+      <div id="mistake-list" class="card-list"></div>
+    </section>
+
+    <section id="view-fiches" class="view" hidden aria-labelledby="fiches-title">
+      <div class="section-head">
+        <div>
+          <h1 id="fiches-title">Fiches de révision</h1>
+          <p class="muted">L’essentiel du cours, recherchable et marquable « à revoir ».</p>
+        </div>
+      </div>
+      <div class="fiche-toolbar">
+        <label class="search-wrap" for="fiche-search">
+          <span class="sr-only">Rechercher une fiche</span>
+          <input id="fiche-search" type="search" placeholder="Rechercher un mot-clé : ATP, pH, anticorps…" autocomplete="off">
+        </label>
+        <div class="filter-row" id="fiche-filters" role="group" aria-label="Filtrer les fiches">
+          <button type="button" class="chip chip-active" data-fiche-subject="all">Toutes</button>
+          <button type="button" class="chip" data-fiche-subject="svt">SVT</button>
+          <button type="button" class="chip" data-fiche-subject="chimie">Chimie</button>
+          <button type="button" class="chip" data-fiche-review="1">À revoir</button>
+        </div>
+      </div>
+      <div id="fiche-list" class="fiche-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Données enregistrées uniquement sur cet appareil. Aucun compte, aucun envoi en ligne.</p>
+      <div class="row-actions">
+        <button type="button" class="btn btn-ghost" data-action="export">Exporter (JSON)</button>
+        <button type="button" class="btn btn-ghost" data-action="import">Importer (JSON)</button>
+        <button type="button" class="btn btn-ghost danger" data-action="reset">Réinitialiser</button>
+      </div>
+    </div>
+  </footer>
+
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <dialog id="confirm-dialog" class="dialog">
+    <h2>Réinitialiser la progression ?</h2>
+    <p>Toutes vos réponses, erreurs et fiches « à revoir » seront supprimées de cet appareil. Exportez d’abord vos données si vous voulez les garder.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary" data-action="cancel-reset">Annuler</button>
+      <button type="button" class="btn btn-danger" data-action="confirm-reset">Oui, réinitialiser</button>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

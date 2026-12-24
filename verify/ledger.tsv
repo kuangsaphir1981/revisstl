@@ -1,0 +1,5 @@
+id	kind	property	covers	covers_hash	command	level	red	status	checked_at	commit	ran_hash
+mistakes-consistency	invariant	Open mistakes equal distinct open question ids and chapter mastery rate stays between 0 and 1 after every answer	logic.js	c6fa511a688c83b4	node verify/check.mjs	sampled	verify/red/mistakes-consistency.txt	holds	2026-12-24T13:53:38Z	no-commit	c6fa511a688c83b4
+answer-transition	postcondition	A wrong answer opens a mistake with the chosen index, and a later right answer marks that mistake mastered without deleting answer history	logic.js	c6fa511a688c83b4	node verify/check.mjs	sampled	verify/red/answer-transition.txt	holds	2026-12-24T13:53:39Z	no-commit	c6fa511a688c83b4
+waived-app-js	waived	UI rendering glue and static French curriculum content; all state transitions live in logic.js and are covered by the two sampled checks	app.js	9e4a688593c1dde5				waived	2026-12-24T13:53:40Z	no-commit	
+waived-data-js	waived	UI rendering glue and static French curriculum content; all state transitions live in logic.js and are covered by the two sampled checks	data.js	aad6dd998aa22b16				waived	2026-12-24T13:53:40Z	no-commit	
