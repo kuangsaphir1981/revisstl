@@ -69,13 +69,18 @@ function serve() {
   assert.equal(await page.locator('.rent-dot.lost').count(), 1);
   console.log('PASS 3 mistake feedback + YouTube remediation');
 
-  // 4. 正确配平 + 精准投料 + 点火 → 过关前进
+  // 4. 产物瓶引导 + 正确配平 + 精准投料 + 点火 → 过关前进
   await page.click('[data-disc="chimie"]');
   await page.click('[data-order="mgo"]');
+  assert.ok((await page.textContent('#products')).includes('1 MgO'), 'product should start at coefficient 1');
+  await page.click('[data-product]');
+  assert.ok((await page.textContent('#scene-toast')).includes('nombres ronds'), 'product click should explain balancing');
+  assert.ok(await page.locator('#equation-bar .coeff-btn.nudge').count() >= 3, 'coefficients should pulse as hint');
   // 系数 2,1,2
   await page.click('[data-coeff="0"]'); // 1 -> 2
   await page.click('[data-coeff="2"]'); // 1 -> 2
   assert.ok((await page.textContent('#equation-bar')).includes('Équation équilibrée'));
+  assert.ok((await page.textContent('#products')).includes('2 MgO'), 'balanced product coefficient should become 2');
   const target = Number((await page.textContent('#hud-order')).match(/(\d+)\s+mol/)[1]);
   // 2 Mg + 1 O₂ → 2 MgO：产出 target mol 需 target mol Mg 与 target/2 mol O₂
   for (let i = 0; i < target; i++) await page.click('[data-pour="0"]');
@@ -86,6 +91,15 @@ function serve() {
   await page.waitForTimeout(600);
   assert.ok((await page.textContent('#hud-meta')).includes('🪙 14') || (await page.textContent('#hud-meta')).includes('🪙 12'));
   console.log('PASS 4 balanced + exact pour + ignite → order 2/6');
+
+  // 4b. 化学订单的错题视频必须是化学主题，不能串到 ATP 生物视频
+  await page.click('#btn-ignite');
+  await page.waitForSelector('#feedback-panel:not([hidden])');
+  const chemFb = await page.textContent('#feedback-panel');
+  assert.ok(!/ATP/i.test(chemFb), 'chemistry order must not recommend ATP video');
+  assert.ok((await page.locator('#feedback-panel a[href*="youtube.com"]').count()) >= 1, 'chemistry remediation video missing');
+  await page.click('[data-fb="next"]');
+  console.log('PASS 4b chemistry video remediation (no ATP cross-topic)');
 
   // 5. 中文可选切换并恢复法语
   await page.click('#btn-lang');

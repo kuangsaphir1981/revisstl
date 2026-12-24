@@ -67,3 +67,5 @@ ts	id	event	commit	hash	note	result
 2026-12-24T17:40:42Z	quiz-interaction-liveness	sync	2b2155b	a4f3f2b015097a69	Added keyboard 1-4 answering and rollback guard on choose error; 450 click regression passes	holds
 2026-12-24T17:43:57Z	quiz-interaction-liveness	mutate	2b2155b	a4f3f2b015097a69	killed 0, survived 10, invalid 0. 10 planted of 2147 possible, seed 1. Report in verify/mutation/quiz-interaction-liveness.txt	killed 0 of 10
 2026-12-24T17:48:28Z	quiz-interaction-liveness	mutate	2b2155b	a4f3f2b015097a69	killed 4, survived 6, invalid 0. 10 planted of 36 possible, seed 1. Report in verify/mutation/quiz-interaction-liveness.txt	killed 4 of 10
+2026-12-24T17:52:58Z	atelier-discipline-games	run	9ab8b8e	af81e5d82d48caf9	exit 0, 6.1 s	holds
+2026-12-24T17:53:04Z	atelier-discipline-games	sync	9ab8b8e	af81e5d82d48caf9	Product bottles explain balancing, coefficients pulse as hint, chemistry remediation videos mapped to chi-* chapters	holds

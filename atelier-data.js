@@ -31,7 +31,7 @@ window.ATELIER_DATA = (function () {
   const orders = [
     // ---------- 🧪 化学与材料科学 ----------
     {
-      id: 'mgo', discipline: 'chimie', chapterId: 'stl-s1.1',
+      id: 'mgo', discipline: 'chimie', chapterId: 'stl-s1.1', videoKey: 'chi-cinetique',
       title: { zh: '氧化镁合成', fr: 'Synthèse de l’oxyde de magnésium' },
       client: {
         zh: '给面包师做 {n} mol 氧化镁 (MgO)。第一炉要放几勺原料？',
@@ -54,7 +54,7 @@ window.ATELIER_DATA = (function () {
       tag: { zh: '化学计量 · 配平', fr: 'Stœchiométrie · équilibrage' },
     },
     {
-      id: 'h2o', discipline: 'chimie', chapterId: 'stl-s1.2',
+      id: 'h2o', discipline: 'chimie', chapterId: 'stl-s1.2', videoKey: 'chi-cinetique',
       title: { zh: '水的合成', fr: 'Synthèse de l’eau' },
       client: {
         zh: '实验室需要 {n} mol 水 (H₂O)，用氢气和氧气刚好合成。',
@@ -77,7 +77,7 @@ window.ATELIER_DATA = (function () {
       tag: { zh: '守恒定律', fr: 'Conservation de la matière' },
     },
     {
-      id: 'nh3', discipline: 'chimie', chapterId: 'stl-s1.3',
+      id: 'nh3', discipline: 'chimie', chapterId: 'stl-s1.3', videoKey: 'chi-equilibres',
       title: { zh: '哈伯法合成氨', fr: 'Synthèse de l’ammoniac (Haber)' },
       client: {
         zh: '化肥厂订购 {n} mol 氨 (NH₃)，调控氮气与氢气的比例。',
@@ -100,7 +100,7 @@ window.ATELIER_DATA = (function () {
       tag: { zh: '限量试剂', fr: 'Réactif limitant' },
     },
     {
-      id: 'cao', discipline: 'chimie', chapterId: 'stl-s1.4',
+      id: 'cao', discipline: 'chimie', chapterId: 'stl-s1.4', videoKey: 'chi-equilibres',
       title: { zh: '石灰石煅烧', fr: 'Calcination du calcaire' },
       client: {
         zh: '水泥窑要 {n} mol 生石灰 (CaO)，把石灰石加热分解。',
@@ -123,7 +123,7 @@ window.ATELIER_DATA = (function () {
       tag: { zh: '分解反应 · 材料', fr: 'Décomposition · matériaux' },
     },
     {
-      id: 'nacl', discipline: 'chimie', chapterId: 'stl-s1.5',
+      id: 'nacl', discipline: 'chimie', chapterId: 'stl-s1.5', videoKey: 'chi-acides',
       title: { zh: '酸碱中和', fr: 'Neutralisation acide-base' },
       client: {
         zh: '滴定台需要 {n} mol 食盐 (NaCl)，用盐酸和氢氧化钠中和。',
@@ -149,7 +149,7 @@ window.ATELIER_DATA = (function () {
       tag: { zh: '滴定 · pH', fr: 'Titrage · pH' },
     },
     {
-      id: 'fe2o3', discipline: 'chimie', chapterId: 'stl-s1.6',
+      id: 'fe2o3', discipline: 'chimie', chapterId: 'stl-s1.6', videoKey: 'chi-redox',
       title: { zh: '铁的氧化腐蚀', fr: 'Corrosion du fer' },
       client: {
         zh: '材料室制备 {n} mol 三氧化二铁 (Fe₂O₃) 做防锈对照。',

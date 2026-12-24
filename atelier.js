@@ -24,7 +24,9 @@
       reset: '重来',
       balanced: '✓ 配平正确',
       unbalanced: '配平未完成',
-      newOrder: '新订单！先配平，再倒料，最后拉拉杆点火。',
+      newOrder: '新订单！先点方程中的圆形数字配平，再倒原料，最后点火。',
+      productHint: '产物不能手动添加：先点上方圆形数字把方程式配平，投料点火后会自动生成。',
+      balanceTip: '先点上方圆形数字配平方程式，再投料点火。',
       perfect: '完美交付！一个原子都不浪费。',
       leftover: '产物够了，但有多余原料浪费了。',
       short: '产物不足，订单没交上。',
@@ -56,7 +58,9 @@
       reset: 'Recommencer',
       balanced: '✓ Équation équilibrée',
       unbalanced: 'Équation non équilibrée',
-      newOrder: 'Nouvelle commande ! Équilibre, verse les réactifs, puis allume.',
+      newOrder: 'Nouvelle commande ! Clique sur les nombres ronds pour équilibrer, verse les réactifs, puis allume.',
+      productHint: 'Les produits ne se versent pas : équilibre d’abord les nombres ronds de l’équation, puis allume pour les obtenir.',
+      balanceTip: 'Clique d’abord sur les nombres ronds pour équilibrer l’équation.',
       perfect: 'Livraison parfaite ! Pas un atome de perdu.',
       leftover: 'Quantité atteinte, mais des réactifs ont été gaspillés.',
       short: 'Production insuffisante : la commande échoue.',
@@ -162,7 +166,8 @@
     if (window.__REVISSTL_BUILTIN_VIDEOS__ && !state.videos.chapters) state.videos = window.__REVISSTL_BUILTIN_VIDEOS__;
   }
   function videosFor(o) {
-    const list = (state.videos && state.videos.chapters && state.videos.chapters[o.chapterId]) || [];
+    const key = o.videoKey || o.chapterId;
+    const list = (state.videos && state.videos.chapters && state.videos.chapters[key]) || [];
     const seen = new Set();
     return list.filter((v) => v && v.id && !seen.has(v.id) && seen.add(v.id)).slice(0, 2);
   }
@@ -223,13 +228,13 @@
     const terms = [];
     o.left.forEach((t, i) => {
       if (i) terms.push('<span class="eq-op">+</span>');
-      terms.push(`<span class="eq-term"><button type="button" class="coeff-btn ${ok ? 'good' : ''}" data-coeff="${i}" title="${state.lang === 'fr' ? 'Cliquer : +1, Maj+clic : -1' : '点击 +1，Shift+点击 −1'}">${state.coeffs[i]}</button><span class="eq-sym">${esc(t.sym)}</span></span>`);
+      terms.push(`<span class="eq-term"><button type="button" class="coeff-btn ${ok ? 'good' : 'hint'}" data-coeff="${i}" title="${state.lang === 'fr' ? 'Cliquer : +1, Maj+clic : -1' : '点击 +1，Shift+点击 −1'}">${state.coeffs[i]}</button><span class="eq-sym">${esc(t.sym)}</span></span>`);
     });
     terms.push('<span class="eq-op">→</span>');
     o.right.forEach((t, j) => {
       const i = o.left.length + j;
       if (j) terms.push('<span class="eq-op">+</span>');
-      terms.push(`<span class="eq-term"><button type="button" class="coeff-btn ${ok ? 'good' : ''}" data-coeff="${i}">${state.coeffs[i]}</button><span class="eq-sym">${esc(t.sym)}</span></span>`);
+      terms.push(`<span class="eq-term"><button type="button" class="coeff-btn ${ok ? 'good' : 'hint'}" data-coeff="${i}">${state.coeffs[i]}</button><span class="eq-sym">${esc(t.sym)}</span></span>`);
     });
     terms.push(`<span class="eq-status ${ok ? 'ok' : 'no'}">${ok ? L().balanced : L().unbalanced}</span>`);
     $('#equation-bar').innerHTML = terms.join('');
@@ -258,15 +263,16 @@
 
   function bottleHtml(t, idx, isProduct) {
     const qty = isProduct ? state.coeffs[idx] : state.input[idx];
-    return `<div class="bottle">
+    return `<div class="bottle ${isProduct ? 'product-bottle' : ''}" ${isProduct
+      ? `role="button" tabindex="0" data-product="${idx}" title="${esc(L().productHint)}"`
+      : ''}>
       <div class="bottle-glyph" style="--tint:${esc(t.tint)}">
         <span class="bottle-fill"></span>
         <span class="bottle-sym">${esc(t.sym)}</span>
-        ${isProduct ? '' : ''}
       </div>
       <div class="bottle-name">${esc(state.lang === 'fr' ? t.fr : t.name)}</div>
       ${isProduct
-        ? `<span class="product-qty" data-product="${idx}">${qty} ${esc(t.sym)}</span>`
+        ? `<span class="product-qty">${qty} ${esc(t.sym)}</span>`
         : `<button type="button" class="pour-btn" data-pour="${idx}">${L().pour} <b data-pour-qty="${idx}">${qty}</b></button>`}
     </div>`;
   }
@@ -292,6 +298,14 @@
     toast._t = setTimeout(() => { el.hidden = true; }, 2600);
   }
 
+  function nudgeCoeffs() {
+    const btns = document.querySelectorAll('#equation-bar .coeff-btn');
+    btns.forEach((b) => { b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); });
+    clearTimeout(nudgeCoeffs._t);
+    nudgeCoeffs._t = setTimeout(() => btns.forEach((b) => b.classList.remove('nudge')), 1800);
+  }
+  function explainProduct() { toast(L().productHint); nudgeCoeffs(); }
+
   let lastFeedback = null;
   function renderFeedback(res) {
     const panel = $('#feedback-panel');
@@ -300,7 +314,7 @@
     lastFeedback = res || null;
     if (!res) { panel.hidden = true; panel.innerHTML = ''; return; }
     const videos = videosFor(o);
-    const q = encodeURIComponent((o.chapterId || '') + ' ' + txt(o.title).split(' ')[0] + ' cours Terminale STL');
+    const q = encodeURIComponent(txt(o.title) + ' ' + txt(o.tag) + ' cours Terminale STL');
     const videoCards = videos.map((v) =>
       `<a class="video-link" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">▶ ${esc(v.title)} <small>· ${esc(v.channel || '')}</small></a>`
     ).join('');
@@ -389,6 +403,8 @@
       state.lives = Math.max(0, state.lives - 1);
       beep('bad');
       renderHud();
+      nudgeCoeffs();
+      toast(u.balanceTip);
       renderFeedback({ ok: false, title: u.wrongBalance, nextLabel: u.retry });
       return;
     }
@@ -489,6 +505,7 @@
     if (coeff) { toggleCoeff(Number(coeff.dataset.coeff), e.shiftKey ? -1 : 1); return; }
     const pourBtn = t.closest('[data-pour]');
     if (pourBtn) { pour(Number(pourBtn.dataset.pour)); return; }
+    if (t.closest('[data-product]')) { explainProduct(); return; }
     const fb = t.closest('[data-fb]');
     if (fb) { if (fb.dataset.fb === 'next') nextAfterFeedback(); return; }
     if (t.closest('#btn-ignite')) { ignite(); return; }
@@ -501,6 +518,9 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.target && e.target.closest && e.target.closest('[data-product]') && (e.key === 'Enter' || e.key === ' ')) {
+      explainProduct(); e.preventDefault(); return;
+    }
     if (e.key === '1' || e.key === '2' || e.key === '3') { pour(Number(e.key) - 1); e.preventDefault(); }
     else if (e.key === 'Enter') { ignite(); e.preventDefault(); }
     else if (e.key.toLowerCase() === 'r') { state.input = currentOrder().left.map(() => 0); renderScales(); renderBench(); }
