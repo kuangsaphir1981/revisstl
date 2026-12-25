@@ -275,10 +275,10 @@ function renderProfileBar() {
     const short = (levelNames[p.level] || p.level).split('·')[0].trim();
     return p.name.toLowerCase().startsWith(short.toLowerCase()) ? p.name : `${p.name} · ${short}`;
   };
-  bar.innerHTML = `<label class="sr-only" for="profile-select">Élève actif</label>
+  bar.innerHTML = `<label class="profile-label" for="profile-select">Élève</label>
     <select id="profile-select" class="profile-picker" aria-label="Élève actif">${profiles.map((p) =>
       `<option value="${esc(p.id)}" ${p.id === activeId() ? 'selected' : ''}>${esc(p.icon)} ${esc(optionLabel(p))}</option>`).join('')}</select>
-    <button type="button" class="profile-manage" data-action="manage-profiles">👤 Gérer</button>
+    <button type="button" class="profile-manage" data-action="manage-profiles">👤 Profils</button>
     <span class="profile-xp" title="${esc(titleOf(lv))} · ${progress.xp} XP">⭐ Niv. ${lv} <span class="bar"><span style="width:${ratio}%"></span></span> ${progress.xp} XP</span>`;
 }
 
@@ -297,7 +297,7 @@ function renderGrowthPanel() {
       <div class="bar ${ratio < 40 ? 'low' : ''}" aria-hidden="true"><span style="width:${ratio}%"></span></div>
     </div>
     <div class="growth-badges" aria-label="Badges">${badges.slice(0, 6).map((b) =>
-      `<span class="badge-medal ${earned.has(b.id) ? '' : 'locked'}" title="${esc(b.desc)}">${esc(b.icon)} ${esc(b.label)}</span>`).join('')}</div>`;
+      `<span class="badge-medal ${earned.has(b.id) ? '' : 'locked'}" title="${esc(b.desc)}">${earned.has(b.id) ? '' : '🔒 '}${esc(b.icon)} ${esc(b.label)}</span>`).join('')}</div>`;
 }
 
 function renderProfileDialog() {

@@ -45,6 +45,7 @@ h3 { font-size: 1rem; }
 
 .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 .view { padding: 28px 0 48px; }
+[hidden] { display: none !important; }
 .view[hidden] { display: none; }
 
 .topbar { background: var(--surface); border-bottom: 1px solid rgba(181, 83, 46, 0.22); }
@@ -384,6 +385,7 @@ h3 { font-size: 1rem; }
 
 /* --- RévisFamille : sélecteur d'élève, progression et badges --- */
 .profile-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.profile-label { font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .profile-picker { min-height: 44px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; max-width: 230px; }
 .profile-manage { min-height: 44px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .profile-manage:hover { background: var(--surface-2); }
@@ -397,7 +399,7 @@ h3 { font-size: 1rem; }
 .growth-main p { margin: 0 0 7px; font-size: .86rem; color: var(--muted); }
 .growth-badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 380px; }
 .badge-medal { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--warn-bg); border: 1px solid #e7cfa6; color: #6b4a18; font-size: .78rem; font-weight: 700; }
-.badge-medal.locked { background: var(--surface-2); border-color: var(--border); color: var(--muted); opacity: .65; }
+.badge-medal.locked { background: transparent; border-style: dashed; border-color: var(--border); color: var(--muted); opacity: .45; }
 
 .profile-dialog { width: min(640px, calc(100vw - 28px)); max-height: 92vh; overflow: auto; }
 .profile-list { display: grid; gap: 8px; margin: 12px 0 18px; }

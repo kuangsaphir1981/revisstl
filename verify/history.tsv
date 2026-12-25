@@ -99,3 +99,9 @@ ts	id	event	commit	hash	note	result
 2026-12-25T11:06:36Z	profile-isolation	sync	7858c91	3ba5bcc9ed884138	Judge-fix UI copy and non-STL dashboard isolation; profile store and quiz-click logic unchanged and all checks pass	holds
 2026-12-25T11:06:37Z	progression-monotonic	run	7858c91	242044a350d87f53	exit 0, 0.3 s	holds
 2026-12-25T11:06:38Z	progression-monotonic	sync	7858c91	242044a350d87f53	Judge-fix UI copy and non-STL dashboard isolation; profile store and quiz-click logic unchanged and all checks pass	holds
+2026-12-25T11:12:05Z	profile-isolation	run	e850d80	3ba5bcc9ed884138	exit 0, 0.4 s	holds
+2026-12-25T11:12:07Z	profile-isolation	sync	e850d80	3ba5bcc9ed884138	P1 polish: global hidden rule, locked badge visuals, Élève/Profils labels; storage and interaction logic unchanged	holds
+2026-12-25T11:12:08Z	progression-monotonic	run	e850d80	242044a350d87f53	exit 0, 0.3 s	holds
+2026-12-25T11:12:09Z	progression-monotonic	sync	e850d80	242044a350d87f53	P1 polish: global hidden rule, locked badge visuals, Élève/Profils labels; storage and interaction logic unchanged	holds
+2026-12-25T11:12:11Z	quiz-interaction-liveness	run	e850d80	d5dbedef3e37d005	exit 0, 17.8 s	holds
+2026-12-25T11:12:30Z	quiz-interaction-liveness	sync	e850d80	d5dbedef3e37d005	P1 polish: global hidden rule, locked badge visuals, Élève/Profils labels; storage and interaction logic unchanged	holds

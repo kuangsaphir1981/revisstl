@@ -63,13 +63,18 @@ function serve() {
   assert.ok((await page.textContent('#growth-panel')).includes('Apprenti'), 'growth panel visible');
   console.log('PASS 1 brand + legacy migration');
 
-  // Switch to 6e: mistakes and XP isolated
+  // Switch to 6e: mistakes, XP and STL catalogue sections isolated
   await page.selectOption('#profile-select', '6e');
   assert.equal(await page.textContent('#nav-mistake-count'), '0', '6e has clean mistakes');
   assert.ok((await page.textContent('#growth-panel')).includes('6e · Collège'));
   assert.ok((await page.textContent('#dash-eyebrow')).includes('RévisFamille · 6e'));
+  for (const id of ['#weak-section-head', '#weak-list', '#all-section-head', '#all-chapters']) {
+    assert.equal(await page.locator(id).isVisible(), false, `${id} hidden for 6e`);
+  }
+  assert.equal(await page.locator('.badge-medal.locked').count(), 6, 'locked badges clearly marked at 0 XP');
   await page.selectOption('#profile-select', 'terminale-stl');
   assert.equal(await page.textContent('#nav-mistake-count'), '1', 'legacy mistake restored');
+  assert.equal(await page.locator('#all-chapters').isVisible(), true, 'STL chapters visible for terminale-stl');
   console.log('PASS 2 profile isolation');
 
   // Answer a QCM on active profile → XP and badge awarded
