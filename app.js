@@ -10,6 +10,15 @@ import {
   removeMistake, toggleFicheReview, openMistakes, chapterStats, weakChapters,
   buildSession, questionsForChapter, moduleOf, exportJSON, importJSON,
 } from './logic.js';
+import {
+  stateKey, cardsKey, qcmKey, progressKey, loadProfiles, activeProfile, selectProfile,
+  createProfile, updateProfile, deleteProfile, migrateLegacy, loadLevels,
+  addCustomLevel, FALLBACK_LEVELS,
+} from './profiles.js';
+import {
+  emptyProgress, normalizeProgress, awardXP, levelOf, xpForLevel, titleOf,
+  checkBadges, getAchievements, setAchievements, exportProgress, importProgress,
+} from './progression.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -44,9 +53,15 @@ function trackOf(ch) {
   return 'tronc-commun';
 }
 
+migrateLegacy();
+let levelRegistry = null;
+let profiles = loadProfiles();
+let me = activeProfile(profiles);
+const activeId = () => me?.id || 'terminale-stl';
+
 let KB = kbModule.KNOWLEDGE_BASE;
 let qcmConfig = (() => {
-  try { return normalizeQcmConfig(JSON.parse(localStorage.getItem('revisstl.qcm-config.v1') || '{}')); }
+  try { return normalizeQcmConfig(JSON.parse(localStorage.getItem(qcmKey(activeId())) || '{}')); }
   catch { return normalizeQcmConfig({}); }
 })();
 let AUTO_QCM = generateAutoQuestions(KB, qcmConfig);
@@ -171,13 +186,36 @@ const chapterBadge = (id) => {
 
 function load() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(stateKey(activeId()));
     return raw ? normalizeState(JSON.parse(raw)) : emptyState();
   } catch { return emptyState(); }
 }
 let state = load();
-let quizTrack = (() => { try { return localStorage.getItem('revisstl.track.v1') || 'all'; } catch { return 'all'; } })();
-let quizLimit = (() => { try { return Number(localStorage.getItem('revisstl.limit.v1')) || 10; } catch { return 10; } })();
+function loadProgress() {
+  try { return checkBadges(normalizeProgress(JSON.parse(localStorage.getItem(progressKey(activeId())) || '{}'))); }
+  catch { return emptyProgress(); }
+}
+let progress = loadProgress();
+function saveProgress() {
+  try { localStorage.setItem(progressKey(activeId()), exportProgress(progress)); }
+  catch (err) { console.error('saveProgress failed:', err); }
+}
+function gainXP(reason, amount) {
+  const rules = getAchievements().xpRules || {};
+  const r = awardXP(progress, amount !== undefined ? amount : (rules[reason] || 0), reason);
+  progress = r.progress;
+  saveProgress();
+  renderProfileBar();
+  if (view === 'dashboard') renderGrowthPanel();
+  if (r.leveledUp) toast(`⭐ Niveau ${levelOf(progress.xp)} atteint : ${titleOf(levelOf(progress.xp))} !`);
+  else if (r.newBadges.length) {
+    const b = (getAchievements().badges || []).find((x) => x.id === r.newBadges[0]);
+    if (b) toast(`🏅 Nouveau badge : ${b.label}`);
+  }
+  return r;
+}
+let quizTrack = (() => { try { return localStorage.getItem(`revisstl.track.v1.${activeId()}`) || 'all'; } catch { return 'all'; } })();
+let quizLimit = (() => { try { return Number(localStorage.getItem(`revisstl.limit.v1.${activeId()}`)) || 10; } catch { return 10; } })();
 let view = 'dashboard';
 let session = null;
 let mistakeFilter = 'open';
@@ -191,6 +229,7 @@ let cardIndex = 0;
 let cardFlipped = false;
 let cardQueue = [];
 let pendingImport = null;
+let pendingProgress = null;
 let toastTimer = null;
 let syncTimer = null;
 let courtTimer = null;
@@ -202,15 +241,15 @@ let courtSeed = 2026;
 let online = false;
 
 function cardProgress() {
-  try { return JSON.parse(localStorage.getItem('revisstl.cards.v1') || '{}'); }
+  try { return JSON.parse(localStorage.getItem(cardsKey(activeId())) || '{}'); }
   catch { return {}; }
 }
 function saveCardProgress(p) {
-  try { localStorage.setItem('revisstl.cards.v1', JSON.stringify(p)); } catch {}
+  try { localStorage.setItem(cardsKey(activeId()), JSON.stringify(p)); } catch {}
 }
 
 function save() {
-  try { localStorage.setItem(STORAGE_KEY, exportJSON(state)); }
+  try { localStorage.setItem(stateKey(activeId()), exportJSON(state)); }
   catch { toast('Enregistrement impossible : espace saturé. Exportez vos données.'); }
   updateNav();
 }
@@ -224,6 +263,90 @@ function toast(msg) {
 function updateNav() {
   $('#nav-mistake-count').textContent = String(openMistakes(state).length);
 }
+
+function renderProfileBar() {
+  const bar = $('#profile-bar');
+  if (!bar) return;
+  const lv = levelOf(progress.xp);
+  const lo = xpForLevel(lv), hi = xpForLevel(lv + 1);
+  const ratio = lv >= 20 ? 100 : Math.max(0, Math.min(100, Math.round((progress.xp - lo) / Math.max(1, hi - lo) * 100)));
+  const levelNames = Object.fromEntries(loadLevels(undefined, levelRegistry).map((l) => [l.id, l.label]));
+  const optionLabel = (p) => {
+    const short = (levelNames[p.level] || p.level).split('·')[0].trim();
+    return p.name.toLowerCase().startsWith(short.toLowerCase()) ? p.name : `${p.name} · ${short}`;
+  };
+  bar.innerHTML = `<label class="sr-only" for="profile-select">Élève actif</label>
+    <select id="profile-select" class="profile-picker" aria-label="Élève actif">${profiles.map((p) =>
+      `<option value="${esc(p.id)}" ${p.id === activeId() ? 'selected' : ''}>${esc(p.icon)} ${esc(optionLabel(p))}</option>`).join('')}</select>
+    <button type="button" class="profile-manage" data-action="manage-profiles">👤 Gérer</button>
+    <span class="profile-xp" title="${esc(titleOf(lv))} · ${progress.xp} XP">⭐ Niv. ${lv} <span class="bar"><span style="width:${ratio}%"></span></span> ${progress.xp} XP</span>`;
+}
+
+function renderGrowthPanel() {
+  const el = $('#growth-panel');
+  if (!el) return;
+  const lv = levelOf(progress.xp);
+  const lo = xpForLevel(lv), hi = xpForLevel(lv + 1);
+  const ratio = lv >= 20 ? 100 : Math.max(0, Math.min(100, Math.round((progress.xp - lo) / Math.max(1, hi - lo) * 100)));
+  const badges = getAchievements().badges || [];
+  const earned = new Set(progress.badges);
+  el.innerHTML = `<div class="growth-level" aria-label="Niveau ${lv}">${lv}</div>
+    <div class="growth-main">
+      <h3>${esc(me?.icon || '🎒')} ${esc(me?.name || '')} · ${esc(titleOf(lv))}</h3>
+      <p>${esc(loadLevels(undefined, levelRegistry).find((l) => l.id === me?.level)?.label || me?.level || '')} · ${progress.xp} XP${lv < 20 ? ` · ${Math.max(0, hi - progress.xp)} XP avant le niveau ${lv + 1}` : ' · niveau maximal'}</p>
+      <div class="bar ${ratio < 40 ? 'low' : ''}" aria-hidden="true"><span style="width:${ratio}%"></span></div>
+    </div>
+    <div class="growth-badges" aria-label="Badges">${badges.slice(0, 6).map((b) =>
+      `<span class="badge-medal ${earned.has(b.id) ? '' : 'locked'}" title="${esc(b.desc)}">${esc(b.icon)} ${esc(b.label)}</span>`).join('')}</div>`;
+}
+
+function renderProfileDialog() {
+  const list = $('#profile-list');
+  const sel = $('#profile-level');
+  const levels = loadLevels(undefined, levelRegistry);
+  if (sel) sel.innerHTML = levels.map((l) => `<option value="${esc(l.id)}">${esc(l.label)}</option>`).join('');
+  if (!list) return;
+  const levelLabels = Object.fromEntries(levels.map((l) => [l.id, l.label]));
+  list.innerHTML = profiles.map((p) => {
+    const xp = (() => { try { return normalizeProgress(JSON.parse(localStorage.getItem(progressKey(p.id)) || '{}')).xp; } catch { return 0; } })();
+    const lv = levelOf(xp);
+    return `<div class="profile-row ${p.id === activeId() ? 'active' : ''}">
+      <span>${esc(p.icon)}</span>
+      <span class="profile-row-name">${esc(p.name)}</span>
+      <span class="profile-row-meta">${esc(levelLabels[p.level] || p.level)} · Niv. ${lv} · ${xp} XP</span>
+      ${p.id === activeId() ? '<span class="badge badge-track">Actif</span>' : `<button type="button" class="btn btn-secondary btn-sm" data-profile-action="activate" data-id="${esc(p.id)}">Choisir</button>`}
+      <button type="button" class="btn btn-ghost btn-sm" data-profile-action="edit" data-id="${esc(p.id)}">Modifier</button>
+      ${profiles.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm danger" data-profile-action="delete" data-id="${esc(p.id)}">Supprimer</button>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function switchProfile(id) {
+  try {
+    selectProfile(id, undefined, levelRegistry);
+    me = activeProfile(loadProfiles(undefined, levelRegistry));
+    profiles = loadProfiles(undefined, levelRegistry);
+    state = load();
+    progress = loadProgress();
+    qcmConfig = (() => { try { return normalizeQcmConfig(JSON.parse(localStorage.getItem(qcmKey(activeId())) || '{}')); } catch { return normalizeQcmConfig({}); } })();
+    quizTrack = (() => { try { return localStorage.getItem(`revisstl.track.v1.${activeId()}`) || 'all'; } catch { return 'all'; } })();
+    quizLimit = (() => { try { return Number(localStorage.getItem(`revisstl.limit.v1.${activeId()}`)) || 10; } catch { return 10; } })();
+    session = null; court = null; stopCourtTimer();
+    view = 'dashboard';
+    renderProfileBar(); render();
+    toast(`Profil actif : ${me?.icon || ''} ${me?.name || ''}`);
+  } catch (err) { toast(err.message); }
+}
+
+let editingProfileId = null;
+function openProfileDialog() {
+  editingProfileId = null;
+  $('#profile-form-title').textContent = 'Ajouter un élève';
+  $('#profile-form').reset();
+  $('#profile-qcm').value = '3';
+  renderProfileDialog();
+  $('#profile-dialog').showModal();
+}
 function setView(next) {
   if (view === 'court' && next !== 'court') stopCourtTimer();
   view = next;
@@ -236,7 +359,8 @@ function setView(next) {
 }
 function render() {
   updateNav();
-  if (view === 'dashboard') renderDashboard();
+  renderProfileBar();
+  if (view === 'dashboard') { renderGrowthPanel(); renderDashboard(); }
   else if (view === 'quiz') renderQuiz();
   else if (view === 'court') renderCourt();
   else if (view === 'mistakes') renderMistakes();
@@ -246,6 +370,13 @@ function render() {
 }
 
 function renderDashboard() {
+  const levelLabel = loadLevels(undefined, levelRegistry).find((l) => l.id === me?.level)?.label || me?.level || '';
+  const eyebrow = $('#dash-eyebrow');
+  if (eyebrow) eyebrow.textContent = `RévisFamille · ${levelLabel}${me?.level === 'terminale-stl' ? ' · Spécialité Biochimie-biologie-biotechnologies' : ''}`;
+  const heroText = $('#dash-hero-text');
+  if (heroText) heroText.textContent = me?.level === 'terminale-stl'
+    ? 'Programme officiel éduscol, cours de Vive les SVT, QCM corrigés, cartes mémoire et carnet d’erreurs : chaque réponse révèle vos lacunes et lance la séance ciblée.'
+    : `Votre espace ${levelLabel} est prêt : carnet d’erreurs, XP et badges sont déjà à votre nom. La bibliothèque Terminale STL reste accessible depuis les onglets QCM et Fiches & sources en attendant le programme ${levelLabel}.`;
   const totalAnswers = state.answers.length;
   const correct = state.answers.filter((a) => a.correct).length;
   const globalRate = totalAnswers ? correct / totalAnswers : 0;
@@ -267,7 +398,17 @@ function renderDashboard() {
     return `<span class="mastery-seg ${tone}" title="${esc(c.title)} : ${st.attempts ? pct(st.rate) : 'non testé'}" style="opacity:${st.attempts ? 0.35 + st.rate * 0.65 : 0.2}"></span>`;
   }).join('')}</div><div class="mastery-legend"><span>Parcours :</span><span><i class="dot svt"></i>Concepts S</span><span><i class="dot chimie"></i>Techno T</span><span><i class="dot lab"></i>Labo L</span><span><i class="dot p1"></i>1re STL</span></div>`;
 
-  $('#hero-panel').innerHTML = totalAnswers === 0
+  const isStl = !me?.level || me.level === 'terminale-stl';
+  for (const id of ['#weak-section-head', '#weak-list', '#all-section-head', '#all-chapters']) {
+    const el = $(id);
+    if (el) el.hidden = !isStl;
+  }
+  $('#hero-panel').innerHTML = !isStl
+    ? `<h3>Bienvenue ${esc(me?.name || '')}</h3>
+       <p class="muted">Votre carnet d’erreurs, vos réponses et vos badges sont enregistrés uniquement pour ce profil. Les fiches et QCM de la bibliothèque Terminale STL restent accessibles dès maintenant.</p>
+       <div class="hero-ring"><strong>${totalAnswers}</strong><span>réponse${totalAnswers > 1 ? 's' : ''} enregistrée${totalAnswers > 1 ? 's' : ''}</span></div>
+       <div class="hero-actions"><button type="button" class="btn btn-secondary btn-sm" data-action="go-quiz">Choisir un QCM</button><button type="button" class="btn btn-ghost btn-sm" data-action="go-fiches">Voir les fiches</button></div>`
+    : (totalAnswers === 0
     ? `<h3>Prêt pour la première séance ?</h3>
        <p class="muted">${ALL_QUESTIONS.length} QCM corrigés, ${ALL_FICHES.length} fiches de cours et ${ALL_CARDS.length} cartes mémoire issus du programme officiel.</p>
        <div class="hero-ring"><strong>0</strong><span>réponse enregistrée</span></div>${strip}`
@@ -285,7 +426,7 @@ function renderDashboard() {
          <div class="hero-ring"><strong>${pct(globalRate)}</strong><span>sur ${totalAnswers} réponses</span></div>
          <div class="bar ${barClass(globalRate, totalAnswers)}"><span style="width:${Math.round(globalRate * 100)}%"></span></div>
          ${strip}
-         <p class="muted">${open > 0 ? `${open} erreur${open > 1 ? 's' : ''} à revoir · séance ciblée prête.` : 'Aucune erreur ouverte : entretenez vos acquis avec les cartes mémoire.'}</p>`;
+         <p class="muted">${open > 0 ? `${open} erreur${open > 1 ? 's' : ''} à revoir · séance ciblée prête.` : 'Aucune erreur ouverte : entretenez vos acquis avec les cartes mémoire.'}</p>`);
 
   const weakBtn = $('.hero-actions [data-action="start-weak"]');
   if (weakBtn) weakBtn.textContent = open ? `Réviser mes faiblesses · ${open} erreur${open > 1 ? 's' : ''}` : 'Réviser mes faiblesses';
@@ -718,6 +859,7 @@ function decideCourt(decision) {
   const result = judgeCase(c, decision);
   state = applyAnswer(state, c.question, result.chosenIndex);
   save();
+  gainXP(result.correct ? 'court_correct' : 'court_wrong');
   court.decisions[court.index] = { ...result, decision };
   court.ruling = true;
   renderCourt();
@@ -920,6 +1062,7 @@ function handleAction(action, el) {
     try {
       state = applyAnswer(state, q, idx);
       save();
+      gainXP(idx === q.answer ? 'quiz_correct' : 'quiz_wrong');
       renderQuiz();
     } catch (err) {
       // 任何异常都回滚，避免 answered=true 但界面未刷新导致后续所有选项点不动
@@ -942,7 +1085,12 @@ function handleAction(action, el) {
   else if (action === 'quit-session') { session = null; setView('quiz'); }
   else if (action === 'toggle-mastered') {
     const m = state.mistakes[el.dataset.id];
-    if (m) { state = setMistakeMastered(state, el.dataset.id, m.status !== 'mastered'); save(); renderMistakes(); }
+    if (m) {
+      const toMastered = m.status !== 'mastered';
+      state = setMistakeMastered(state, el.dataset.id, toMastered); save();
+      if (toMastered) gainXP('mistake_mastered');
+      renderMistakes();
+    }
   }
   else if (action === 'remove-mistake') { state = removeMistake(state, el.dataset.id); save(); renderMistakes(); }
   else if (action === 'toggle-fiche') { state = toggleFicheReview(state, el.dataset.id); save(); renderFiches(); }
@@ -966,6 +1114,16 @@ function handleAction(action, el) {
     cardFlipped = false;
     renderCards();
   }
+  else if (action === 'manage-profiles') openProfileDialog();
+  else if (action === 'cancel-profile') $('#profile-dialog').close();
+  else if (action === 'add-level') {
+    try {
+      levelRegistry = addCustomLevel($('#custom-level-name').value, undefined, levelRegistry);
+      $('#custom-level-name').value = '';
+      renderProfileDialog();
+      toast('Niveau ajouté.');
+    } catch (err) { toast(err.message); }
+  }
   else if (action === 'sync') triggerSync();
   else if (action === 'go-qcm-config') { session = null; setView('kb'); }
   else if (action === 'qcm-config-apply') applyQcmConfig(readQcmConfigForm());
@@ -974,9 +1132,10 @@ function handleAction(action, el) {
       .then(() => { toast('Note supprimée. Actualisation du catalogue…'); pollSync(); renderKB(); });
   }
   else if (action === 'export') {
-    const blob = new Blob([exportJSON(state)], { type: 'application/json' });
+    const payload = { ...JSON.parse(exportJSON(state)), profile: me, progression: JSON.parse(exportProgress(progress)) };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'revisstl-progression.json'; a.click();
+    a.href = URL.createObjectURL(blob); a.download = `revisfamille-${activeId()}.json`; a.click();
     URL.revokeObjectURL(a.href);
   }
   else if (action === 'import') $('#import-file').click();
@@ -987,12 +1146,40 @@ function handleAction(action, el) {
     toast('Progression réinitialisée.');
   } else if (action === 'cancel-import') $('#import-dialog').close();
   else if (action === 'confirm-import' && pendingImport) {
-    state = pendingImport; pendingImport = null; save(); session = null; $('#import-dialog').close(); render();
+    state = pendingImport; pendingImport = null;
+    if (pendingProgress) { progress = pendingProgress; pendingProgress = null; saveProgress(); }
+    save(); session = null; $('#import-dialog').close(); render();
     toast('Progression importée.');
   }
 }
 
 document.addEventListener('click', (e) => {
+  const pa = e.target.closest('[data-profile-action]');
+  if (pa) {
+    const id = pa.dataset.id, kind = pa.dataset.profileAction;
+    if (kind === 'activate') { switchProfile(id); $('#profile-dialog').close(); }
+    else if (kind === 'edit') {
+      const p = profiles.find((x) => x.id === id);
+      if (p) {
+        editingProfileId = id;
+        $('#profile-form-title').textContent = `Modifier ${p.name}`;
+        $('#profile-name').value = p.name;
+        $('#profile-level').value = p.level;
+        $('#profile-qcm').value = String(p.qcmPerChapter);
+        $('#profile-submit').textContent = 'Mettre à jour';
+        $('#profile-name').focus();
+      }
+    } else if (kind === 'delete') {
+      try {
+        deleteProfile(id, undefined, levelRegistry);
+        profiles = loadProfiles(undefined, levelRegistry);
+        me = activeProfile(profiles);
+        renderProfileDialog(); renderProfileBar(); render();
+        toast('Profil supprimé.');
+      } catch (err) { toast(err.message); }
+    }
+    return;
+  }
   const tab = e.target.closest('.tab');
   if (tab) { setView(tab.dataset.view); return; }
   const act = e.target.closest('[data-action]');
@@ -1027,7 +1214,7 @@ document.addEventListener('click', (e) => {
   const qt = e.target.closest('[data-quiz-track]');
   if (qt) {
     quizTrack = qt.dataset.quizTrack;
-    try { localStorage.setItem('revisstl.track.v1', quizTrack); } catch {}
+    try { localStorage.setItem(`revisstl.track.v1.${activeId()}`, quizTrack); } catch {}
     state = { ...state, prefs: { ...state.prefs, chapterId: 'all' } };
     save(); renderQuiz(); return;
   }
@@ -1056,8 +1243,9 @@ document.addEventListener('keydown', (e) => {
 });
 
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'profile-select') { switchProfile(e.target.value); return; }
   if (e.target.id === 'quiz-chapter') { state = { ...state, prefs: { ...state.prefs, chapterId: e.target.value } }; save(); renderQuiz(); }
-  else if (e.target.id === 'quiz-limit') { quizLimit = Number(e.target.value) || 10; try { localStorage.setItem('revisstl.limit.v1', String(quizLimit)); } catch {} }
+  else if (e.target.id === 'quiz-limit') { quizLimit = Number(e.target.value) || 10; try { localStorage.setItem(`revisstl.limit.v1.${activeId()}`, String(quizLimit)); } catch {} }
   else if (e.target.id === 'court-pace') { courtPace = e.target.value; }
   else if (e.target.id === 'court-limit') { courtLimit = Number(e.target.value) || COURT.caseCount; }
   else if (e.target.id === 'court-seed') { courtSeed = Number(e.target.value) || 2026; }
@@ -1092,12 +1280,41 @@ $('#personal-form').addEventListener('submit', (e) => {
     }).catch(() => toast('Enregistrement impossible.'));
 });
 
+$('#profile-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const payload = {
+    name: $('#profile-name').value.trim(),
+    level: $('#profile-level').value,
+    qcmPerChapter: Number($('#profile-qcm').value) || 3,
+    labo3d: true,
+  };
+  try {
+    if (editingProfileId) updateProfile(editingProfileId, payload, undefined, levelRegistry);
+    else createProfile(payload, undefined, levelRegistry);
+    profiles = loadProfiles(undefined, levelRegistry);
+    me = activeProfile(profiles);
+    editingProfileId = null;
+    $('#profile-form').reset();
+    $('#profile-form-title').textContent = 'Ajouter un élève';
+    $('#profile-submit').textContent = 'Enregistrer';
+    renderProfileDialog(); renderProfileBar(); render();
+    $('#profile-dialog').close();
+    toast('Profil enregistré.');
+  } catch (err) { toast(err.message); }
+});
+
 $('#import-file').addEventListener('change', (e) => {
   const file = e.target.files?.[0];
   if (!file) return;
   file.text().then((text) => {
-    try { pendingImport = importJSON(text); }
-    catch (err) { toast(err.message); e.target.value = ''; return; }
+    try {
+      pendingImport = importJSON(text);
+      pendingProgress = null;
+      try {
+        const parsed = JSON.parse(text);
+        if (parsed?.progression) pendingProgress = importProgress(JSON.stringify(parsed.progression));
+      } catch {}
+    } catch (err) { toast(err.message); e.target.value = ''; return; }
     $('#import-dialog-text').textContent = `Ce fichier contient ${pendingImport.answers.length} réponse(s) et ${Object.keys(pendingImport.mistakes).length} erreur(s). Il remplace vos données actuelles.`;
     $('#import-dialog').showModal();
     e.target.value = '';
@@ -1186,6 +1403,15 @@ window.__REVISSTL_SAVE_BUNDLE__ = (key, value) => {
 //android-bundle-end
 
 async function boot() {
+  try {
+    const [levels, ach] = await Promise.all([
+      fetch('kb/levels.json').then((r) => r.json()),
+      fetch('achievements.json').then((r) => r.json()),
+    ]);
+    if (levels?.levels?.length) { levelRegistry = levels; profiles = loadProfiles(undefined, levelRegistry); me = activeProfile(profiles); }
+    if (ach?.badges?.length) setAchievements(ach);
+  } catch {}
+  renderProfileDialog();
   loadLocalBundle();
   render();
   try {

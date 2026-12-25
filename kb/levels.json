@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "id": "6e",
+      "label": "6e · Collège",
+      "cycle": "Cycle 3",
+      "difficulty": "découverte",
+      "defaultQcmPerChapter": 2,
+      "subjects": ["francais", "maths", "svt", "physique-chimie", "technologie", "histoire-geo", "emc", "lv1", "lv2", "arts-plastiques", "education-musicale", "eps"],
+      "officialSources": ["https://www.education.gouv.fr/bo/2025", "https://eduscol.education.fr/"],
+      "preset": { "name": "6e", "icon": "🌱" }
+    },
+    {
+      "id": "5e",
+      "label": "5e · Collège",
+      "cycle": "Cycle 3",
+      "difficulty": "découverte",
+      "defaultQcmPerChapter": 2,
+      "subjects": ["francais", "maths", "svt", "physique-chimie", "technologie", "histoire-geo", "emc", "lv1", "lv2", "arts-plastiques", "education-musicale", "eps"],
+      "officialSources": ["https://www.education.gouv.fr/bo/2025", "https://eduscol.education.fr/"],
+      "preset": null
+    },
+    {
+      "id": "4e",
+      "label": "4e · Collège",
+      "cycle": "Cycle 4",
+      "difficulty": "intermédiaire",
+      "defaultQcmPerChapter": 2,
+      "subjects": ["francais", "maths", "svt", "physique-chimie", "technologie", "histoire-geo", "emc", "lv1", "lv2", "arts-plastiques", "education-musicale", "eps"],
+      "officialSources": ["https://www.education.gouv.fr/bo/2025", "https://eduscol.education.fr/"],
+      "preset": null
+    },
+    {
+      "id": "3e",
+      "label": "3e · Collège",
+      "cycle": "Cycle 4",
+      "difficulty": "intermédiaire",
+      "defaultQcmPerChapter": 3,
+      "subjects": ["francais", "maths", "svt", "physique-chimie", "technologie", "histoire-geo", "emc", "lv1", "lv2", "arts-plastiques", "education-musicale", "eps"],
+      "officialSources": ["https://www.education.gouv.fr/bo/2025", "https://eduscol.education.fr/"],
+      "preset": null
+    },
+    {
+      "id": "2nde",
+      "label": "2nde · Lycée GT",
+      "cycle": "Lycée",
+      "difficulty": "lycée",
+      "defaultQcmPerChapter": 3,
+      "subjects": ["francais", "maths", "svt", "physique-chimie", "histoire-geo", "ses", "snt", "lva", "lvb", "emc", "eps", "options"],
+      "officialSources": ["https://www.education.gouv.fr/bo/2025", "https://eduscol.education.fr/"],
+      "preset": { "name": "2nde", "icon": "🔬" }
+    },
+    {
+      "id": "1re",
+      "label": "1re · Lycée GT",
+      "cycle": "Lycée",
+      "difficulty": "lycée",
+      "defaultQcmPerChapter": 3,
+      "subjects": ["francais", "maths", "svt", "physique-chimie", "histoire-geo", "ses", "snt", "lva", "lvb", "emc", "eps", "specialites"],
+      "officialSources": ["https://eduscol.education.gouv.fr/"],
+      "preset": null
+    },
+    {
+      "id": "terminale-stl",
+      "label": "Terminale STL · Lycée",
+      "cycle": "Lycée",
+      "difficulty": "spécialité",
+      "defaultQcmPerChapter": 3,
+      "subjects": ["svt", "chimie", "biotechnologies", "maths", "francais", "philosophie", "lv", "histoire-geo", "emc", "eps"],
+      "officialSources": ["https://eduscol.education.gouv.fr/5859/programmes-et-ressources-en-serie-stl", "https://www.vivelessvt.com/"],
+      "preset": { "name": "Terminale STL", "icon": "🧪" }
+    },
+    {
+      "id": "terminale-gt",
+      "label": "Terminale · Voie générale",
+      "cycle": "Lycée",
+      "difficulty": "spécialité",
+      "defaultQcmPerChapter": 3,
+      "subjects": ["francais", "philosophie", "maths", "svt", "physique-chimie", "histoire-geo", "ses", "snt", "lva", "lvb", "emc", "eps", "specialites"],
+      "officialSources": ["https://eduscol.education.gouv.fr/"],
+      "preset": null
+    }
+  ]
+}

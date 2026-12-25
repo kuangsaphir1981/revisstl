@@ -69,3 +69,33 @@ ts	id	event	commit	hash	note	result
 2026-12-24T17:48:28Z	quiz-interaction-liveness	mutate	2b2155b	a4f3f2b015097a69	killed 4, survived 6, invalid 0. 10 planted of 36 possible, seed 1. Report in verify/mutation/quiz-interaction-liveness.txt	killed 4 of 10
 2026-12-24T17:52:58Z	atelier-discipline-games	run	9ab8b8e	af81e5d82d48caf9	exit 0, 6.1 s	holds
 2026-12-24T17:53:04Z	atelier-discipline-games	sync	9ab8b8e	af81e5d82d48caf9	Product bottles explain balancing, coefficients pulse as hint, chemistry remediation videos mapped to chi-* chapters	holds
+2026-12-25T10:44:23Z	profile-isolation	add	7858c91	74fe6435dd30e256	Active profile always exists in the profile list, state keys are unique per profile, and legacy revisbiochim.v1 copies to terminale-stl without deleting the original	unchecked
+2026-12-25T10:44:24Z	progression-monotonic	add	7858c91	242044a350d87f53	awardXP increases XP by exactly the rounded non-negative gain, recomputes level and title, and badges never decrease	unchecked
+2026-12-25T10:44:25Z	profile-isolation	run	7858c91	74fe6435dd30e256	exit 0, 0.3 s	holds
+2026-12-25T10:44:26Z	progression-monotonic	run	7858c91	242044a350d87f53	exit 0, 0.3 s	holds
+2026-12-25T10:46:16Z	profile-isolation	mutate	7858c91	74fe6435dd30e256	killed 42, survived 258, invalid 0. 300 planted of 864 possible, seed 1. Report in verify/mutation/profile-isolation.txt	killed 42 of 300
+2026-12-25T10:48:19Z	progression-monotonic	mutate	7858c91	242044a350d87f53	killed 57 (1 by a timeout), survived 243, invalid 0. 300 planted of 396 possible, seed 1. Report in verify/mutation/progression-monotonic.txt	killed 57 of 300
+2026-12-25T10:52:58Z	auto-qcm-and-videos	run	7858c91	86a43b2f41514a33	exit 0, 0.4 s	holds
+2026-12-25T10:52:59Z	auto-qcm-and-videos	sync	7858c91	86a43b2f41514a33	Reviewed: owner QCM config (12/chapter, officialOnly) and P1 profile migration ACTIVE_KEY; covered logic unchanged	holds
+2026-12-25T10:53:00Z	atelier-discipline-games	run	7858c91	c4fd0417e7bf4d05	exit 0, 6.8 s	holds
+2026-12-25T10:53:08Z	atelier-discipline-games	sync	7858c91	c4fd0417e7bf4d05	Reviewed: owner QCM config (12/chapter, officialOnly) and P1 profile migration ACTIVE_KEY; covered logic unchanged	holds
+2026-12-25T10:53:10Z	quiz-interaction-liveness	run	7858c91	fcb7bcbe710f216a	exit 0, 17.6 s	holds
+2026-12-25T10:53:28Z	quiz-interaction-liveness	sync	7858c91	fcb7bcbe710f216a	Reviewed: owner QCM config (12/chapter, officialOnly) and P1 profile migration ACTIVE_KEY; covered logic unchanged	holds
+2026-12-25T10:53:30Z	profile-isolation	run	7858c91	a18acb465762b535	exit 0, 0.3 s	holds
+2026-12-25T10:53:31Z	profile-isolation	sync	7858c91	a18acb465762b535	Reviewed: owner QCM config (12/chapter, officialOnly) and P1 profile migration ACTIVE_KEY; covered logic unchanged	holds
+2026-12-25T10:57:22Z	profile-isolation	run	7858c91	a18acb465762b535	exit 0, 0.3 s	holds
+2026-12-25T10:57:24Z	progression-monotonic	run	7858c91	242044a350d87f53	exit 0, 0.3 s	holds
+2026-12-25T11:01:04Z	auto-qcm-and-videos	run	7858c91	2035a8ebab3dd9f1	exit 0, 0.4 s	holds
+2026-12-25T11:01:05Z	auto-qcm-and-videos	sync	7858c91	2035a8ebab3dd9f1	P1 brand/polish touched UI copy and profile-scoped storage keys only; generated QCM, atelier and quiz-click logic unchanged and all checks pass	holds
+2026-12-25T11:01:06Z	atelier-discipline-games	run	7858c91	f2ca436e645028ef	exit 0, 7.3 s	holds
+2026-12-25T11:01:15Z	atelier-discipline-games	sync	7858c91	f2ca436e645028ef	P1 brand/polish touched UI copy and profile-scoped storage keys only; generated QCM, atelier and quiz-click logic unchanged and all checks pass	holds
+2026-12-25T11:01:16Z	quiz-interaction-liveness	run	7858c91	4bd1e699427d0a93	exit 0, 17.7 s	holds
+2026-12-25T11:01:35Z	quiz-interaction-liveness	sync	7858c91	4bd1e699427d0a93	P1 brand/polish touched UI copy and profile-scoped storage keys only; generated QCM, atelier and quiz-click logic unchanged and all checks pass	holds
+2026-12-25T11:01:36Z	qcm-volume-control	run	7858c91	49ccff7dced8230e	exit 0, 0.4 s	holds
+2026-12-25T11:01:38Z	qcm-volume-control	sync	7858c91	49ccff7dced8230e	P1 brand/polish touched UI copy and profile-scoped storage keys only; generated QCM, atelier and quiz-click logic unchanged and all checks pass	holds
+2026-12-25T11:06:14Z	quiz-interaction-liveness	run	7858c91	a4953be17a008b82	exit 0, 17.7 s	holds
+2026-12-25T11:06:33Z	quiz-interaction-liveness	sync	7858c91	a4953be17a008b82	Judge-fix UI copy and non-STL dashboard isolation; profile store and quiz-click logic unchanged and all checks pass	holds
+2026-12-25T11:06:34Z	profile-isolation	run	7858c91	3ba5bcc9ed884138	exit 0, 0.3 s	holds
+2026-12-25T11:06:36Z	profile-isolation	sync	7858c91	3ba5bcc9ed884138	Judge-fix UI copy and non-STL dashboard isolation; profile store and quiz-click logic unchanged and all checks pass	holds
+2026-12-25T11:06:37Z	progression-monotonic	run	7858c91	242044a350d87f53	exit 0, 0.3 s	holds
+2026-12-25T11:06:38Z	progression-monotonic	sync	7858c91	242044a350d87f53	Judge-fix UI copy and non-STL dashboard isolation; profile store and quiz-click logic unchanged and all checks pass	holds

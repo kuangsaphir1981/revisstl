@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "titles": [
+    { "minLevel": 1, "label": "Apprenti" },
+    { "minLevel": 5, "label": "Explorateur" },
+    { "minLevel": 10, "label": "Chercheur" },
+    { "minLevel": 16, "label": "Maître" }
+  ],
+  "xpRules": {
+    "quiz_correct": 10,
+    "quiz_wrong": 2,
+    "mistake_mastered": 15,
+    "court_correct": 12,
+    "court_wrong": 3,
+    "atelier_order": 20,
+    "labo_complete": 25,
+    "game_clear": 30
+  },
+  "badges": [
+    { "id": "first-steps", "icon": "🌱", "label": "Premiers pas", "desc": "Répondre à la première question", "metric": "answers", "target": 1 },
+    { "id": "streak-5", "icon": "🔥", "label": "Série de 5", "desc": "5 bonnes réponses d’affilée", "metric": "bestStreak", "target": 5 },
+    { "id": "quiz-50", "icon": "📝", "label": "Sérieux", "desc": "50 bonnes réponses de QCM", "metric": "quizCorrect", "target": 50 },
+    { "id": "master-10", "icon": "🎯", "label": "Erreurs corrigées", "desc": "10 erreurs passées en « maîtrisée »", "metric": "mistakesMastered", "target": 10 },
+    { "id": "court-first", "icon": "⚖️", "label": "Objection !", "desc": "Gagner une décision au procès", "metric": "courtCorrect", "target": 1 },
+    { "id": "atelier-first", "icon": "🔬", "label": "Livraison parfaite", "desc": "Réussir une commande à l’atelier", "metric": "atelierOrders", "target": 1 },
+    { "id": "labo-first", "icon": "🧪", "label": "Explorateur 3D", "desc": "Terminer un laboratoire 3D", "metric": "laboDone", "target": 1 },
+    { "id": "level-5", "icon": "⭐", "label": "Explorateur", "desc": "Atteindre le niveau 5", "metric": "level", "target": 5 },
+    { "id": "level-10", "icon": "🏅", "label": "Chercheur", "desc": "Atteindre le niveau 10", "metric": "level", "target": 10 },
+    { "id": "games-3", "icon": "🎮", "label": "Joueur curieux", "desc": "Terminer 3 jeux du GameHub", "metric": "gamesCleared", "target": 3 }
+  ]
+}

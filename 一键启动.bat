@@ -6,7 +6,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Starting RevisSTL local server...
+echo Starting RevisFamille local server...
 echo Browser will open automatically at http://127.0.0.1:4173
 echo Keep this window open while studying. Close it to stop.
 node server.mjs

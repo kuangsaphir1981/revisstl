@@ -1,8 +1,17 @@
-# RévisSTL — Biochimie · Biologie · Biotechnologies (Terminale STL)
+# RévisFamille — une application, tous les niveaux, toutes les matières
 
 [![Checks](../../actions/workflows/check.yml/badge.svg)](../../actions/workflows/check.yml) · [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **Android tablette** : télécharger [`RevisSTL_v1.0.0.apk`](../../releases/latest) et le [`revisstl-bundle.json`](../../releases/latest) (mises à jour hors ligne). Voir « Application Android » ci-dessous.
+> **Android tablette** : télécharger [`RevisSTL_v1.0.0.apk`](../../releases/latest) et le [`revisstl-bundle.json`](../../releases/latest) (mises à jour hors ligne, marque RévisSTL v1 ; la v2 RévisFamille arrive en P5). Voir « Application Android » ci-dessous.
+
+**RévisFamille** est la plateforme de révision familiale : une seule application, un profil par enfant, un grade sélectionnable ou personnalisable, et un **niveau d'XP / badge unifié** qui récompense QCM, carnet d'erreurs, ⚖️ Le Procès et 🔬 Atelier. Le catalogue actuellement chargé est le programme complet de **Terminale STL Biochimie-biologie-biotechnologies** (P1 = socle multi-profils ; P2 ajoutera les catalogues 6e / 2nde / autres niveaux, P3 l'IA et le GameHub 10 domaines, P4 les labos 3D). Le dépôt `revisstl` et les clés `revisbiochim.v1` restent compatibles : les données existantes sont migrées automatiquement vers le profil `terminale-stl`.
+
+## P1 — Profils, niveaux et progression unifiée
+
+- ** Sélecteur « Élève »** en haut de page : 3 profils préinstallés (`6e`, `2nde`, `Terminale STL`) + création/édition/suppression de profils personnalisés (nom, niveau, matières, difficulté, QCM/chapitre, Labo 3D). N'importe quel niveau (5e, 4e, 3e, 1re, Tle…) peut être ajouté dans `kb/levels.json` sans toucher au code.
+- ** Isolation totale** : carnet d'erreurs, réponses, fiches à revoir, cartes, filtres QCM, XP, niveau, série et badges sont stockés par `profileId`. L'ancien `revisbiochim.v1` est copié vers `terminale-stl` au premier chargement sans être supprimé.
+- ** XP et badges** : `progression.js` + `achievements.json` attribuent des XP identiques pour chaque réponse QCM, chaque erreur corrigée et chaque décision du Procès ; niveaux 1–20, titres (Apprenti → Explorateur → Chercheur → Maître), badges de discipline, de série, de correction, d'exploration et quêtes du jour.
+- ** Aucune régression** : tout le catalogue Terminale STL, les 444 QCM, le Procès, l'Atelier et la réparation du bouton « Recommencer » restent intacts.
 
 Application de révision en français pour la **série STL (Sciences et Technologies de Laboratoire)**, spécialité **Biochimie-biologie-biotechnologies** : QCM corrigés (dont des QCM **générés automatiquement depuis la base, en quantité réglable 1 à 12 par chapitre**), **⚖️ Le Procès de la Biochimie (salle d’audience illustrée, mode « Objection ! »)**, cartes mémoire, fiches issues des programmes officiels, **vidéos YouTube de remédiation proposées après chaque erreur**, carnet d’erreurs et carte des lacunes. Une base de connaissances locale peut être complétée **en un clic** depuis les sources autorisées, enrichie avec vos propres notes (qui génèrent aussi leurs QCM), et **empaquetée en application Android installable sur tablette** avec mises à jour personnalisées. Licence MIT.
 
@@ -73,7 +82,7 @@ L’APK signé est prêt dans **`dist/RevisSTL_v1.0.0.apk`** (~265 Ko). Copiez-l
 
 ## Vos données
 
-Progression dans le `localStorage` (`revisbiochim.v1`), notes personnelles et catalogue dans `kb/`. Aucun compte, aucun envoi vers un service tiers.
+Progression dans le `localStorage` par profil (`revisbiochim.v1.<profileId>` et `revisstl.progress.<profileId>` ; l'ancienne clé `revisbiochim.v1` est migrée automatiquement), liste des profils dans `revisstl.profiles.v1`, notes personnelles et catalogue dans `kb/`. Aucun compte, aucun envoi vers un service tiers.
 
 - **Exporter (JSON)** / **Importer (JSON)** : sauvegarde et restauration de la progression.
 - **Réinitialiser** : efface la progression après confirmation (ne supprime pas la base de connaissances).
@@ -82,7 +91,9 @@ Progression dans le `localStorage` (`revisbiochim.v1`), notes personnelles et ca
 
 | Fichier | Rôle |
 |---|---|
-| `index.html`, `styles.css` | Interface responsive (téléphone et ordinateur) |
+| `index.html`, `styles.css` | Interface responsive (téléphone et ordinateur), sélecteur « Élève » et barre XP |
+| `kb/levels.json`, `profiles.js`, `progression.js`, `achievements.json` | Registre des niveaux, CRUD des profils et isolation du stockage, moteur XP/niveaux/badges |
+| `verify/profile-check.mjs`, `verify/profile-e2e.cjs` | Propriétés de migration/isolation/progression et parcours navigateur multi-profils |
 | `atelier.html`, `atelier.css`, `atelier-data.js`, `atelier.js`, `verify/atelier-check.cjs` | Atelier scientifique bilingue 🧬/🧪 (jeu « Pas un atome de perdu ») et ses vérifications |
 | `data.js`, `logic.js` | Tronc commun SVT/Chimie + fonctions pures de score/erreurs (vérifiées par `verify/check.mjs`) |
 | `court.js`, `app.js` | Règles pures du mode « Procès » (tirage, motifs, jury, verdict) et interface |
@@ -101,7 +112,7 @@ Progression dans le `localStorage` (`revisbiochim.v1`), notes personnelles et ca
 
 ```bash
 node --check app.js && node --check court.js && node --check server.mjs
-node verify/check.mjs && node verify/kb-check.mjs && node verify/court-check.mjs && node verify/chapter-check.mjs && node verify/auto-check.mjs && node verify/qcm-config-check.mjs && NODE_PATH=<chemin-playwright> node verify/quiz-click-check.cjs && NODE_PATH=<chemin-playwright> node verify/atelier-check.cjs
+node verify/check.mjs && node verify/profile-check.mjs && node verify/kb-check.mjs && node verify/court-check.mjs && node verify/chapter-check.mjs && node verify/auto-check.mjs && node verify/qcm-config-check.mjs && NODE_PATH=<chemin-playwright> node verify/quiz-click-check.cjs && NODE_PATH=<chemin-playwright> node verify/atelier-check.cjs && NODE_PATH=<chemin-playwright> node verify/profile-e2e.cjs
 node android/build.mjs && node android/export-bundle.mjs
 ```
 

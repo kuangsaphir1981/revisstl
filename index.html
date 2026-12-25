@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RévisSTL : révision, QCM, cartes mémoire, carnet d'erreurs et base de connaissances pour la Terminale STL Biochimie-biologie-biotechnologies.">
-  <title>RévisSTL — Biochimie · Biologie · Biotechnologies · Terminale STL</title>
+  <meta name="description" content="RévisFamille : une application, tous les niveaux, toutes les matières — QCM, cartes mémoire, procès, atelier, laboratoires 3D et progression partagée pour toute la famille.">
+  <title>RévisFamille — Toute la famille · tous les niveaux · toutes les matières</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -12,12 +12,13 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">STL</span>
+        <span class="brand-mark" aria-hidden="true">RF</span>
         <div>
-          <div class="brand-name">RévisSTL</div>
-          <div class="brand-sub">Biochimie · Biologie · Biotechnologies</div>
+          <div class="brand-name">RévisFamille</div>
+          <div class="brand-sub">Un niveau par élève · toutes les matières</div>
         </div>
       </div>
+      <div class="profile-bar" id="profile-bar" aria-label="Choix de l’élève"></div>
       <nav class="tabs" aria-label="Navigation principale">
         <button type="button" class="tab" data-view="dashboard" aria-current="page">Tableau de bord</button>
         <button type="button" class="tab" data-view="quiz">QCM</button>
@@ -42,9 +43,9 @@
             <path d="M24 54c8-4 14 5 22 1s10-3 12-2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
             <circle cx="35" cy="63" r="2.6" fill="currentColor"/><circle cx="48" cy="60" r="2" fill="currentColor"/>
           </svg>
-          <p class="eyebrow">Terminale STL · Spécialité Biochimie-biologie-biotechnologies</p>
+          <p class="eyebrow" id="dash-eyebrow">RévisFamille · Terminale STL · Biochimie-biologie-biotechnologies</p>
           <h1 id="dash-title">Votre laboratoire de révision, prêt à l’emploi.</h1>
-          <p class="hero-text">Programme officiel éduscol, cours de Vive les SVT, QCM corrigés, cartes mémoire et carnet d’erreurs : chaque réponse révèle vos lacunes et lance la séance ciblée.</p>
+          <p class="hero-text" id="dash-hero-text">Programme officiel éduscol, cours de Vive les SVT, QCM corrigés, cartes mémoire et carnet d’erreurs : chaque réponse révèle vos lacunes et lance la séance ciblée.</p>
           <div class="hero-actions">
             <button type="button" class="btn btn-primary" data-action="start-weak">Réviser mes faiblesses</button>
             <button type="button" class="btn btn-secondary" data-action="go-quiz">Choisir un QCM</button>
@@ -57,9 +58,11 @@
         <div class="hero-panel" id="hero-panel" aria-live="polite"></div>
       </div>
 
+      <div class="growth-panel" id="growth-panel" aria-live="polite"></div>
+
       <div class="stats-grid" id="stats-grid"></div>
 
-      <div class="section-head">
+      <div class="section-head" id="weak-section-head">
         <div>
           <h2>Modules à découvrir / à renforcer</h2>
           <p class="muted">Erreurs ouvertes en priorité, puis modules non testés et maîtrise faible.</p>
@@ -67,7 +70,7 @@
       </div>
       <div id="weak-list" class="chapter-list"></div>
 
-      <div class="section-head">
+      <div class="section-head" id="all-section-head">
         <div>
           <h2>Parcours STL Biochimie</h2>
           <p class="muted">Modules S (concepts), T (technologies), L (laboratoire) et prérequis de Première STL.</p>
@@ -191,7 +194,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>Sources : éduscol (Ministère de l’Éducation nationale) &amp; Vive les SVT · Progression enregistrée uniquement sur cet appareil · Licence MIT.</p>
+      <p>RévisFamille · Sources : éduscol (Ministère de l’Éducation nationale) &amp; Vive les SVT · Progression enregistrée uniquement sur cet appareil · Licence MIT.</p>
       <div class="row-actions">
         <button type="button" class="btn btn-ghost" data-action="export">Exporter (JSON)</button>
         <button type="button" class="btn btn-ghost" data-action="import">Importer (JSON)</button>
@@ -201,6 +204,28 @@
   </footer>
 
   <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <dialog id="profile-dialog" class="dialog profile-dialog">
+    <h2>Élèves &amp; niveaux</h2>
+    <p class="muted">Chaque élève garde ses erreurs, ses fiches, ses QCM et sa progression bien séparés.</p>
+    <div id="profile-list" class="profile-list"></div>
+    <form id="profile-form" class="profile-form">
+      <h3 id="profile-form-title">Ajouter un élève</h3>
+      <div class="profile-form-grid">
+        <label class="field">Prénom <input id="profile-name" type="text" required maxlength="40" placeholder="Ex. : Camille"></label>
+        <label class="field">Niveau <select id="profile-level"></select></label>
+        <label class="field">QCM / chapitre <input id="profile-qcm" type="number" min="1" max="12" value="3"></label>
+      </div>
+      <p class="muted custom-level-help">Votre niveau n’est pas dans la liste ? Ajoutez-le au registre :</p>
+      <div class="custom-level-row">
+        <input id="custom-level-name" type="text" maxlength="48" placeholder="Autre niveau (ex. : 1re STI2D)">
+        <button type="button" class="btn btn-ghost btn-sm" data-action="add-level">+ Ajouter le niveau</button>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" data-action="cancel-profile">Annuler</button>
+        <button type="submit" class="btn btn-primary" id="profile-submit">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="confirm-dialog" class="dialog">
     <h2>Réinitialiser la progression ?</h2>
     <p>Toutes vos réponses, erreurs et fiches « à revoir » seront supprimées de cet appareil. Exportez d’abord vos données si vous voulez les garder.</p>

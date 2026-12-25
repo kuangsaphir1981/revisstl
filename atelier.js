@@ -1,7 +1,7 @@
-/* RévisSTL · 科学工坊主逻辑
+/* RévisFamille · 科学工坊主逻辑
  * 参照 Game-Anything《一个原子都不浪费》：配平 → 投料 → 点火 → 精准交付。
  * 覆盖 README_zh.md 的 🧬 生命科学与医学 / 🧪 化学与材料科学 两大学科，
- * 错题自动关联 RévisSTL 知识库章节与法语 YouTube 讲解。
+ * 错题自动关联 RévisFamille 知识库章节与法语 YouTube 讲解。
  */
 (function () {
   'use strict';
@@ -38,7 +38,7 @@
       retry: '调整后重试',
       again: '再来一局',
       close: '关闭',
-      videos: '法语讲解视频（RévisSTL 知识库）',
+      videos: '法语讲解视频（RévisFamille 知识库）',
       searchVideo: 'YouTube 检索讲解',
       letItBurn: '添了一把火，炉温回到 100%。',
       detail: '反应解析',
@@ -72,7 +72,7 @@
       retry: 'Réessayer',
       again: 'Rejouer',
       close: 'Fermer',
-      videos: 'Vidéos de remédiation (base RévisSTL)',
+      videos: 'Vidéos de remédiation (base RévisFamille)',
       searchVideo: 'Rechercher sur YouTube',
       letItBurn: 'Le feu repart à 100 %.',
       detail: 'Explication',
@@ -92,7 +92,7 @@
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch {}
     return {
-      // RévisSTL s'adresse à des élèves de Terminale STL : le français est la langue par défaut.
+      // RévisFamille s'adresse à des élèves de Terminale STL : le français est la langue par défaut.
       lang: saved.lang === 'zh' ? 'zh' : 'fr',
       disc: saved.disc === 'chimie' ? 'chimie' : 'bio',
       orderId: saved.orderId || null,
@@ -186,8 +186,8 @@
     $('#disc-progress').textContent = state.lang === 'fr' ? d.descFr : d.desc;
     document.documentElement.lang = state.lang === 'fr' ? 'fr' : 'zh-CN';
     document.title = state.lang === 'fr'
-      ? 'RévisSTL · Atelier scientifique | Pas un atome de perdu'
-      : 'RévisSTL · 科学工坊 | 一个原子都不浪费';
+      ? 'RévisFamille · Atelier scientifique | Pas un atome de perdu'
+      : 'RévisFamille · 科学工坊 | 一个原子都不浪费';
     $('#btn-lang').textContent = state.lang === 'fr' ? '中文' : 'FR';
   }
 

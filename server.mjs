@@ -1,4 +1,4 @@
-// Serveur local zéro-dépendance pour RévisSTL : fichiers statiques + synchronisation 1-clic du catalogue.
+// Serveur local zéro-dépendance pour RévisFamille : fichiers statiques + synchronisation 1-clic du catalogue.
 import http from 'node:http';
 import os from 'node:os';
 import fs from 'node:fs';
@@ -187,7 +187,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`RévisSTL prêt : http://${HOST}:${PORT}`);
+  console.log(`RévisFamille prêt : http://${HOST}:${PORT}`);
   if (HOST === '0.0.0.0') {
     const ips = Object.values(os.networkInterfaces()).flat().filter((n) => n && n.family === 'IPv4' && !n.internal).map((n) => n.address);
     for (const ip of ips) console.log(`  Adresse tablette : http://${ip}:${PORT}`);
