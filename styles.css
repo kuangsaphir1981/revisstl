@@ -398,8 +398,8 @@ h3 { font-size: 1rem; }
 .growth-main h3 { margin: 0 0 4px; font-size: 1.02rem; }
 .growth-main p { margin: 0 0 7px; font-size: .86rem; color: var(--muted); }
 .growth-badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 380px; }
-.badge-medal { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--warn-bg); border: 1px solid #e7cfa6; color: #6b4a18; font-size: .78rem; font-weight: 700; }
-.badge-medal.locked { background: transparent; border-style: dashed; border-color: var(--border); color: var(--muted); opacity: .45; }
+.badge-medal { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--warn-bg); border: 1px solid #e7cfa6; color: #6b4a18; font-size: .82rem; font-weight: 700; }
+.badge-medal.locked { background: transparent; border-style: dashed; border-color: var(--border); color: var(--muted); opacity: .58; }
 
 .profile-dialog { position: relative; width: min(640px, calc(100vw - 28px)); max-height: 94vh; overflow: auto; padding: 18px 22px; }
 .dialog-close { position: absolute; top: 8px; right: 10px; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; }

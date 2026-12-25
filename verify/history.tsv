@@ -117,3 +117,9 @@ ts	id	event	commit	hash	note	result
 2026-12-25T11:18:27Z	progression-monotonic	sync	9f3fbfb	242044a350d87f53	P1 copy polish; storage/progression/interaction logic unchanged	holds
 2026-12-25T11:18:28Z	quiz-interaction-liveness	run	9f3fbfb	e146151795b12e61	exit 0, 17.9 s	holds
 2026-12-25T11:18:48Z	quiz-interaction-liveness	sync	9f3fbfb	e146151795b12e61	P1 copy polish; storage/progression/interaction logic unchanged	holds
+2026-12-25T11:21:25Z	profile-isolation	run	d12f181	3ba5bcc9ed884138	exit 0, 0.3 s	holds
+2026-12-25T11:21:26Z	profile-isolation	sync	d12f181	3ba5bcc9ed884138	P1 badge legibility polish; logic unchanged	holds
+2026-12-25T11:21:28Z	progression-monotonic	run	d12f181	242044a350d87f53	exit 0, 0.3 s	holds
+2026-12-25T11:21:29Z	progression-monotonic	sync	d12f181	242044a350d87f53	P1 badge legibility polish; logic unchanged	holds
+2026-12-25T11:21:30Z	quiz-interaction-liveness	run	d12f181	e146151795b12e61	exit 0, 17.5 s	holds
+2026-12-25T11:21:49Z	quiz-interaction-liveness	sync	d12f181	e146151795b12e61	P1 badge legibility polish; logic unchanged	holds
