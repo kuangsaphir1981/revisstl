@@ -142,3 +142,20 @@ ts	id	event	commit	hash	note	result
 2026-12-25T12:57:40Z	quiz-interaction-liveness	run	4e229bb	21f1c2c37ca654aa	exit 0, 19.9 s	holds
 2026-12-25T12:58:02Z	quiz-interaction-liveness	sync	4e229bb	21f1c2c37ca654aa	P2 Round 9 F3/F5: simplified QCM subtitle to a single level-scoped number and removed redundant profile toast; 450 clicks and keyboard 1-4 still pass	holds
 2026-12-25T13:00:48Z	waived-kb-videos-data-js	waive	4e229bb		Generated YouTube remediation index produced by kb/sync.py; content is checked by verify/auto-check.mjs under auto-qcm-and-videos and verify/profile-e2e.cjs PASS 3b	waived
+2026-12-25T14:11:46Z	ai-assistant-privacy-and-fallback	add	43f4574	70f133d1b80978e4	The AI proxy never exposes the API key in public config, bundle or DOM, rejects private-network endpoints, grounds prompts in the active grade, and degrades to deterministic local answers with no model	unchecked
+2026-12-25T14:11:52Z	ai-assistant-privacy-and-fallback	run	43f4574	70f133d1b80978e4	exit 0, 0.5 s	holds
+2026-12-25T14:12:22Z	ai-assistant-privacy-and-fallback	mutate	43f4574	70f133d1b80978e4	killed 5, survived 35, invalid 0. 40 planted of 1125 possible, seed 1. Report in verify/mutation/ai-assistant-privacy-and-fallback.txt	killed 5 of 40
+2026-12-25T14:17:18Z	quiz-interaction-liveness	run	43f4574	00d09640d98e8689	exit 0, 20 s	holds
+2026-12-25T14:17:40Z	quiz-interaction-liveness	sync	43f4574	00d09640d98e8689	P3 A: added AI tab, config dialog and mistake shortcut in app.js; QCM click/keyboard interaction unchanged (450 clicks, 0 failures)	holds
+2026-12-25T14:56:04Z	ai-assistant-privacy-and-fallback	run	43f4574	6568868dc7517b4e	exit 0, 0.5 s	holds
+2026-12-25T14:56:06Z	ai-assistant-privacy-and-fallback	sync	43f4574	6568868dc7517b4e	P3 Round 7: parent-friendly AI banner, presets with standard Ollama port and hints, unified vous register, and updated E2E assertion; 16/16 verify scripts pass	holds
+2026-12-25T15:09:33Z	ai-assistant-privacy-and-fallback	run	43f4574	a6c22d29dc0df4a0	exit 0, 0.6 s	holds
+2026-12-25T15:09:35Z	ai-assistant-privacy-and-fallback	sync	43f4574	a6c22d29dc0df4a0	P3 Round 8: parent-friendly named detail levels, per-preset model examples, brand hero and fallback accent; 16/16 verify scripts pass	holds
+2026-12-25T15:19:42Z	ai-assistant-privacy-and-fallback	run	43f4574	ee5913c9230f42b9	exit 0, 0.6 s	holds
+2026-12-25T15:19:44Z	ai-assistant-privacy-and-fallback	sync	43f4574	ee5913c9230f42b9	P3 Round 9: task-aware field label, Android bundle now includes profiles/progression/ai modules and built-in levels/achievements; 16/16 verify scripts pass	holds
+2026-12-25T15:20:46Z	quiz-interaction-liveness	run	43f4574	4bc52e0306e34af0	exit 0, 19.7 s	holds
+2026-12-25T15:21:08Z	quiz-interaction-liveness	sync	43f4574	4bc52e0306e34af0	P3 Round 9: app.js boot now uses built-in levels/achievements on Android; QCM click/keyboard interaction unchanged (450 clicks, 0 failures)	holds
+2026-12-25T15:30:23Z	ai-assistant-privacy-and-fallback	run	43f4574	40bfcb1fe23d6512	exit 0, 0.6 s	holds
+2026-12-25T15:30:25Z	ai-assistant-privacy-and-fallback	sync	43f4574	40bfcb1fe23d6512	P3 Round 10 final: time-aware and chapter-aware local plan, single status signal, grouped config dialog, adaptive fields; 16/16 verify scripts pass	holds
+2026-12-25T15:31:37Z	waived-android-build-mjs	waive	43f4574		Android APK/bundle build script; output is checked by verify/android-bundle-check.cjs and verify/responsive-check.cjs on the generated file:// bundle	waived
+2026-12-25T15:31:39Z	waived-android-src-mainactivity-java	waive	43f4574		Android WebView host and native SharedPreferences bridge; Java compiles in android/build.mjs and bridge behaviour is checked by verify/android-bundle-check.cjs with a simulated RevisBridge	waived

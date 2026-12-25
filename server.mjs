@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { handleAIRequest } from './ai-server.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4173);
@@ -168,6 +169,11 @@ const server = http.createServer(async (req, res) => {
       fs.writeFileSync(PERSONAL, JSON.stringify(db, null, 2), 'utf-8');
       startSync();
       return send(res, 200, { ok: true, notes: db.notes.length });
+    }
+
+    if (pathname.startsWith('/api/ai/')) {
+      const handled = await handleAIRequest(pathname, req.method, await readJSON(req), res, send);
+      if (handled !== false) return handled;
     }
 
     // Fichiers statiques (safe path)

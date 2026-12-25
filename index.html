@@ -27,6 +27,7 @@
         <button type="button" class="tab" data-view="mistakes">Mes erreurs <span class="tab-count" id="nav-mistake-count">0</span></button>
         <button type="button" class="tab" data-view="fiches">Fiches &amp; sources</button>
         <button type="button" class="tab" data-view="cards">Cartes mémoire</button>
+        <button type="button" class="tab" data-view="ai">🤖 Assistant IA</button>
         <button type="button" class="tab" data-view="kb">Ma base</button>
       </nav>
     </div>
@@ -160,6 +161,8 @@
       <div id="card-stage" class="panel card-stage" aria-live="polite"></div>
     </section>
 
+    <section id="view-ai" class="view" hidden aria-labelledby="ai-title"></section>
+
     <section id="view-kb" class="view" hidden aria-labelledby="kb-title">
       <div class="section-head">
         <div>
@@ -226,6 +229,37 @@
         <button type="submit" class="btn btn-primary" id="profile-submit">Enregistrer</button>
       </div>
     </form>
+  </dialog>
+  <dialog id="ai-dialog" class="dialog ai-dialog">
+    <button type="button" class="dialog-close" data-action="ai-close-config" aria-label="Fermer">×</button>
+    <h2>⚙️ Assistant IA — modèle local ou clé API</h2>
+    <p class="muted">Votre clé reste sur cet appareil : dans un fichier privé sur ordinateur, ou dans le stockage privé de l’application sur Android. Elle n’est jamais exportée et n’est envoyée qu’à l’adresse du modèle que vous choisissez.</p>
+    <div class="ai-dialog-body">
+      <div class="ai-dialog-group">
+        <h3>Connexion</h3>
+        <label class="field">Quel service utiliser ? <select id="ai-provider"></select></label>
+        <label class="field">Adresse du serveur <input id="ai-baseurl" type="url" placeholder="http://127.0.0.1:11434/v1"></label>
+        <p class="muted" id="ai-provider-hint"></p>
+        <label class="field">Nom du modèle <input id="ai-model" type="text" placeholder="Ex. : llama3.2"></label>
+        <label class="field">Clé API (facultative pour un modèle sur l’ordinateur) <input id="ai-key" type="password" autocomplete="off" placeholder="sk-…"></label>
+        <p class="muted" id="ai-key-status"></p>
+      </div>
+      <div class="ai-dialog-group">
+        <h3>Réponses</h3>
+        <label class="field">Niveau de détail <select id="ai-temperature">
+          <option value="0.1">Fidèle aux cours</option>
+          <option value="0.3" selected>Équilibré</option>
+          <option value="0.7">Plus libre</option>
+        </select></label>
+        <p class="muted">« Fidèle aux cours » reste au plus près des notions officielles ; « Plus libre » varie davantage les explications.</p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" data-action="ai-test">Tester la connexion</button>
+        <button type="button" class="btn btn-ghost danger" data-action="ai-clear-key">Effacer la clé</button>
+        <button type="button" class="btn btn-primary" data-action="ai-save-config">Enregistrer</button>
+      </div>
+      <p class="ai-test-result" id="ai-test-result" role="status" aria-live="polite"></p>
+    </div>
   </dialog>
   <dialog id="confirm-dialog" class="dialog">
     <h2>Réinitialiser la progression ?</h2>

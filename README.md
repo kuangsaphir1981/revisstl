@@ -20,6 +20,13 @@
 - ** Filtrage automatique par profil** : chaque chapitre, fiche, carte, QCM et filtre de discipline porte `level`, `subject`, `origin`, `sourceUrl` ; l'élève ne voit que le catalogue de son niveau, tandis que le profil `terminale-stl` conserve exactement son périmètre d'origine.
 - ** 429 QCM supplémentaires** générés par le même moteur `kb/qcm-gen.mjs` (3 par chapitre, réglable 1–12), avec remédiation YouTube adaptée au niveau (`cours 6e collège`, `cours seconde lycée`, `cours Terminale STL`).
 
+## P3 A — Assistant IA local / clé API
+
+- **🤖 Assistant IA** : 6 tâches pédagogiques en français et adaptées au niveau de l’élève actif — ✍️ expliquer une erreur, 💬 comprendre un chapitre, 🎲 variante de QCM, 🗣️ expression écrite/orale, 📅 plan de révision, 🔎 question libre. Bouton « 🤖 Expliquer avec l’IA » directement dans la correction d’un QCM et dans le carnet d’erreurs.
+- ** Configuration simple** : préréglages *Modèle local (Ollama)*, *Ollama*, *LM Studio*, *OpenAI*, *DeepSeek*, *OpenRouter*, *Personnalisé* avec adresse et exemples de modèle adaptés ; renseignez `baseURL`, `nom du modèle`, éventuellement la clé API et choisissez le « Niveau de détail » (*Fidèle aux cours* / *Équilibré* / *Plus libre*), puis cliquez « Tester la connexion » et « Enregistrer ». Compatible avec tout serveur OpenAI-compatible (`/chat/completions`).
+- ** Confidentialité** : la clé est enregistrée uniquement dans `~/.revisfamille/config.json` (hors du dépôt, mode 0600) sur ordinateur, ou dans le stockage privé de l’application via le pont natif Android (`SharedPreferences` MODE_PRIVATE, hors du DOM WebView). Elle n’est **jamais** incluse dans le dépôt, l’export JSON ni le paquet de mise à jour Android, et n’est transmise qu’à l’adresse du modèle que vous avez choisie. Les adresses privées du réseau local, les identifiants dans l’URL et les paramètres de requête sont refusés.
+- ** Sans modèle = jamais bloqué** : chaque tâche bascule automatiquement sur une réponse locale déterministe construite depuis la base officielle (explication, notions, source, vidéos YouTube) et indique clairement « Aucun modèle : réponses depuis les cours officiels » / « Réponse depuis la base ». Sur tablette Android (sans serveur Node), l’app appelle directement le serveur du modèle avec la clé stockée sur l’appareil.
+
 Application de révision en français pour la **série STL (Sciences et Technologies de Laboratoire)**, spécialité **Biochimie-biologie-biotechnologies** : QCM corrigés (dont des QCM **générés automatiquement depuis la base, en quantité réglable 1 à 12 par chapitre**), **⚖️ Le Procès de la Biochimie (salle d’audience illustrée, mode « Objection ! »)**, cartes mémoire, fiches issues des programmes officiels, **vidéos YouTube de remédiation proposées après chaque erreur**, carnet d’erreurs et carte des lacunes. Une base de connaissances locale peut être complétée **en un clic** depuis les sources autorisées, enrichie avec vos propres notes (qui génèrent aussi leurs QCM), et **empaquetée en application Android installable sur tablette** avec mises à jour personnalisées. Licence MIT.
 
 Le mode « Procès » adapte la mécanique `courtroom-reaction` du projet [Game-Anything](https://github.com/HKUDS/Game-Anything) (HKUDS, MIT) : l’accusation dépose une affirmation, l’élève la confronte à une pièce à conviction sourcée, puis valide le dossier ou crie « Objection ! » en citant le motif scientifique exact (définition, mécanisme, valeur/condition, méthode).
@@ -112,13 +119,26 @@ Progression dans le `localStorage` par profil (`revisbiochim.v1.<profileId>` et 
 | `kb/kb-data.js`, `kb/qcm-auto.js`, `kb/videos-data.js` | Catalogue, QCM générés et index vidéo (générés, ne pas éditer à la main) |
 | `server.mjs` | Serveur local zéro-dépendance + API `/api/sync`, `/api/personal`, `/api/status`, `/api/qcm-config`, `/api/bundle` |
 | `一键启动.bat`, `一键启动(平板同步).bat`, `导出平板更新包.bat` | Lancement Windows, mode réseau local pour tablette, export du paquet `.json` hors ligne |
+| `ai-server.mjs`, `ai.js` | Assistant IA P3 A : proxy OpenAI-compatible, clé hors dépôt, 6 tâches et repli local |
 | `android/` | Projet Android (activité WebView, pont natif, `config.json`, `build.mjs`, `一键打包APK.bat`, `revisstl.keystore`) |
 | `dist/RevisSTL_v1.0.0.apk`, `dist/revisstl-bundle.json` | APK signé installable et paquet de mise à jour hors ligne |
+
+## Vérification complète
+
+Démarrez le serveur (`node server.mjs --no-open`), puis lancez d’une seule commande les 16 scripts de vérification :
+
+```bash
+NODE_PATH=<chemin-playwright> node verify/all.mjs
+```
+
+Sur cette machine : `NODE_PATH="C:/Users/kawai/AppData/Local/npm-cache/_npx/0b9ff77863cb6e9f/node_modules" node verify/all.mjs` → `16/16 verification scripts passed, 0 failed.`
+
+**Android & CORS** : sur tablette (sans serveur Node), l’app appelle directement `${baseURL}/chat/completions`. Le serveur du modèle doit autoriser l’origine `file://` (`Access-Control-Allow-Origin: *`) : Ollama (`OLLAMA_ORIGINS=*`), LM Studio (CORS activé dans les réglages) et les API OpenAI / DeepSeek / OpenRouter le font en général par défaut. La clé est conservée dans le stockage privé de l’application via le pont natif (`SharedPreferences` MODE_PRIVATE), hors du DOM WebView, de l’export JSON et du paquet de mise à jour.
 
 ## Vérification rapide
 
 ```bash
-node --check app.js && node --check court.js && node --check server.mjs
+node --check app.js && node --check court.js && node --check server.mjs && node --check ai-server.mjs && node --check ai.js
 node verify/check.mjs && node verify/profile-check.mjs && node verify/kb-check.mjs && node verify/court-check.mjs && node verify/chapter-check.mjs && node verify/auto-check.mjs && node verify/qcm-config-check.mjs && NODE_PATH=<chemin-playwright> node verify/quiz-click-check.cjs && NODE_PATH=<chemin-playwright> node verify/atelier-check.cjs && NODE_PATH=<chemin-playwright> node verify/profile-e2e.cjs
 node android/build.mjs && node android/export-bundle.mjs
 ```
@@ -131,4 +151,5 @@ node android/build.mjs && node android/export-bundle.mjs
 5. **QCM 或法庭答错时**会自动推送 2 条对应知识点的 YouTube 法语讲解视频 + 精准搜索链接；点「⚡ Actualiser la base」会一并刷新自动生成的 QCM 与视频索引。
 6. **自定义题量**：进入「Ma base」→「⚙️ Génération automatique des QCM」，拖动滑块/点预设（1~12 题每章）、设总上限，点「Appliquer et régénérer」即时生效；同步时自动沿用该设置。
 8. **🔬 科学工坊**（顶部「🔬 Atelier」或首页按钮）：复刻 Game-Anything《一个原子都不浪费》的暖色手绘工坊界面，覆盖 README_zh.md 的 🧬 生命科学与医学 / 🧪 化学与材料科学 两大学科共 12 关；点圆形系数槽配平、点「倒入」投料、点「点火」交付，答错自动推对应章节的法语 YouTube 讲解。默认法语界面（与 RévisSTL 一致，可点 FR/中文 切换中文），APK 内也自带。
-9. **安卓平板 App**：把 `dist/RevisSTL_v1.0.0.apk` 传到平板直接安装，内置完整知识库、离线可用。更新方式三选一：① 电脑跑 `一键启动(平板同步).bat`，在 App 里填显示的地址一键更新；② 电脑跑 `导出平板更新包.bat`，把 `dist/revisstl-bundle.json` 传到平板点「📂 Importer un paquet .json」；③ 直接在 App 里加个人笔记自动生成 QCM。要改 App 名称/颜色/包名/版本号/默认服务器地址，编辑 `android/config.json` 后双击 `android/一键打包APK.bat`；**务必保留 `android/revisstl.keystore`** 才能覆盖升级。
+9. **🤖 AI 辅助复习（P3 A）**：顶部「🤖 Assistant IA」→「⚙️ Configurer le modèle」，选择预设（本地 Ollama / LM Studio / 自定义地址 / OpenAI / DeepSeek / OpenRouter），填 `baseURL`、模型名、API Key，点「Tester la connexion」再「Enregistrer」。也可在答错 QCM 后直接点「🤖 Expliquer avec l’IA」。**Key 只存本机 `~/.revisfamille/config.json`（或安卓应用私有存储），绝不进仓库、导出文件和更新包**；没配 Key 时自动用法语知识库本地降级，不会白屏。平板上直接填 API 地址与 Key 即可联网调用。
+10. **安卓平板 App**：把 `dist/RevisSTL_v1.0.0.apk` 传到平板直接安装，内置完整知识库、离线可用。更新方式三选一：① 电脑跑 `一键启动(平板同步).bat`，在 App 里填显示的地址一键更新；② 电脑跑 `导出平板更新包.bat`，把 `dist/revisstl-bundle.json` 传到平板点「📂 Importer un paquet .json」；③ 直接在 App 里加个人笔记自动生成 QCM。要改 App 名称/颜色/包名/版本号/默认服务器地址，编辑 `android/config.json` 后双击 `android/一键打包APK.bat`；**务必保留 `android/revisstl.keystore`** 才能覆盖升级。

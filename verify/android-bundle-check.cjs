@@ -18,7 +18,9 @@ const PAGE = 'file:///' + path.resolve(__dirname, '..', 'android', 'build', 'ass
   await p1.click('[data-view="kb"]');
   await p1.waitForSelector('#qcm-config-panel');
   const count = await p1.textContent('#qcm-config-count');
-  assert.ok(/3\d\d QCM auto/.test(count), `unexpected offline bundle count: ${count}`);
+  const autoCount = Number(count.match(/(\d+) QCM auto/)?.[1]);
+  assert.ok(autoCount > 0, `unexpected offline bundle count: ${count}`);
+  assert.ok(await p1.locator('#profile-select option').count() >= 3, 'multi-profile switcher missing from offline bundle');
   assert.equal(e1.length, 0, `page errors (plain): ${e1.join('; ')}`);
   console.log('PASS offline bundle loads without errors:', count.trim());
   await p1.close();

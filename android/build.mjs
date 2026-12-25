@@ -48,6 +48,9 @@ const MODULES = [
   ['kb/qcm-auto.js', 'kb/qcm-auto'],
   ['kb/videos-data.js', 'kb/videos-data'],
   ['kb/qcm-gen.mjs', 'kb/qcm-gen'],
+  ['profiles.js', 'profiles'],
+  ['progression.js', 'progression'],
+  ['ai.js', 'ai'],
 ];
 const KEY = (p) => p.replace(/^\.\//, '').replace(/\.(m?js)$/, '');
 const chunks = ['window.__RMOD__ = window.__RMOD__ || {};'];
@@ -68,9 +71,13 @@ write(path.join(PUB, 'app.bundle.js'), chunks.join('\n\n'));
 
 const kb = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb', 'knowledge.json'), 'utf-8'));
 const videos = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb', 'videos.json'), 'utf-8'));
+const levelsRegistry = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb', 'levels.json'), 'utf-8'));
+const achievementsCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'achievements.json'), 'utf-8'));
 write(path.join(PUB, 'builtin-data.js'),
   'window.__REVISSTL_BUILTIN_KB__ = ' + JSON.stringify(kb) + ';\n'
-  + 'window.__REVISSTL_BUILTIN_VIDEOS__ = ' + JSON.stringify(videos) + ';\n');
+  + 'window.__REVISSTL_BUILTIN_VIDEOS__ = ' + JSON.stringify(videos) + ';\n'
+  + 'window.__REVISSTL_BUILTIN_LEVELS__ = ' + JSON.stringify(levelsRegistry) + ';\n'
+  + 'window.__REVISSTL_BUILTIN_ACHIEVEMENTS__ = ' + JSON.stringify(achievementsCfg) + ';\n');
 write(path.join(PUB, 'app-config.json'), JSON.stringify({ ...cfg, builtAt: new Date().toISOString() }, null, 2));
 
 let html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');

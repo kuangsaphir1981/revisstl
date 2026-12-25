@@ -15,6 +15,7 @@ import {
   createProfile, updateProfile, deleteProfile, migrateLegacy, loadLevels,
   addCustomLevel, FALLBACK_LEVELS,
 } from './profiles.js';
+import { initAI, renderAI, handleAIAction, refreshAIConfig, prefillAI } from './ai.js';
 import {
   emptyProgress, normalizeProgress, awardXP, levelOf, xpForLevel, titleOf,
   checkBadges, getAchievements, setAchievements, exportProgress, importProgress,
@@ -411,6 +412,7 @@ function render() {
   else if (view === 'mistakes') renderMistakes();
   else if (view === 'fiches') renderFiches();
   else if (view === 'cards') renderCards();
+  else if (view === 'ai') renderAI();
   else if (view === 'kb') renderKB();
 }
 
@@ -621,6 +623,7 @@ function renderQuizRun() {
       <div class="feedback-actions">
         <button type="button" class="btn btn-primary btn-sm" data-action="next-question">${session.index + 1 === session.list.length ? 'Voir le bilan' : 'Question suivante'}</button>
         <button type="button" class="btn btn-secondary btn-sm" data-action="go-fiches" data-chapter="${esc(q.chapterId)}">Voir les fiches du module</button>
+        ${!correct ? `<button type="button" class="btn btn-ghost btn-sm" data-action="ai-explain-mistake" data-id="${esc(q.id)}">🤖 Expliquer avec l’IA</button>` : ''}
       </div>
     </div>` : ''}
   </div>`;
@@ -662,6 +665,7 @@ function renderMistakes() {
       <p>Bonne réponse : <strong>${esc(q.options[q.answer])}</strong></p>
       <p class="muted">${esc(q.explanation)}</p>
       <div class="row-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="ai-explain-mistake" data-id="${esc(m.questionId)}">🤖 Expliquer avec l’IA</button>
         <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-mastered" data-id="${esc(m.questionId)}">${m.status === 'open' ? 'Marquer maîtrisée' : 'Rouvrir'}</button>
         <button type="button" class="btn btn-ghost btn-sm danger" data-action="remove-mistake" data-id="${esc(m.questionId)}">Retirer</button>
       </div>
@@ -1085,7 +1089,17 @@ function renderCourtSummary(prog) {
 }
 
 function handleAction(action, el) {
-  if (action === 'go-quiz') { session = null; setView('quiz'); }
+  if (action === 'ai-explain-mistake') {
+    const m = state.mistakes?.[el.dataset.id];
+    const q = questionById(el.dataset.id);
+    prefillAI('mistake', q?.chapterId || m?.chapterId || '', q ? `Pourquoi ai-je me trompé sur : ${q.prompt}` : '');
+    session = null;
+    setView('ai');
+    return;
+  }
+  if (action.startsWith('ai-')) { handleAIAction(action, el); return; }
+  if (action === 'go-ai') { session = null; setView('ai'); }
+  else if (action === 'go-quiz') { session = null; setView('quiz'); }
   else if (action === 'go-court') { setView('court'); }
   else if (action === 'court-start') startCourt(courtSeed);
   else if (action === 'court-new') startCourt((courtSeed * 7 + 13) % 999999 || 2027);
@@ -1465,10 +1479,22 @@ window.__REVISSTL_SAVE_BUNDLE__ = (key, value) => {
 //android-bundle-end
 
 async function boot() {
+  initAI({
+    get online() { return online; },
+    get me() { return me; },
+    get state() { return state; },
+    get levelRegistry() { return levelRegistry; },
+    get ALL_CHAPTERS() { return ALL_CHAPTERS; },
+    get ALL_QUESTIONS() { return ALL_QUESTIONS; },
+    get ALL_FICHES() { return ALL_FICHES; },
+    get ALL_CARDS() { return ALL_CARDS; },
+    get VIDEO_INDEX() { return VIDEO_INDEX; },
+    chapterById, questionById, openMistakes,
+  }, toast);
   try {
     const [levels, ach] = await Promise.all([
-      fetch('kb/levels.json').then((r) => r.json()),
-      fetch('achievements.json').then((r) => r.json()),
+      window.__REVISSTL_BUILTIN_LEVELS__ ? Promise.resolve(window.__REVISSTL_BUILTIN_LEVELS__) : fetch('kb/levels.json').then((r) => r.json()),
+      window.__REVISSTL_BUILTIN_ACHIEVEMENTS__ ? Promise.resolve(window.__REVISSTL_BUILTIN_ACHIEVEMENTS__) : fetch('achievements.json').then((r) => r.json()),
     ]);
     if (levels?.levels?.length) { levelRegistry = levels; profiles = loadProfiles(undefined, levelRegistry); me = activeProfile(profiles); }
     if (ach?.badges?.length) setAchievements(ach);
@@ -1485,5 +1511,7 @@ async function boot() {
     online = false;
     updateSyncMeta(null);
   }
+  await refreshAIConfig();
+  if (view === 'ai') renderAI();
 }
 boot();

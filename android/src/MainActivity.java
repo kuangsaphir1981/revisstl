@@ -24,6 +24,7 @@ public class MainActivity extends Activity {
     private static final int REQ_FILE = 1001;
     private static final String PREFS = "revisstl_prefs";
     private static final String KEY_BUNDLE = "revis_bundle_v1";
+    private static final String KEY_AI_CONFIG = "revis_ai_config_v1";
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -152,6 +153,26 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void clearBundle() {
             getSharedPreferences(PREFS, MODE_PRIVATE).edit().remove(KEY_BUNDLE).apply();
+        }
+
+        // P3 : configuration IA conservée dans le stockage privé de l'application,
+        // hors du DOM WebView, de l'export JSON et du paquet de mise à jour.
+        @JavascriptInterface
+        public String getAiConfig() {
+            SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
+            return p.getString(KEY_AI_CONFIG, "");
+        }
+
+        @JavascriptInterface
+        public boolean saveAiConfig(String json) {
+            try {
+                if (json == null || json.length() > 8192) return false;
+                SharedPreferences.Editor e = getSharedPreferences(PREFS, MODE_PRIVATE).edit();
+                if (json.isEmpty()) e.remove(KEY_AI_CONFIG); else e.putString(KEY_AI_CONFIG, json);
+                return e.commit();
+            } catch (Exception ex) {
+                return false;
+            }
         }
 
         @JavascriptInterface
