@@ -405,7 +405,7 @@ function renderDashboard() {
   }
   $('#hero-panel').innerHTML = !isStl
     ? `<h3>Bienvenue ${esc(me?.name || '')}</h3>
-       <p class="muted">Votre carnet d’erreurs, vos réponses et vos badges sont enregistrés uniquement pour ce profil. Les fiches et QCM de la bibliothèque Terminale STL restent accessibles dès maintenant.</p>
+       <p class="muted">${totalAnswers === 0 ? 'Lancez une première séance : vos réponses, vos badges et votre carnet d’erreurs apparaîtront ici, uniquement pour ce profil.' : 'Reprenez votre séance : vos réponses et vos badges restent propres à ce profil.'}</p>
        <div class="hero-ring"><strong>${totalAnswers}</strong><span>réponse${totalAnswers > 1 ? 's' : ''} enregistrée${totalAnswers > 1 ? 's' : ''}</span></div>
        <div class="hero-actions"><button type="button" class="btn btn-secondary btn-sm" data-action="go-quiz">Choisir un QCM</button><button type="button" class="btn btn-ghost btn-sm" data-action="go-fiches">Voir les fiches</button></div>`
     : (totalAnswers === 0

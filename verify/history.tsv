@@ -111,3 +111,9 @@ ts	id	event	commit	hash	note	result
 2026-12-25T11:15:58Z	progression-monotonic	sync	d67900d	242044a350d87f53	P1 UI polish: compact dialog, 44px touch targets, XP denominator; logic unchanged	holds
 2026-12-25T11:15:59Z	quiz-interaction-liveness	run	d67900d	424cf1c71167c569	exit 0, 17.9 s	holds
 2026-12-25T11:16:19Z	quiz-interaction-liveness	sync	d67900d	424cf1c71167c569	P1 UI polish: compact dialog, 44px touch targets, XP denominator; logic unchanged	holds
+2026-12-25T11:18:23Z	profile-isolation	run	9f3fbfb	3ba5bcc9ed884138	exit 0, 0.3 s	holds
+2026-12-25T11:18:24Z	profile-isolation	sync	9f3fbfb	3ba5bcc9ed884138	P1 copy polish; storage/progression/interaction logic unchanged	holds
+2026-12-25T11:18:26Z	progression-monotonic	run	9f3fbfb	242044a350d87f53	exit 0, 0.4 s	holds
+2026-12-25T11:18:27Z	progression-monotonic	sync	9f3fbfb	242044a350d87f53	P1 copy polish; storage/progression/interaction logic unchanged	holds
+2026-12-25T11:18:28Z	quiz-interaction-liveness	run	9f3fbfb	e146151795b12e61	exit 0, 17.9 s	holds
+2026-12-25T11:18:48Z	quiz-interaction-liveness	sync	9f3fbfb	e146151795b12e61	P1 copy polish; storage/progression/interaction logic unchanged	holds
