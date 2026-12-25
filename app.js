@@ -279,7 +279,7 @@ function renderProfileBar() {
     <select id="profile-select" class="profile-picker" aria-label="Élève actif">${profiles.map((p) =>
       `<option value="${esc(p.id)}" ${p.id === activeId() ? 'selected' : ''}>${esc(p.icon)} ${esc(optionLabel(p))}</option>`).join('')}</select>
     <button type="button" class="profile-manage" data-action="manage-profiles">👤 Profils</button>
-    <span class="profile-xp" title="${esc(titleOf(lv))} · ${progress.xp} XP">⭐ Niv. ${lv} <span class="bar"><span style="width:${ratio}%"></span></span> ${progress.xp} XP</span>`;
+    <span class="profile-xp" title="${esc(titleOf(lv))} · ${progress.xp} XP">⭐ Niv. ${lv} <span class="bar"><span style="width:${ratio}%"></span></span> ${lv < 20 ? `${progress.xp - lo}/${hi - lo}` : progress.xp} XP</span>`;
 }
 
 function renderGrowthPanel() {

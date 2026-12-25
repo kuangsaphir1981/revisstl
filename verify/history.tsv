@@ -105,3 +105,9 @@ ts	id	event	commit	hash	note	result
 2026-12-25T11:12:09Z	progression-monotonic	sync	e850d80	242044a350d87f53	P1 polish: global hidden rule, locked badge visuals, Élève/Profils labels; storage and interaction logic unchanged	holds
 2026-12-25T11:12:11Z	quiz-interaction-liveness	run	e850d80	d5dbedef3e37d005	exit 0, 17.8 s	holds
 2026-12-25T11:12:30Z	quiz-interaction-liveness	sync	e850d80	d5dbedef3e37d005	P1 polish: global hidden rule, locked badge visuals, Élève/Profils labels; storage and interaction logic unchanged	holds
+2026-12-25T11:15:53Z	profile-isolation	run	d67900d	3ba5bcc9ed884138	exit 0, 0.4 s	holds
+2026-12-25T11:15:55Z	profile-isolation	sync	d67900d	3ba5bcc9ed884138	P1 UI polish: compact dialog, 44px touch targets, XP denominator; logic unchanged	holds
+2026-12-25T11:15:56Z	progression-monotonic	run	d67900d	242044a350d87f53	exit 0, 0.4 s	holds
+2026-12-25T11:15:58Z	progression-monotonic	sync	d67900d	242044a350d87f53	P1 UI polish: compact dialog, 44px touch targets, XP denominator; logic unchanged	holds
+2026-12-25T11:15:59Z	quiz-interaction-liveness	run	d67900d	424cf1c71167c569	exit 0, 17.9 s	holds
+2026-12-25T11:16:19Z	quiz-interaction-liveness	sync	d67900d	424cf1c71167c569	P1 UI polish: compact dialog, 44px touch targets, XP denominator; logic unchanged	holds
