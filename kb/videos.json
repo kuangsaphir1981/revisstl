@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T17:29:48+00:00",
+ "generatedAt": "2026-12-25T12:29:22+00:00",
  "searchUrl": "https://www.youtube.com/results?search_query=",
  "chapters": {
   "stl-s1.1": [
@@ -2369,6 +2369,558 @@
     "title": "ADN, ARN et protéine 🧬",
     "channel": "ATG start",
     "duration": "4:03"
+   }
+  ],
+  "6e-arts-plastiques-01": [
+   {
+    "query": "Observer et décrire une image Arts plastiques cours 6e collège",
+    "id": "IlrZZyAC6V4",
+    "title": "Monsieur Arts Plastiques 6ème Séquence 2 Séance 1 - C'est quoi une image?",
+    "channel": "Monsieur Art ",
+    "duration": "1:50"
+   },
+   {
+    "query": "Observer et décrire une image Arts plastiques cours 6e collège",
+    "id": "11aml2Jh86c",
+    "title": "Introduction à l'analyse de l'image",
+    "channel": "dannou",
+    "duration": "5:36"
+   },
+   {
+    "query": "Observer et décrire une image Arts plastiques cours 6e collège",
+    "id": "K0xQr4dOpRA",
+    "title": "Le vocabulaire de l'analyse d'image",
+    "channel": "dannou",
+    "duration": "5:09"
+   }
+  ],
+  "6e-education-musicale-01": [
+   {
+    "query": "Le son et ses propriétés Éducation musicale cours 6e collège",
+    "id": "dpfIvOKLGZI",
+    "title": "Les paramètres du son - Niveau 6e",
+    "channel": "Béatrice .Cartron",
+    "duration": "1:52"
+   },
+   {
+    "query": "Le son et ses propriétés Éducation musicale cours 6e collège",
+    "id": "mTw-frzLruQ",
+    "title": "Les paramètres du son",
+    "channel": "MAG'GAM",
+    "duration": "3:32"
+   },
+   {
+    "query": "Le son et ses propriétés Éducation musicale cours 6e collège",
+    "id": "FALo1KZGXTI",
+    "title": "LE SON pour les enfants 🔊📣 Intensité, hauteur et timbre 🎵🎧 Sciences pour les enfants",
+    "channel": "Smile and Learn - Français",
+    "duration": "5:17"
+   }
+  ],
+  "6e-emc-01": [
+   {
+    "query": "Vivre ensemble et règles EMC cours 6e collège",
+    "id": "VagN-JRXryE",
+    "title": "6e EMC / Le fonctionnement du collège : Mieux vivre sa rentrée",
+    "channel": "Julien Ferrand Professeur d'Histoire-Géographie",
+    "duration": "3:45"
+   },
+   {
+    "query": "Vivre ensemble et règles EMC cours 6e collège",
+    "id": "t4yR20sdkMI",
+    "title": "6e - EMC - Vivre ensemble au collège",
+    "channel": "PeriScola",
+    "duration": "3:12"
+   },
+   {
+    "query": "Vivre ensemble et règles EMC cours 6e collège",
+    "id": "Gh_Z9u8BBX0",
+    "title": "Vivre ensemble au collège - Enseignement moral et civique - collège - Les Bons Profs",
+    "channel": "Les Bons Profs",
+    "duration": "3:50"
+   }
+  ],
+  "6e-eps-01": [
+   {
+    "query": "Bouger en sécurité EPS cours 6e collège",
+    "id": "uAw0ze-whbw",
+    "title": "EPS 6 - La sécurité",
+    "channel": "Maître Ulysse",
+    "duration": "4:40"
+   },
+   {
+    "query": "Bouger en sécurité EPS cours 6e collège",
+    "id": "e9TqGJH3qPM",
+    "title": "Consignes de rentrée EPS",
+    "channel": "Prof EPS K. MENET",
+    "duration": "9:24"
+   },
+   {
+    "query": "Bouger en sécurité EPS cours 6e collège",
+    "id": "RZ_pysQqd2U",
+    "title": "EPS 6ème",
+    "channel": "NG+ Consulte",
+    "duration": "0:30"
+   }
+  ],
+  "6e-francais-01": [
+   {
+    "query": "Lire et comprendre un texte Français cours 6e collège",
+    "id": "EXCPU9Ohfj8",
+    "title": "Lecture fluide : lire et comprendre un texte narratif CM1 - CM2 - Cycle 3 - Français",
+    "channel": "Maître Lucas",
+    "duration": "6:51"
+   },
+   {
+    "query": "Lire et comprendre un texte Français cours 6e collège",
+    "id": "lwh09z-1Y98",
+    "title": "Lecture fluide : lire et comprendre un texte poétique CM1 - CM2 - Cycle 3 - Français",
+    "channel": "Maître Lucas",
+    "duration": "6:20"
+   },
+   {
+    "query": "Lire et comprendre un texte Français cours 6e collège",
+    "id": "UMDB_dd1OsU",
+    "title": "COMPRENDRE UN TEXTE ?  Apprendre à comprendre et s'entraîner à la compréhension écrite",
+    "channel": "Le français c'est clair",
+    "duration": "14:34"
+   }
+  ],
+  "6e-histoire-geo-01": [
+   {
+    "query": "La France au Moyen Âge Histoire-Géographie cours 6e collège",
+    "id": "-djkZCRscxE",
+    "title": "Clovis et Charlemagne, Mérovingiens et Carolingiens CM1 - CM2 - Cycle 3 - Histoire",
+    "channel": "Maître Lucas",
+    "duration": "7:55"
+   },
+   {
+    "query": "La France au Moyen Âge Histoire-Géographie cours 6e collège",
+    "id": "VKVuxLXtgho",
+    "title": "Toute l'histoire du Moyen Âge en France | En 35 minutes",
+    "channel": "FranceLocalHistory",
+    "duration": "34:57"
+   },
+   {
+    "query": "La France au Moyen Âge Histoire-Géographie cours 6e collège",
+    "id": "KO5h5J1myzc",
+    "title": "Louis XIV CM1 - CM2 - 6e - Cycle 3 - Histoire - La France des Rois",
+    "channel": "Maître Lucas",
+    "duration": "6:12"
+   }
+  ],
+  "6e-lv1-01": [
+   {
+    "query": "Axe 1 · Personnes et personnages Langue vivante 1 (anglais) cours 6e collège",
+    "id": "5EgwvqurRBM",
+    "title": "Langues Vivantes - Anglais - Programme réformé 2025 - Premières - Axe 06 - The Caribbean Thread",
+    "channel": "RGF-teacher",
+    "duration": "9:03"
+   },
+   {
+    "query": "Axe 1 · Personnes et personnages Langue vivante 1 (anglais) cours 6e collège",
+    "id": "KAUiTLnLs1w",
+    "title": "Anglais 6ème (cours 1) - se présenter en anglais.",
+    "channel": "Yam’s Teaching",
+    "duration": "20:26"
+   },
+   {
+    "query": "Axe 1 · Personnes et personnages Langue vivante 1 (anglais) cours 6e collège",
+    "id": "qbiToq7ViPg",
+    "title": "Anglais Collège [6ème] - Se présenter en anglais : nom, âge",
+    "channel": "digiSchool Orientation",
+    "duration": "3:09"
+   }
+  ],
+  "6e-lv2-01": [
+   {
+    "query": "Axe 1 · Personnes et personnages Langue vivante 2 (espagnol / allemand) cours 6e collège",
+    "id": "aId65f0JdGA",
+    "title": "Nouveaux programmes de lycée pour les langues vivantes (2019)",
+    "channel": "MaisondesLangues",
+    "duration": "6:05"
+   },
+   {
+    "query": "Axe 1 · Personnes et personnages Langue vivante 2 (espagnol / allemand) cours 6e collège",
+    "id": "pgQx7cEhAE0",
+    "title": "La différenciation en langues vivantes",
+    "channel": "Clair en Classe",
+    "duration": "7:28"
+   },
+   {
+    "query": "Axe 1 · Personnes et personnages Langue vivante 2 (espagnol / allemand) cours 6e collège",
+    "id": "0iu5CilsHak",
+    "title": "Apprendre l'ALLEMAND en LV2/LVB au collège? Et pourquoi pas?",
+    "channel": "Il était une fois l'Allemand",
+    "duration": "5:30"
+   }
+  ],
+  "6e-maths-01": [
+   {
+    "query": "Nombres entiers et décimaux Mathématiques cours 6e collège",
+    "id": "LOp-LK2XQ5A",
+    "title": "LE COURS : Nombres entiers et décimaux - Sixième",
+    "channel": "Yvan Monka",
+    "duration": "28:54"
+   },
+   {
+    "query": "Nombres entiers et décimaux Mathématiques cours 6e collège",
+    "id": "Ryy9nmQxeY0",
+    "title": "Fractions décimales et nombres décimaux CM1 - CM2 - 6ème - Cycle 3 - Maths",
+    "channel": "Maître Lucas",
+    "duration": "10:25"
+   },
+   {
+    "query": "Nombres entiers et décimaux Mathématiques cours 6e collège",
+    "id": "lzsYQYvEKss",
+    "title": "Numération & nombres décimaux - Maths 6e - Les Bons Profs",
+    "channel": "Les Bons Profs",
+    "duration": "3:28"
+   }
+  ],
+  "6e-physique-chimie-01": [
+   {
+    "query": "États et transformations de l'eau Physique-Chimie cours 6e collège",
+    "id": "qRgV7ag7lFM",
+    "title": "5ème -Physique-Chimie -  Les changements d’état de l'eau",
+    "channel": "Dinobot",
+    "duration": "3:05"
+   },
+   {
+    "query": "États et transformations de l'eau Physique-Chimie cours 6e collège",
+    "id": "fdJ67_EdEHQ",
+    "title": "Les états de l'eau",
+    "channel": "bright blue",
+    "duration": "5:55"
+   },
+   {
+    "query": "États et transformations de l'eau Physique-Chimie cours 6e collège",
+    "id": "fW8bwgRDxSY",
+    "title": "Les différents états de l'eau CE2 - CP - CE1 - CM1 Cycle 2 - Cycle 3 - Sciences Questionner le monde",
+    "channel": "Maître Lucas",
+    "duration": "11:09"
+   }
+  ],
+  "6e-svt-01": [
+   {
+    "query": "Caractériser le vivant SVT cours 6e collège",
+    "id": "nODfb5QNtV4",
+    "title": "La classification du vivant - SVT - collège - sixième - Les Bons Profs",
+    "channel": "Les Bons Profs",
+    "duration": "5:29"
+   },
+   {
+    "query": "Caractériser le vivant SVT cours 6e collège",
+    "id": "sJPzYatz_zs",
+    "title": "La notion d'être vivant - SVT - collège - sixième - Les Bons Profs",
+    "channel": "Les Bons Profs",
+    "duration": "4:11"
+   },
+   {
+    "query": "Caractériser le vivant SVT cours 6e collège",
+    "id": "niw75EnkPhA",
+    "title": "Diversité des êtres vivants - classer les êtres vivants CM1 - CM2 - 6ème Cycle 3 - Sciences",
+    "channel": "Maître Lucas",
+    "duration": "4:38"
+   }
+  ],
+  "6e-technologie-01": [
+   {
+    "query": "Objets et systèmes techniques Technologie cours 6e collège",
+    "id": "NaKRsZ1yAsU",
+    "title": "Les objets et systèmes techniques",
+    "channel": "Technologie en poche",
+    "duration": "1:58"
+   },
+   {
+    "query": "Objets et systèmes techniques Technologie cours 6e collège",
+    "id": "4gH1nm78BVM",
+    "title": "Objets techniques et évolution technologique 1",
+    "channel": "Camille B. CM1 CM2",
+    "duration": "2:27"
+   },
+   {
+    "query": "Objets et systèmes techniques Technologie cours 6e collège",
+    "id": "rGfY9FJMuEQ",
+    "title": "Fonctions Techniques & Solutions Techniques",
+    "channel": "FP Energy",
+    "duration": "1:36"
+   }
+  ],
+  "2nde-emc-01": [
+   {
+    "query": "Liberté et autorité EMC cours seconde lycée",
+    "id": "MgmAAdFId-c",
+    "title": "EMC Etat de droit  révisions seconde",
+    "channel": "L'essentiel en 10 min (ou presque)",
+    "duration": "6:26"
+   },
+   {
+    "query": "Liberté et autorité EMC cours seconde lycée",
+    "id": "4CsycQfauSE",
+    "title": "L’État de droit et les libertés fondamentales — EMC 2nde",
+    "channel": "Maï Lan Study",
+    "duration": "8:43"
+   },
+   {
+    "query": "Liberté et autorité EMC cours seconde lycée",
+    "id": "ffWfObVj08M",
+    "title": "Les différentes libertés en France - Enseignement moral et civique - collège - Les Bons Profs",
+    "channel": "Les Bons Profs",
+    "duration": "6:49"
+   }
+  ],
+  "2nde-eps-01": [
+   {
+    "query": "Performance et santé EPS cours seconde lycée",
+    "id": "CedcOxJmhM0",
+    "title": "La science des étirements : mythes et réalités",
+    "channel": "Votre EPS",
+    "duration": "1:32"
+   },
+   {
+    "query": "Performance et santé EPS cours seconde lycée",
+    "id": "VhG7s3SAdPs",
+    "title": "L'éducation physique et à la santé (EPS) : Quelles perspectives pour le « S »?",
+    "channel": "fasapusherbrooke",
+    "duration": "1:24:28"
+   },
+   {
+    "query": "Performance et santé EPS cours seconde lycée",
+    "id": "bRdnxeOj9HA",
+    "title": "11. EDUCATION PHYSIQUE ET SPORTIVE (EPS) - Programme Cycle 2 (CP-CE1-CE2) p40 à 47",
+    "channel": "Fabien Macip",
+    "duration": "14:18"
+   }
+  ],
+  "2nde-francais-01": [
+   {
+    "query": "La poésie du XIXe au XXe siècle Français cours seconde lycée",
+    "id": "KOxqV4Q-aVs",
+    "title": "Histoire de la POÉSIE FRANÇAISE - du Moyen-Âge à nos jours",
+    "channel": "Un Cours de 5 Minutes",
+    "duration": "5:42"
+   },
+   {
+    "query": "La poésie du XIXe au XXe siècle Français cours seconde lycée",
+    "id": "HY7RNwv2CzQ",
+    "title": "Histoire de la poésie : 19e siècle - Français Première - Les Bons Profs",
+    "channel": "Les Bons Profs",
+    "duration": "6:53"
+   },
+   {
+    "query": "La poésie du XIXe au XXe siècle Français cours seconde lycée",
+    "id": "G5PNdtmKdz0",
+    "title": "Seconde/TC - La poésie, du Moyen Âge au XVIIIe siècle [Présentation et prérequis du collège]",
+    "channel": "Défi BAC [Elmehdi Elkourti]",
+    "duration": "9:34"
+   }
+  ],
+  "2nde-histoire-geo-01": [
+   {
+    "query": "L'Europe et le monde au XIXe siècle Histoire-Géographie cours seconde lycée",
+    "id": "smw-UQg20dY",
+    "title": "# 🏛️ HISTOIRE – 4e # THÈME 2 : L’EUROPE ET LE MONDE AU XIXe SIÈCLE",
+    "channel": "AOMC",
+    "duration": "6:29"
+   },
+   {
+    "query": "L'Europe et le monde au XIXe siècle Histoire-Géographie cours seconde lycée",
+    "id": "8CImfodnug4",
+    "title": "L'expansion du monde connu : XVe-XVIIIe siècle (Histoire 2de Bac Pro)",
+    "channel": "Éditions Lelivrescolaire.fr",
+    "duration": "2:33"
+   },
+   {
+    "query": "L'Europe et le monde au XIXe siècle Histoire-Géographie cours seconde lycée",
+    "id": "3ob8DJGPz_k",
+    "title": "4e - T.2 Histoire : L'Europe et le monde au XIXe siècle",
+    "channel": "PeriScola",
+    "duration": "10:56"
+   }
+  ],
+  "2nde-lva-01": [
+   {
+    "query": "Axe 1 · Identités et échanges Langue vivante A (anglais) cours seconde lycée",
+    "id": "jnrP6nxp-Go",
+    "title": "BAC d'anglais : Identités et échanges (identites and exchanges)",
+    "channel": "AuFutur",
+    "duration": "11:55"
+   },
+   {
+    "query": "Axe 1 · Identités et échanges Langue vivante A (anglais) cours seconde lycée",
+    "id": "1aTt5oRQ96g",
+    "title": "Identités et échanges - Anglais - 1re et Terminale - Les Bons Profs",
+    "channel": "Les Bons Profs",
+    "duration": "4:41"
+   },
+   {
+    "query": "Axe 1 · Identités et échanges Langue vivante A (anglais) cours seconde lycée",
+    "id": "pgQx7cEhAE0",
+    "title": "La différenciation en langues vivantes",
+    "channel": "Clair en Classe",
+    "duration": "7:28"
+   }
+  ],
+  "2nde-lvb-01": [
+   {
+    "query": "Axe 1 · Identités et échanges Langue vivante B (espagnol / allemand) cours seconde lycée",
+    "id": "5vkpOUs_8O0",
+    "title": "Identités et échanges - Allemand - 1re et Terminale -  Les Bons Profs",
+    "channel": "Les Bons Profs",
+    "duration": "5:30"
+   },
+   {
+    "query": "Axe 1 · Identités et échanges Langue vivante B (espagnol / allemand) cours seconde lycée",
+    "id": "68AuSiBiZ1I",
+    "title": "Axe 1 Identités et échanges/Eje 1 Identitades e intercambios",
+    "channel": "Tania Sáenz",
+    "duration": "2:58"
+   },
+   {
+    "query": "Axe 1 · Identités et échanges Langue vivante B (espagnol / allemand) cours seconde lycée",
+    "id": "XdEWOKp_5qk",
+    "title": "Identités et échanges - Espagnol - 1re et Terminale - Les Bons Profs",
+    "channel": "Les Bons Profs",
+    "duration": "7:54"
+   }
+  ],
+  "2nde-maths-01": [
+   {
+    "query": "Nombres et calculs Mathématiques cours seconde lycée",
+    "id": "kL-eMNZiARM",
+    "title": "LE COURS - Les ensembles de nombres",
+    "channel": "Yvan Monka",
+    "duration": "8:02"
+   },
+   {
+    "query": "Nombres et calculs Mathématiques cours seconde lycée",
+    "id": "nZNAehFmrBE",
+    "title": "LE COURS : Arithmétique - Seconde",
+    "channel": "Yvan Monka",
+    "duration": "20:42"
+   },
+   {
+    "query": "Nombres et calculs Mathématiques cours seconde lycée",
+    "id": "w92-onm8k3s",
+    "title": "COMPRENDRE les ensembles de nombres",
+    "channel": "Hedacademy",
+    "duration": "12:19"
+   }
+  ],
+  "2nde-options-01": [
+   {
+    "query": "Sciences de l'ingénieur · Objets techniques Enseignements optionnels cours seconde lycée",
+    "id": "iRAsKbsg6J4",
+    "title": "Option de seconde technologie, Sciences de l'Ingénieur",
+    "channel": "cdt duhamel",
+    "duration": "11:06"
+   },
+   {
+    "query": "Sciences de l'ingénieur · Objets techniques Enseignements optionnels cours seconde lycée",
+    "id": "JnmeA4STNHY",
+    "title": "LYCÉE GEN/TECH Option Sciences de l'Ingénieur",
+    "channel": "SAINT GATIEN LA SALLE",
+    "duration": "2:51"
+   },
+   {
+    "query": "Sciences de l'ingénieur · Objets techniques Enseignements optionnels cours seconde lycée",
+    "id": "5oPzLNrQY8M",
+    "title": "Option Sciences de l'ingénieur au lycée",
+    "channel": "Lycée Notre-Dame de Bel Air - Tarare",
+    "duration": "1:21"
+   }
+  ],
+  "2nde-physique-chimie-01": [
+   {
+    "query": "Transformations de la matière Physique-Chimie cours seconde lycée",
+    "id": "SDho0bzb7mU",
+    "title": "Les transformations physiques - Les 3 états de la matière. Cours de seconde de physique chimie",
+    "channel": "Les génies des sciences",
+    "duration": "8:29"
+   },
+   {
+    "query": "Transformations de la matière Physique-Chimie cours seconde lycée",
+    "id": "V5IeC3ntcSg",
+    "title": "Les transformations chimiques - cours de seconde de physique chimie",
+    "channel": "Les génies des sciences",
+    "duration": "9:24"
+   },
+   {
+    "query": "Transformations de la matière Physique-Chimie cours seconde lycée",
+    "id": "F3BiGGrpTMA",
+    "title": "Transformation : physique, chimique ou nucléaire ? | Seconde | Physique Chimie",
+    "channel": "Paul Olivier",
+    "duration": "3:32"
+   }
+  ],
+  "2nde-ses-01": [
+   {
+    "query": "Comment fonctionne une économie SES cours seconde lycée",
+    "id": "z59vaEM36s0",
+    "title": "Les principes de base de l'économie - SES - 2de - SchoolMouv",
+    "channel": "SchoolMouv",
+    "duration": "2:01"
+   },
+   {
+    "query": "Comment fonctionne une économie SES cours seconde lycée",
+    "id": "_Sz0qAai3gY",
+    "title": "Comment créé-t-on des richesses et comment les mesure-t-on ? (SES 2de)",
+    "channel": "Éditions Lelivrescolaire.fr",
+    "duration": "1:42"
+   },
+   {
+    "query": "Comment fonctionne une économie SES cours seconde lycée",
+    "id": "JPjwepxuylc",
+    "title": "La production : Comment crée-t-on des richesses et comment les mesure-t-on? Synthèse n°1 [Seconde]",
+    "channel": "SOS SES",
+    "duration": "12:35"
+   }
+  ],
+  "2nde-snt-01": [
+   {
+    "query": "Objets et systèmes numériques SNT cours seconde lycée",
+    "id": "XqSV3JA8AKc",
+    "title": "096 | [Seconde • SNT & Python] Ch.8 — Informatique embarquée et objets connectés (IoT) | LaboBac",
+    "channel": "LaboBac — Cours Collège & Lycée",
+    "duration": "12:56"
+   },
+   {
+    "query": "Objets et systèmes numériques SNT cours seconde lycée",
+    "id": "ufXLUJuwvNo",
+    "title": "La photographie numérique (SNT 2de)",
+    "channel": "Éditions Lelivrescolaire.fr",
+    "duration": "4:51"
+   },
+   {
+    "query": "Objets et systèmes numériques SNT cours seconde lycée",
+    "id": "UTJK8liwHKY",
+    "title": "Informatique embarquée et objets connectés (SNT 2de)",
+    "channel": "Éditions Lelivrescolaire.fr",
+    "duration": "4:04"
+   }
+  ],
+  "2nde-svt-01": [
+   {
+    "query": "La vie et l'organisation du vivant SVT cours seconde lycée",
+    "id": "0DD8m6pcKJg",
+    "title": "L'organisme pluricellulaire, un ensemble de cellules spécialisées - SVT seconde",
+    "channel": "La science infuse",
+    "duration": "5:39"
+   },
+   {
+    "query": "La vie et l'organisation du vivant SVT cours seconde lycée",
+    "id": "wR9PE9tTIu0",
+    "title": "Cours Seconde | SVT – La Terre, la vie et l’organisation du vivant",
+    "channel": "MemoClasse",
+    "duration": "8:46"
+   },
+   {
+    "query": "La vie et l'organisation du vivant SVT cours seconde lycée",
+    "id": "T4NNIHaEjNo",
+    "title": "L'organisme pluricellulaire, un ensemble de cellules spécialisées - 2nde - Madame SVT",
+    "channel": "Madame SVT",
+    "duration": "6:52"
    }
   ]
  }

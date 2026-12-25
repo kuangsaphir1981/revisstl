@@ -180,7 +180,7 @@ h3 { font-size: 1rem; }
 .gap-callout .row-actions { gap: 8px; }
 
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 7px 14px; min-height: 44px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+.chip { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 7px 14px; min-height: 44px; min-width: 44px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
 .chip:hover { background: var(--surface-2); }
 .chip-active { background: var(--primary); border-color: var(--primary); color: #fff; }
 .chip-active:hover { background: var(--primary-dark); }

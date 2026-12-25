@@ -1,0 +1,160 @@
+{
+  "level": "6e",
+  "label": "6e · Collège",
+  "cycle": "Cycle 3",
+  "officialUrl": "https://eduscol.education.fr/4356/enseigner-au-cycle-3",
+  "subjects": {
+    "francais": {
+      "label": "Français",
+      "source": "https://eduscol.education.fr/4356/enseigner-au-cycle-3",
+      "reference": "BO n°16 du 17 avril 2025 · Programme de français du cycle 3",
+      "chapters": [
+        ["Lire et comprendre un texte", "Dégager le thème et le genre d'un texte", "Repérer les personnages et les lieux", "Lecture : identification du sens explicite d'un passage", "Justifier sa réponse en citant le texte"],
+        ["Récits, contes et mythologies", "Reconnaître les étapes d'un récit", "Identifier les personnages types du conte", "Conte : récit bref à structure répétitive et morale", "Comparer deux versions d'un même récit"],
+        ["Poésie et images", "Écouter et lire un poème à voix haute", "Repérer les rimes et les strophes", "Rime : identité de son entre deux fins de vers", "Associer images et émotions dans un poème"],
+        ["Écrire un texte", "Rédiger un récit cohérent au présent ou au passé", "Organiser paragraphes et connecteurs", "Connecteur : mot qui relie les phrases entre elles", "Relire pour corriger l'orthographe et la ponctuation"],
+        ["Étude de la langue", "Reconnaître le nom, le verbe et l'adjectif", "Accorder le verbe avec son sujet", "Sujet : groupe nominal qui commande le verbe", "Conjuguer au présent, au passé composé et au futur"],
+        ["Vocabulaire et expression orale", "Construire le sens d'un mot inconnu", "Employer les synonymes et les antonymes", "Synonyme : mot de sens proche d'un autre mot", "Prendre la parole et écouter un camarade"]
+      ]
+    },
+    "maths": {
+      "label": "Mathématiques",
+      "source": "https://eduscol.education.fr/4356/enseigner-au-cycle-3",
+      "reference": "BO n°16 du 17 avril 2025 · Programme de mathématiques du cycle 3",
+      "chapters": [
+        ["Nombres entiers et décimaux", "Comparer et ranger des nombres décimaux", "Effectuer additions, soustractions et multiplications", "Décimal : nombre à virgule qui représente des dixièmes", "Estimer un résultat avant de calculer"],
+        ["Fractions", "Représenter une fraction sur un schéma", "Comparer deux fractions de même dénominateur", "Fraction : quotient de deux nombres entiers", "Simplifier une fraction par division commune"],
+        ["Proportionalité et pourcentages", "Reconnaître une situation de proportionalité", "Calculer un pourcentage d'une quantité", "Pourcentage : fraction dont le dénominateur vaut cent", "Utiliser l'échelle sur une carte"],
+        ["Grandeurs et mesures", "Convertir mètres, centimètres et millimètres", "Calculer une durée et un périmètre", "Périmètre : longueur du contour d'une figure", "Calculer l'aire d'un rectangle"],
+        ["Géométrie et angles", "Tracer des droites perpendiculaires et parallèles", "Construire un triangle et un cercle", "Angle : ouverture entre deux demi-droites", "Reconnaître la symétrie axiale"],
+        ["Organisation de données", "Lire un tableau et un diagramme", "Calculer une moyenne simple", "Moyenne : somme des valeurs divisée par leur nombre", "Décrire une suite de nombres"]
+      ]
+    },
+    "svt": {
+      "label": "SVT",
+      "source": "https://eduscol.education.fr/4356/enseigner-au-cycle-3",
+      "reference": "Programme du cycle 3 · Sciences de la vie et de la Terre",
+      "chapters": [
+        ["Caractériser le vivant", "Identifier les besoins des êtres vivants", "Distinguer être vivant et objet", "Être vivant : être qui se nourrit, respire et se reproduit", "Observer des organismes avec une loupe"],
+        ["Classer les êtres vivants", "Distinguer végétaux, animaux et champignons", "Utiliser une clé de détermination", "Clé de détermination : outil de classement par critères", "Identifier les vertébrés et les invertébrés"],
+        ["Corps humain et nutrition", "Nommer les principaux organes digestifs", "Expliquer le rôle des aliments", "Digestion : transformation des aliments en nutriments", "Comprendre l'importance d'une alimentation variée"],
+        ["Reproduction et développement", "Distinguer reproduction sexuée et asexuée", "Décrire les grandes étapes du développement humain", "Reproduction sexuée : union de deux cellules reproductrices", "Respecter le corps et la vie privée"],
+        ["Écosystèmes et chaînes alimentaires", "Identifier producteurs, consommateurs et décomposeurs", "Construire une chaîne alimentaire", "Écosystème : milieu de vie et êtres vivants qui l'habitent", "Observer les interactions entre espèces"],
+        ["La Terre dans l'Univers", "Distinguer rotation et révolution de la Terre", "Expliquer l'alternance du jour et de la nuit", "Rotation : mouvement de la Terre sur elle-même", "Repérer les phases de la Lune"]
+      ]
+    },
+    "physique-chimie": {
+      "label": "Physique-Chimie",
+      "source": "https://eduscol.education.fr/4356/enseigner-au-cycle-3",
+      "reference": "Programme du cycle 3 · Physique-Chimie et technologies",
+      "chapters": [
+        ["États et transformations de l'eau", "Distinguer solide, liquide et gazeux", "Décrire fusion, solidification et évaporation", "Fusion : passage de l'état solide à l'état liquide", "Observer un changement d'état au laboratoire"],
+        ["Mélanges et solutions", "Séparer un mélange par filtration ou décantation", "Distinguer dissolution et mélange", "Solution : mélange homogène d'un solvant et d'un soluté", "Respecter les règles de sécurité en classe"],
+        ["Électricité et circuits", "Reconnaître les composants d'un circuit simple", "Distinguer conducteur et isolant", "Circuit électrique : boucle permettant le passage du courant", "Allumer une lampe avec une pile"],
+        ["Mouvement et forces", "Repérer un mouvement par rapport à un repère", "Identifier une force de poussée ou de friction", "Vitesse : distance parcourue par unité de temps", "Comparer des vitesses sur un graphique"],
+        ["Lumière, son et énergie", "Distinguer source de lumière et objet éclairé", "Expliquer la propagation du son", "Énergie : capacité d'un système à produire un effet", "Identifier des formes d'énergie au quotidien"]
+      ]
+    },
+    "technologie": {
+      "label": "Technologie",
+      "source": "https://eduscol.education.fr/4356/enseigner-au-cycle-3",
+      "reference": "Programme du cycle 3 · Sciences et technologies",
+      "chapters": [
+        ["Objets et systèmes techniques", "Identifier la fonction d'un objet technique", "Décrire les composants d'un système", "Système technique : ensemble d'éléments qui assurent une fonction", "Lire une notice d'utilisation"],
+        ["Matériaux et propriétés", "Comparer bois, métal, verre et plastique", "Relier un matériau à son usage", "Propriété : caractéristique qui guide le choix d'un matériau", "Tester la dureté ou l'imperméabilité"],
+        ["Conception et représentation", "Dessiner une vue en perspective simple", "Annoter un schéma de construction", "Croquis : dessin libre et rapide d'un objet", "Respecter les dimensions indiquées"],
+        ["Numérique et programmation", "Décrire un algorithme en étapes ordonnées", "Reconnaître une boucle et une condition", "Algorithme : suite d'instructions pour résoudre un problème", "Utiliser un outil numérique en sécurité"],
+        ["Développement durable", "Trier et recycler les déchets", "Mesurer la consommation d'énergie", "Recyclage : réutilisation d'un matériau après collecte", "Limiter le gaspillage à l'école"]
+      ]
+    },
+    "histoire-geo": {
+      "label": "Histoire-Géographie",
+      "source": "https://eduscol.education.fr/4356/enseigner-au-cycle-3",
+      "reference": "Programme du cycle 3 · Histoire et géographie",
+      "chapters": [
+        ["La France au Moyen Âge", "Situer les grandes périodes médiévales", "Décrire la vie des seigneurs et des paysans", "Féodalité : organisation des liens de dépendance au Moyen Âge", "Visiter un château ou une abbaye"],
+        ["Villes et campagnes médiévales", "Expliquer la naissance des villes", "Identifier les échanges commerciaux", "Bourg : agglomération née autour d'un marché", "Comparer la ville et la campagne"],
+        ["Découvertes et mondes", "Situer les grands voyages du XVe et XVIe siècles", "Décrire les échanges entre continents", "Colonisation : prise de contrôle d'un territoire lointain", "Respecter les cultures et les histoires"],
+        ["Les paysages de France", "Distinguer montagnes, plaines et littoraux", "Lire une carte physique de la France", "Relief : forme du terrain observée sur une carte", "Identifier les grands fleuves"],
+        ["Habiter la France", "Distinguer commune, département et région", "Repérer les grandes métropoles", "Métropole : grande ville et son agglomération", "Comprendre l'aménagement du territoire"],
+        ["La République et la citoyenneté", "Nommer les symboles de la République", "Distinguer liberté, égalité et fraternité", "Citoyenneté : appartenance à une communauté politique", "Participer à la vie de la classe"]
+      ]
+    },
+    "emc": {
+      "label": "EMC",
+      "source": "https://eduscol.education.fr/4356/enseigner-au-cycle-3",
+      "reference": "Programme d'enseignement moral et civique · Cycle 3",
+      "chapters": [
+        ["Vivre ensemble et règles", "Expliquer pourquoi des règles sont nécessaires", "Distinguer règle de vie et loi", "Règle : prescription qui organise la vie collective", "Débattre d'un problème de classe"],
+        ["Liberté et responsabilité", "Décrire la liberté d'expression", "Assumer les conséquences de ses actes", "Responsabilité : devoir de répondre de ses choix", "Écouter des opinions différentes"],
+        ["Égalité et respect", "Reconnaître l'égalité des droits", "Identifier les gestes de respect au quotidien", "Égalité : même dignité et mêmes droits pour tous", "Refuser le harcèlement et les discriminations"],
+        ["Laïcité et liberté de conscience", "Expliquer la liberté de croire ou de ne pas croire", "Distinguer espace privé et espace public scolaire", "Laïcité : liberté de conscience garantie par l'État", "Respecter toutes les convictions"],
+        ["Institutions de la République", "Nommer le Président et le Parlement", "Comprendre le rôle de la loi", "Loi : règle générale votée par les représentants", "Découvrir le fonctionnement de la commune"],
+        ["Citoyenneté numérique", "Protéger ses données personnelles", "Vérifier une information en ligne", "Donnée personnelle : information qui identifie une personne", "Adopter un comportement respectueux en ligne"]
+      ]
+    },
+    "lv1": {
+      "label": "Langue vivante 1 (anglais)",
+      "source": "https://www.education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf",
+      "reference": "BO n°22 du 29 mai 2025 · Programme d'anglais, collège (6e)",
+      "chapters": [
+        ["Axe 1 · Personnes et personnages", "Se présenter et présenter un camarade", "Décrire une personne et son caractère", "Axe culturel : thème organisateur des objets d'étude", "Employer le verbe to be au présent"],
+        ["Axe 2 · Le quotidien", "Décrire une journée et les loisirs", "Parler de l'école et des matières", "Routine : ensemble d'habitudes quotidiennes", "Utiliser le présent simple"],
+        ["Axe 3 · Pays et paysages", "Situer un pays anglophone", "Décrire un lieu et un climat", "Paysage : ensemble des éléments visibles d'un lieu", "Employer there is et there are"],
+        ["Axe 4 · Imaginaire, contes et légendes", "Lire un conte court en anglais", "Repérer les personnages et l'intrigue", "Fairy tale : récit imaginaire traditionnel", "Raconter un événement au passé simple"],
+        ["Axe 5 · Arts et expression des sentiments", "Exprimer une préférence musicale ou artistique", "Décrire une émotion", "Feeling : état émotionnel exprimé en words", "Utiliser I like et I prefer"],
+        ["Repères linguistiques A1", "Reconnaître le lexique de base", "Construire une phrase simple", "Niveau A1 : premier niveau du CECRL", "Comprendre des consignes courtes en classe"]
+      ]
+    },
+    "lv2": {
+      "label": "Langue vivante 2 (espagnol / allemand)",
+      "source": "https://www.education.gouv.fr/sites/default/files/annexe-9-programme-d-espagnol-pour-les-classes-de-coll-ge-440373.pdf",
+      "reference": "BO n°22 du 29 mai 2025 · Programme de LV2, collège (6e)",
+      "chapters": [
+        ["Axe 1 · Personnes et personnages", "Dire son nom, son âge et sa nationalité", "Décrire un ami ou un personnage", "Presentarse : action de se présenter en espagnol", "Employer le verbe être ou estar"],
+        ["Axe 2 · Le quotidien", "Parler de la maison et de la famille", "Décrire les repas et les horaires", "Rutina : ensemble des habitudes de chaque jour", "Utiliser les verbes au présent"],
+        ["Axe 3 · Pays et paysages", "Situer un pays hispanophone ou germanophone", "Décrire une ville et son climat", "País : territoire avec sa langue et sa culture", "Employer les adjectifs de pays"],
+        ["Axe 4 · Imaginaire, contes et légendes", "Lire un conte ou une légende courte", "Identifier le début, le problème et la fin", "Cuento : récit bref inventé ou traditionnel", "Raconter au passé"],
+        ["Axe 5 · Arts et expression des sentiments", "Parler d'une chanson ou d'un tableau", "Exprimer ce que l'on aime ou non", "Gusto : préférence exprimée en langue étrangère", "Utiliser me gusta et no me gusta"],
+        ["Repères linguistiques A1", "Comprendre les mots fréquents", "Poser une question simple", "Niveau A1 : capacités de base en langue vivante", "Répondre avec une phrase courte"]
+      ]
+    },
+    "arts-plastiques": {
+      "label": "Arts plastiques",
+      "source": "https://eduscol.education.fr/4356/enseigner-au-cycle-3",
+      "reference": "Programme du cycle 3 · Arts plastiques (pratique et culture)",
+      "chapters": [
+        ["Observer et décrire une image", "Décrire les formes et les couleurs d'une œuvre", "Distinguer representation et abstraction", "Représentation : image qui évoque le réel", "Utiliser un vocabulaire précis pour commenter"],
+        ["Lignes, formes et volumes", "Tracer des lignes variées", "Construire un volume en papier", "Volume : forme occupant trois dimensions", "Composer un équilibre visuel"],
+        ["La couleur", "Mélanger des couleurs primaires", "Distinguer teinte, valeur et saturation", "Couleurs primaires : rouge, jaune et bleu en peinture", "Créer une gamme chromatique"],
+        ["Techniques et matériaux", "Choisir fusain, pastel, aquarelle ou collage", "Respecter les règles d'atelier et de sécurité", "Aquarelle : peinture diluée à l'eau", "Nettoyer et ranger le matériel"],
+        ["Culture artistique et création", "Découvrir une œuvre d'un musée", "Réaliser une production personnelle", "Exposition : présentation publique d'œuvres", "Expliquer ses choix artistiques"]
+      ]
+    },
+    "education-musicale": {
+      "label": "Éducation musicale",
+      "source": "https://eduscol.education.fr/4356/enseigner-au-cycle-3",
+      "reference": "Programme du cycle 3 · Éducation musicale (pratique et écoute)",
+      "chapters": [
+        ["Le son et ses propriétés", "Distinguer hauteur, intensité et durée", "Écouter et décrire un paysage sonore", "Hauteur : gravité ou acuité d'un son", "Produire des sons avec la voix et des objets"],
+        ["Rythme et pulsation", "Repérer la pulsation d'une chanson", "Frapper un motif rythmique simple", "Pulsation : battement régulier qui structure la musique", "Accompagner un chant en rythme"],
+        ["Mélodie et expression", "Reproduire une courte mélodie", "Associer une musique à une émotion", "Mélodie : suite de notes perçue comme une unité", "Décrire le tempo d'un morceau"],
+        ["Chanter en ensemble", "Chanter juste et à voix audible", "Écouter les autres voix", "Chœur : groupe de chanteurs qui interprètent ensemble", "Respecter l'oreille et la voix de chacun"],
+        ["Écoute et culture musicale", "Reconnaître quelques instruments d'orchestre", "Découvrir une œuvre de répertoire", "Orchestre : ensemble instrumental dirigé par un chef", "Comparer deux interprétations d'une œuvre"]
+      ]
+    },
+    "eps": {
+      "label": "EPS",
+      "source": "https://eduscol.education.fr/4356/enseigner-au-cycle-3",
+      "reference": "Programme du cycle 3 · Éducation physique et sportive (méthode, sécurité, santé)",
+      "chapters": [
+        ["Bouger en sécurité", "Préparer son corps avant l'effort", "Respecter les consignes de sécurité", "Échauffement : préparation progressive à l'activité", "Boire et se reposer après l'effort"],
+        ["Course et endurance", "Courir à allure régulière", "Réguler son souffle pendant l'effort", "Endurance : capacité à maintenir un effort prolongé", "Comparer ses performances sans se blesser"],
+        ["Sauts et lancers", "Sauter avec souplesse et réception contrôlée", "Lancer en coordonnant les gestes", "Coordination : enchaînement harmonieux des mouvements", "Choisir un espace de lancer sûr"],
+        ["Jeux collectifs et coopération", "Respecter les règles d'un jeu", "Coopérer avec son équipe", "Fair-play : respect des règles et des adversaires", "Communiquer pendant un match"],
+        ["Activités d'opposition", "Distinguer attaque et défense", "Maîtriser ses gestes en duel", "Opposition : confrontation directe entre deux joueurs", "Accepter le résultat et l'arbitrage"],
+        ["Santé et hygiène de vie", "Comprendre le rôle de l'activité physique", "Adopter une posture adaptée au travail", "Santé : état de bien-être physique et mental", "Reconnaître les signes de fatigue"]
+      ]
+    }
+  }
+}

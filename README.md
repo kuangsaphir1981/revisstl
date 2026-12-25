@@ -4,7 +4,7 @@
 
 > **Android tablette** : télécharger [`RevisSTL_v1.0.0.apk`](../../releases/latest) et le [`revisstl-bundle.json`](../../releases/latest) (mises à jour hors ligne, marque RévisSTL v1 ; la v2 RévisFamille arrive en P5). Voir « Application Android » ci-dessous.
 
-**RévisFamille** est la plateforme de révision familiale : une seule application, un profil par enfant, un grade sélectionnable ou personnalisable, et un **niveau d'XP / badge unifié** qui récompense QCM, carnet d'erreurs, ⚖️ Le Procès et 🔬 Atelier. Le catalogue actuellement chargé est le programme complet de **Terminale STL Biochimie-biologie-biotechnologies** (P1 = socle multi-profils ; P2 ajoutera les catalogues 6e / 2nde / autres niveaux, P3 l'IA et le GameHub 10 domaines, P4 les labos 3D). Le dépôt `revisstl` et les clés `revisbiochim.v1` restent compatibles : les données existantes sont migrées automatiquement vers le profil `terminale-stl`.
+**RévisFamille** est la plateforme de révision familiale : une seule application, un profil par enfant, un grade sélectionnable ou personnalisable, et un **niveau d'XP / badge unifié** qui récompense QCM, carnet d'erreurs, ⚖️ Le Procès et 🔬 Atelier. Les catalogues officiels de **6e (12 disciplines)**, **2nde GT (12 disciplines)** et **Terminale STL Biochimie-biologie-biotechnologies** sont chargés et filtrés automatiquement selon le profil actif (P3 ajoutera l'IA et le GameHub 10 domaines, P4 les labos 3D). Le dépôt `revisstl` et les clés `revisbiochim.v1` restent compatibles : les données existantes sont migrées automatiquement vers le profil `terminale-stl`.
 
 ## P1 — Profils, niveaux et progression unifiée
 
@@ -12,6 +12,13 @@
 - ** Isolation totale** : carnet d'erreurs, réponses, fiches à revoir, cartes, filtres QCM, XP, niveau, série et badges sont stockés par `profileId`. L'ancien `revisbiochim.v1` est copié vers `terminale-stl` au premier chargement sans être supprimé.
 - ** XP et badges** : `progression.js` + `achievements.json` attribuent des XP identiques pour chaque réponse QCM, chaque erreur corrigée et chaque décision du Procès ; niveaux 1–20, titres (Apprenti → Explorateur → Chercheur → Maître), badges de discipline, de série, de correction, d'exploration et quêtes du jour.
 - ** Aucune régression** : tout le catalogue Terminale STL, les 444 QCM, le Procès, l'Atelier et la réparation du bouton « Recommencer » restent intacts.
+
+## P2 — Catalogues officiels 6e / 2nde et filtrage par niveau
+
+- ** 143 chapitres structurés** (`kb/catalogs/6e.json` : 68 chapitres / 12 disciplines ; `kb/catalogs/2nde.json` : 75 chapitres / 12 disciplines), alignés sur les programmes du Bulletin officiel (maths et français cycle 3 BO n°16 2025, langues vivantes BO n°22 2025, maths 2nde BO n°14 2026, programmes éduscol en vigueur pour les autres disciplines). EPS, arts plastiques et éducation musicale sont traités en fiches de méthode, sécurité et culture, sans inventer de cours théoriques.
+- ** 6 PDF officiels** téléchargés et conservés dans `kb/sources/6e/` et `kb/sources/2nde/` ; allowlist élargie à `eduscol.education.fr` et `www.education.gouv.fr` en plus d'`eduscol.education.gouv.fr` et `www.vivelessvt.com`.
+- ** Filtrage automatique par profil** : chaque chapitre, fiche, carte, QCM et filtre de discipline porte `level`, `subject`, `origin`, `sourceUrl` ; l'élève ne voit que le catalogue de son niveau, tandis que le profil `terminale-stl` conserve exactement son périmètre d'origine.
+- ** 429 QCM supplémentaires** générés par le même moteur `kb/qcm-gen.mjs` (3 par chapitre, réglable 1–12), avec remédiation YouTube adaptée au niveau (`cours 6e collège`, `cours seconde lycée`, `cours Terminale STL`).
 
 Application de révision en français pour la **série STL (Sciences et Technologies de Laboratoire)**, spécialité **Biochimie-biologie-biotechnologies** : QCM corrigés (dont des QCM **générés automatiquement depuis la base, en quantité réglable 1 à 12 par chapitre**), **⚖️ Le Procès de la Biochimie (salle d’audience illustrée, mode « Objection ! »)**, cartes mémoire, fiches issues des programmes officiels, **vidéos YouTube de remédiation proposées après chaque erreur**, carnet d’erreurs et carte des lacunes. Une base de connaissances locale peut être complétée **en un clic** depuis les sources autorisées, enrichie avec vos propres notes (qui génèrent aussi leurs QCM), et **empaquetée en application Android installable sur tablette** avec mises à jour personnalisées. Licence MIT.
 
@@ -47,14 +54,14 @@ Pendant un QCM, les touches **1 à 4** permettent de répondre au clavier.
 
 | Élément | Contenu |
 |---|---|
-| Sources | `eduscol.education.gouv.fr` (programmes officiels STL Première/Terminale, sujets specimens, glossaire) + `www.vivelessvt.com` (cours de SVT, fiches PDF) |
-| Modules | 100+ modules : S1–S4, T1–T10, L1–L3 (Terminale BBB), M01–M08 (1re STL), cours SVT, tronc commun |
-| QCM | **444 questions** corrigées par défaut : 135 QCM ciblés + **309 QCM générés automatiquement** (1 à 12 par chapitre, jusqu’à 2000 au total, réglable dans l’interface) ; chaque section dispose de QCM |
+| Sources | `eduscol.education.gouv.fr`, `eduscol.education.fr`, `www.education.gouv.fr` (BO 6e / 2nde / STL, sujets specimens, glossaire) + `www.vivelessvt.com` (cours de SVT, fiches PDF) |
+| Modules | **246 chapitres** : 68 en 6e (12 disciplines), 75 en 2nde GT (12 disciplines), 103 en Terminale STL (S1–S4, T1–T10, L1–L3, M01–M08, cours SVT) |
+| QCM | **873 questions** corrigées par défaut : 135 QCM ciblés + **738 QCM générés automatiquement** (1 à 12 par chapitre, jusqu’à 2000 au total, réglable dans l’interface) ; chaque chapitre dispose de QCM |
 | ⚖️ Procès | 444 dossiers rejouables (tirage déterministe) dans une salle d’audience illustrée, 4 motifs d’objection, 3 cadences, pièces à conviction sourcées |
 | 🔬 Atelier | 12 commandes jouables (6 🧬 Sciences du vivant & médecine + 6 🧪 Chimie & science des matériaux), équilibrage, dosage moléculaire, 6 commandes par niveau, loyer/vies, français par défaut (option 中文), remédiation vidéo |
-| Vidéos | **309 vidéos YouTube francophones** indexées sur 103 chapitres + recherche ciblée, proposées automatiquement après une erreur |
-| Fiches | 315 fiches de notions avec attribution de source |
-| Cartes mémoire | 312 cartes (définitions sourcées + QCM reconvertis) |
+| Vidéos | **381 vidéos YouTube francophones** indexées sur 127 chapitres + recherche ciblée adaptée au niveau, proposées automatiquement après une erreur |
+| Fiches | 458 fiches de notions avec attribution de source |
+| Cartes mémoire | **1070 cartes** au total (197 définitions sourcées + 873 QCM reconvertis) : 270 visibles en 6e, 295 en 2nde, 505 en Terminale STL selon le profil actif |
 | Hors ligne | Programmes PDF et cours HTML conservés dans `kb/sources/` ; l’application fonctionne sans internet une fois la base générée (les liens YouTube nécessitent internet) |
 
 **Mise à jour automatique** : `POST /api/sync` lance `kb/sync.py`, qui télécharge/actualise uniquement les sources autorisées (allowlist), extrait les modules et notions, puis appelle le générateur unique `kb/qcm-gen.mjs` (`kb/qcm-config.json` = quantité choisie) pour régénérer `kb/qcm-auto.js` et l’index vidéo (`kb/videos-data.js`, cache 14 jours, `--refresh-videos` pour forcer), sans recharger la page. Une note personnelle ajoutée dans « Ma base » est intégrée et génère aussi ses propres QCM.

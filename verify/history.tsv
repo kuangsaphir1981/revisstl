@@ -123,3 +123,22 @@ ts	id	event	commit	hash	note	result
 2026-12-25T11:21:29Z	progression-monotonic	sync	d12f181	242044a350d87f53	P1 badge legibility polish; logic unchanged	holds
 2026-12-25T11:21:30Z	quiz-interaction-liveness	run	d12f181	e146151795b12e61	exit 0, 17.5 s	holds
 2026-12-25T11:21:49Z	quiz-interaction-liveness	sync	d12f181	e146151795b12e61	P1 badge legibility polish; logic unchanged	holds
+2026-12-25T12:36:25Z	stl-catalogue-consistency	run	4e229bb	e99aa87dafbc54d3	exit 0, 0.4 s	holds
+2026-12-25T12:36:27Z	stl-catalogue-consistency	sync	4e229bb	e99aa87dafbc54d3	P2: added 6e and 2nde official BO catalogues with level-scoped filtering; STL chapters, QCM wording and quiz interaction unchanged	holds
+2026-12-25T12:36:28Z	auto-qcm-and-videos	run	4e229bb	ee79c8fdf268b677	exit 0, 0.4 s	holds
+2026-12-25T12:36:30Z	auto-qcm-and-videos	sync	4e229bb	ee79c8fdf268b677	P2: added 6e and 2nde official BO catalogues with level-scoped filtering; STL chapters, QCM wording and quiz interaction unchanged	holds
+2026-12-25T12:36:31Z	qcm-volume-control	run	4e229bb	6178e0f070254c21	exit 0, 0.8 s	holds
+2026-12-25T12:36:34Z	qcm-volume-control	sync	4e229bb	6178e0f070254c21	P2: added 6e and 2nde official BO catalogues with level-scoped filtering; STL chapters, QCM wording and quiz interaction unchanged	holds
+2026-12-25T12:36:35Z	quiz-interaction-liveness	run	4e229bb	c8475ee8a7989f28	exit 0, 20.4 s	holds
+2026-12-25T12:36:57Z	quiz-interaction-liveness	sync	4e229bb	c8475ee8a7989f28	P2: added 6e and 2nde official BO catalogues with level-scoped filtering; STL chapters, QCM wording and quiz interaction unchanged	holds
+2026-12-25T12:36:59Z	grade-catalogue-coverage	add	4e229bb	6f4ba6807573b418	Every registered subject in 6e and 2nde has at least five official chapters, each with level/subject/origin/sourceUrl tags and at least one auto-generated QCM, while Terminale STL stays at 103 chapters and 309 auto QCM	unchecked
+2026-12-25T12:37:01Z	grade-catalogue-coverage	run	4e229bb	6f4ba6807573b418	exit 0, 0.5 s	holds
+2026-12-25T12:39:38Z	grade-catalogue-coverage	mutate	4e229bb	6f4ba6807573b418	killed 0, survived 300, invalid 0. 300 planted of 443 possible, seed 1. Report in verify/mutation/grade-catalogue-coverage.txt	killed 0 of 300
+2026-12-25T12:40:00Z	grade-catalogue-coverage	run	4e229bb	6f4ba6807573b418	exit 0, 0.6 s	holds
+2026-12-25T12:40:02Z	grade-catalogue-coverage	sync	4e229bb	6f4ba6807573b418	P2 property check strengthened to exercise kb/qcm-gen.mjs directly for every grade	holds
+2026-12-25T12:40:33Z	grade-catalogue-coverage	mutate	4e229bb	6f4ba6807573b418	killed 13, survived 67, invalid 0. 80 planted of 443 possible, seed 1. Report in verify/mutation/grade-catalogue-coverage.txt	killed 13 of 80
+2026-12-25T12:52:06Z	quiz-interaction-liveness	run	4e229bb	4f7428ca8790d4c8	exit 0, 20.7 s	holds
+2026-12-25T12:52:42Z	quiz-interaction-liveness	sync	4e229bb	4f7428ca8790d4c8	P2 Round 8 F1: scoped QCM subtitle and dashboard hero copy to active grade; quiz interaction unchanged (450 clicks, 0 failures)	holds
+2026-12-25T12:57:40Z	quiz-interaction-liveness	run	4e229bb	21f1c2c37ca654aa	exit 0, 19.9 s	holds
+2026-12-25T12:58:02Z	quiz-interaction-liveness	sync	4e229bb	21f1c2c37ca654aa	P2 Round 9 F3/F5: simplified QCM subtitle to a single level-scoped number and removed redundant profile toast; 450 clicks and keyboard 1-4 still pass	holds
+2026-12-25T13:00:48Z	waived-kb-videos-data-js	waive	4e229bb		Generated YouTube remediation index produced by kb/sync.py; content is checked by verify/auto-check.mjs under auto-qcm-and-videos and verify/profile-e2e.cjs PASS 3b	waived

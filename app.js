@@ -27,7 +27,7 @@ const pct = (r) => `${Math.round(r * 100)} %`;
 const barClass = (r, attempts) => (attempts === 0 ? '' : r < 0.5 ? 'low' : r < 0.75 ? 'mid' : '');
 const diffBadge = (d) => `<span class="badge ${d === 'facile' ? 'badge-easy' : d === 'moyen' ? 'badge-mid' : 'badge-hard'}">${esc(d)}</span>`;
 
-const TRACKS = [
+const STL_TRACKS = [
   { id: 'all', label: 'Tout' },
   { id: 'stl-S', label: 'STL · S Concepts' },
   { id: 'stl-T', label: 'STL · T Labo' },
@@ -36,7 +36,24 @@ const TRACKS = [
   { id: 'svt-web', label: 'Vive les SVT' },
   { id: 'tronc-commun', label: 'Tronc commun' },
 ];
-const trackLabel = (id) => TRACKS.find((t) => t.id === id)?.label || id;
+const tracksForLevel = (level, chapters = []) => {
+  if (!level || level === 'terminale-stl') return STL_TRACKS;
+  const byTrack = new Map();
+  for (const c of chapters) {
+    if (c.track === 'personnel') continue;
+    if (!byTrack.has(c.track)) byTrack.set(c.track, c.subjectLabel || c.subject || c.track);
+  }
+  return [{ id: 'all', label: 'Tout' }, ...[...byTrack].map(([id, label]) => ({ id, label }))];
+};
+const trackLabel = (id) => {
+  const hit = STL_TRACKS.find((t) => t.id === id);
+  if (hit) return hit.label;
+  const ch = ALL_CHAPTERS.find((c) => c.track === id);
+  return ch?.subjectLabel || ch?.subject || id;
+};
+const levelOfChapter = (c) => c?.level
+  || (String(c?.id || '').startsWith('6e-') ? '6e'
+    : String(c?.id || '').startsWith('2nde-') ? '2nde' : 'terminale-stl');
 
 function trackOf(ch) {
   const id = String(ch.id || '');
@@ -160,21 +177,42 @@ function composeCatalog() {
       });
     }
   }
-  ALL_CHAPTERS = [...map.values()];
-  ALL_QUESTIONS = remapped;
-  ALL_FICHES = [...(KB.fiches || []), ...BASE_FICHES];
+  const fullChapters = [...map.values()];
+  const fullFiches = [...(KB.fiches || []), ...BASE_FICHES];
   // Cartes substantielles : définitions extraites + QCM corrigés reconvertis en questions de rappel.
-  ALL_CARDS = [
+  const fullCards = [
     ...(KB.cards || []),
-    ...ALL_QUESTIONS.map((q) => ({
+    ...remapped.map((q) => ({
       id: 'fc-q-' + q.id, chapterId: q.chapterId, ficheId: null,
       question: q.prompt,
       answer: `${q.options[q.answer]} — ${q.explanation}`,
-      source: chapterById(q.chapterId)?.source || 'https://eduscol.education.gouv.fr/5859/programmes-et-ressources-en-serie-stl',
+      source: fullChapters.find((c) => c.id === q.chapterId)?.source || 'https://eduscol.education.gouv.fr/5859/programmes-et-ressources-en-serie-stl',
     })),
   ];
+  // Chaque élève ne voit que le catalogue de son niveau (6e, 2nde, Terminale STL),
+  // plus ses notes personnelles. Le profil Terminale STL conserve exactement l'ancien périmètre.
+  const level = me?.level || 'terminale-stl';
+  ALL_CHAPTERS = fullChapters.filter((c) => c.track === 'personnel' || levelOfChapter(c) === level);
+  const allowed = new Set(ALL_CHAPTERS.map((c) => c.id));
+  ALL_QUESTIONS = remapped.filter((q) => allowed.has(q.chapterId));
+  ALL_FICHES = fullFiches.filter((f) => allowed.has(f.chapterId));
+  ALL_CARDS = fullCards.filter((c) => allowed.has(c.chapterId));
   const kbCount = $('#nav-kb-count');
   if (kbCount) kbCount.textContent = String(ALL_FICHES.length);
+}
+const FICHE_FILTERS_STL = $('#fiche-filters')?.innerHTML || '';
+const CARD_FILTERS_STL = $('#card-filters')?.innerHTML || '';
+function syncLevelFilters() {
+  const isStl = !me?.level || me.level === 'terminale-stl';
+  const list = tracksForLevel(me?.level, ALL_CHAPTERS);
+  const ff = $('#fiche-filters');
+  if (ff) ff.innerHTML = isStl ? FICHE_FILTERS_STL
+    : list.map((t) => `<button type="button" class="chip ${ficheTrack === t.id ? 'chip-active' : ''}" data-fiche-track="${esc(t.id)}">${esc(t.label)}</button>`).join('')
+      + '<button type="button" class="chip" data-fiche-review="1">À revoir</button>';
+  const cf = $('#card-filters');
+  if (cf) cf.innerHTML = isStl ? CARD_FILTERS_STL
+    : list.map((t) => `<button type="button" class="chip ${cardTrack === t.id ? 'chip-active' : ''}" data-card-track="${esc(t.id)}">${esc(t.label)}</button>`).join('')
+      + '<button type="button" class="chip" data-card-track="personnel">Mes notes</button>';
 }
 composeCatalog();
 
@@ -239,6 +277,7 @@ let courtPace = 'libre';
 let courtLimit = COURT.caseCount;
 let courtSeed = 2026;
 let online = false;
+syncLevelFilters();
 
 function cardProgress() {
   try { return JSON.parse(localStorage.getItem(cardsKey(activeId())) || '{}'); }
@@ -332,9 +371,15 @@ function switchProfile(id) {
     quizTrack = (() => { try { return localStorage.getItem(`revisstl.track.v1.${activeId()}`) || 'all'; } catch { return 'all'; } })();
     quizLimit = (() => { try { return Number(localStorage.getItem(`revisstl.limit.v1.${activeId()}`)) || 10; } catch { return 10; } })();
     session = null; court = null; stopCourtTimer();
+    ficheTrack = 'all'; cardTrack = 'all'; ficheQuery = ''; ficheLimit = 24;
+    cardIndex = 0; cardQueue = [];
+    composeCatalog();
+    if (state.prefs.chapterId !== 'all' && !ALL_CHAPTERS.some((c) => c.id === state.prefs.chapterId)) {
+      state.prefs.chapterId = 'all';
+    }
+    syncLevelFilters();
     view = 'dashboard';
     renderProfileBar(); render();
-    toast(`Profil actif : ${me?.icon || ''} ${me?.name || ''}`);
   } catch (err) { toast(err.message); }
 }
 
@@ -373,10 +418,14 @@ function renderDashboard() {
   const levelLabel = loadLevels(undefined, levelRegistry).find((l) => l.id === me?.level)?.label || me?.level || '';
   const eyebrow = $('#dash-eyebrow');
   if (eyebrow) eyebrow.textContent = `RévisFamille · ${levelLabel}${me?.level === 'terminale-stl' ? ' · Spécialité Biochimie-biologie-biotechnologies' : ''}`;
+  const dashTitle = $('#dash-title');
+  if (dashTitle) dashTitle.textContent = (!me?.level || me.level === 'terminale-stl')
+    ? 'Votre laboratoire de révision, prêt à l’emploi.'
+    : `Votre espace ${levelLabel}, prêt à l’emploi.`;
   const heroText = $('#dash-hero-text');
   if (heroText) heroText.textContent = me?.level === 'terminale-stl'
     ? 'Programme officiel éduscol, cours de Vive les SVT, QCM corrigés, cartes mémoire et carnet d’erreurs : chaque réponse révèle vos lacunes et lance la séance ciblée.'
-    : `Votre espace ${levelLabel} est prêt : carnet d’erreurs, XP et badges sont déjà à votre nom. La bibliothèque Terminale STL reste accessible depuis les onglets QCM et Fiches & sources en attendant le programme ${levelLabel}.`;
+    : `Programme officiel ${levelLabel} : ${ALL_CHAPTERS.length} chapitres, ${ALL_QUESTIONS.length} QCM corrigés, fiches et cartes mémoire répartis sur ${new Set(ALL_CHAPTERS.map((c) => c.subject)).size} disciplines. Chaque réponse nourrit votre carnet d’erreurs et votre XP.`;
   const totalAnswers = state.answers.length;
   const correct = state.answers.filter((a) => a.correct).length;
   const globalRate = totalAnswers ? correct / totalAnswers : 0;
@@ -391,24 +440,14 @@ function renderDashboard() {
     if (showRate && s.attempts >= 3) return `Maîtrise ${pct(s.rate)} · ${s.correct}/${s.attempts}`;
     return `${s.correct}/${s.attempts} juste${s.attempts > 1 ? 's' : ''}`;
   };
+  const isStl = !me?.level || me.level === 'terminale-stl';
   const core = ALL_CHAPTERS.filter((c) => ['stl-S', 'stl-T', 'stl-L', 'stl-P1'].includes(c.track));
-  const strip = `<div class="mastery-strip" aria-label="Carte des modules STL">${core.map((c) => {
+  const strip = isStl ? `<div class="mastery-strip" aria-label="Carte des modules STL">${core.map((c) => {
     const st = chapterStats(state, c.id, ALL_QUESTIONS);
     const tone = c.track === 'stl-S' ? 'svt' : c.track === 'stl-T' ? 'chimie' : c.track === 'stl-L' ? 'lab' : 'p1';
     return `<span class="mastery-seg ${tone}" title="${esc(c.title)} : ${st.attempts ? pct(st.rate) : 'non testé'}" style="opacity:${st.attempts ? 0.35 + st.rate * 0.65 : 0.2}"></span>`;
-  }).join('')}</div><div class="mastery-legend"><span>Parcours :</span><span><i class="dot svt"></i>Concepts S</span><span><i class="dot chimie"></i>Techno T</span><span><i class="dot lab"></i>Labo L</span><span><i class="dot p1"></i>1re STL</span></div>`;
-
-  const isStl = !me?.level || me.level === 'terminale-stl';
-  for (const id of ['#weak-section-head', '#weak-list', '#all-section-head', '#all-chapters']) {
-    const el = $(id);
-    if (el) el.hidden = !isStl;
-  }
-  $('#hero-panel').innerHTML = !isStl
-    ? `<h3>Bienvenue ${esc(me?.name || '')}</h3>
-       <p class="muted">${totalAnswers === 0 ? 'Lancez une première séance : vos réponses, vos badges et votre carnet d’erreurs apparaîtront ici, uniquement pour ce profil.' : 'Reprenez votre séance : vos réponses et vos badges restent propres à ce profil.'}</p>
-       <div class="hero-ring"><strong>${totalAnswers}</strong><span>réponse${totalAnswers > 1 ? 's' : ''} enregistrée${totalAnswers > 1 ? 's' : ''}</span></div>
-       <div class="hero-actions"><button type="button" class="btn btn-secondary btn-sm" data-action="go-quiz">Choisir un QCM</button><button type="button" class="btn btn-ghost btn-sm" data-action="go-fiches">Voir les fiches</button></div>`
-    : (totalAnswers === 0
+  }).join('')}</div><div class="mastery-legend"><span>Parcours :</span><span><i class="dot svt"></i>Concepts S</span><span><i class="dot chimie"></i>Techno T</span><span><i class="dot lab"></i>Labo L</span><span><i class="dot p1"></i>1re STL</span></div>` : '';
+  $('#hero-panel').innerHTML = (totalAnswers === 0
     ? `<h3>Prêt pour la première séance ?</h3>
        <p class="muted">${ALL_QUESTIONS.length} QCM corrigés, ${ALL_FICHES.length} fiches de cours et ${ALL_CARDS.length} cartes mémoire issus du programme officiel.</p>
        <div class="hero-ring"><strong>0</strong><span>réponse enregistrée</span></div>${strip}`
@@ -440,7 +479,7 @@ function renderDashboard() {
 
   const ranked = weakChapters(state, ALL_CHAPTERS, ALL_QUESTIONS);
   const tested = ranked.filter((x) => x.stats.attempts > 0);
-  const toShow = (tested.length >= 3 ? tested : ranked.filter((x) => trackOf(x.chapter).startsWith('stl-'))).slice(0, 4);
+  const toShow = (tested.length >= 3 ? tested : ranked.filter((x) => isStl ? trackOf(x.chapter).startsWith('stl-') : true)).slice(0, 4);
   $('#weak-list').innerHTML = toShow.map(({ chapter, stats }) => `
     <div class="chapter-row${stats.open ? ' has-open' : ''}">
       <div>
@@ -452,7 +491,23 @@ function renderDashboard() {
       <div class="bar ${stats.open ? 'low' : stats.rate < 0.7 && stats.attempts ? 'mid' : ''}" aria-hidden="true"><span style="width:${stats.attempts ? Math.max(6, Math.round(stats.rate * 100)) : 0}%"></span></div>
     </div>`).join('');
 
-  $('#all-chapters').innerHTML = core.slice(0, 18).map((c) => {
+  const titleEl = $('#all-section-title');
+  const subEl = $('#all-section-sub');
+  if (titleEl) titleEl.textContent = isStl ? 'Parcours STL Biochimie' : `Programme ${levelLabel} · toutes disciplines`;
+  if (subEl) subEl.textContent = isStl
+    ? 'Modules S (concepts), T (technologies), L (laboratoire) et prérequis de Première STL.'
+    : `${ALL_CHAPTERS.length} chapitres officiels répartis sur ${new Set(ALL_CHAPTERS.map((c) => c.subject)).size} disciplines : choisissez un chapitre pour lancer son QCM.`;
+  const shownChapters = isStl ? core.slice(0, 18) : (() => {
+    const bySub = new Map();
+    for (const c of ALL_CHAPTERS) {
+      if (!bySub.has(c.subject)) bySub.set(c.subject, []);
+      bySub.get(c.subject).push(c);
+    }
+    const out = [];
+    for (let i = 0; i < 3; i++) for (const list of bySub.values()) if (list[i]) out.push(list[i]);
+    return out;
+  })();
+  $('#all-chapters').innerHTML = shownChapters.map((c) => {
     const s = chapterStats(state, c.id, ALL_QUESTIONS);
     return `<div class="chapter-card">
       <div class="chapter-meta">${chapterBadge(c.id)} <span class="badge badge-track">${esc(trackLabel(c.track))}</span></div>
@@ -475,7 +530,9 @@ function videoHelp(chapterId, q) {
   const terms = (q?.prompt || '').toLowerCase().match(/[a-zà-ÿ]{5,}/g) || [];
   const stop = /^(quell|quelle|quels|quelles|comment|pourquoi|dans|avec|entre|sont|être|une|des|les|est|sur|par|pas|plus|tout|tous|même|celle|ceux|ainsi|donc|alors|quand|après|avant|sous|chez|leur|leurs|donné|donnée|module|programme|terminale|notion|appartient|affirmation|correspond|définition|bonne|réponse|exacte|relève|quelques)/;
   const kw = [...new Set(terms.filter((w) => !stop.test(w)))].slice(0, 3).join(' ');
-  const query = [title, kw, 'cours Terminale STL'].filter(Boolean).join(' ');
+  const level = levelOfChapter(chapterById(chapterId) || { id: chapterId });
+  const levelQuery = level === '6e' ? 'cours 6e collège' : level === '2nde' ? 'cours seconde lycée' : 'cours Terminale STL';
+  const query = [title, kw, levelQuery].filter(Boolean).join(' ');
   const base = VIDEO_INDEX?.searchUrl || 'https://www.youtube.com/results?search_query=';
   const searchUrl = base + encodeURIComponent(query);
   const links = list.slice(0, 2).map((v) => `<a class="video-link" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer"><strong>${esc(v.title)}</strong><span>${esc(v.channel || 'YouTube')}${v.duration ? ' · ' + esc(v.duration) : ''}</span></a>`).join('');
@@ -487,11 +544,15 @@ function videoHelp(chapterId, q) {
 }
 
 function renderQuiz() {
-  $('#quiz-subtitle').textContent = `${ALL_QUESTIONS.length} questions corrigées : programmes officiels et ${AUTO_QCM.length} QCM générés depuis la base (${qcmConfig.perChapter} / chapitre, réglable dans « Ma base »).`;
+  const autoInLevel = ALL_QUESTIONS.filter((q) => AUTO_QCM.some((a) => a.id === q.id)).length;
+  const levelLabel = loadLevels(undefined, levelRegistry).find((l) => l.id === me?.level)?.label || me?.level || 'Terminale STL';
+  $('#quiz-subtitle').textContent = autoInLevel === ALL_QUESTIONS.length
+    ? `${ALL_QUESTIONS.length} questions corrigées générées depuis le programme officiel ${levelLabel} (${qcmConfig.perChapter} / chapitre, réglable dans « Ma base »).`
+    : `${ALL_QUESTIONS.length} questions corrigées : ${ALL_QUESTIONS.length - autoInLevel} QCM ciblés et ${autoInLevel} QCM générés depuis la base (${qcmConfig.perChapter} / chapitre, réglable dans « Ma base »).`;
   if (session) { renderQuizRun(); return; }
   $('#quiz-run').hidden = true;
   $('#quiz-setup').hidden = false;
-  const tracks = TRACKS.map((t) => `<button type="button" class="chip ${quizTrack === t.id ? 'chip-active' : ''}" data-quiz-track="${t.id}">${esc(t.label)}</button>`).join('');
+  const tracks = tracksForLevel(me?.level, ALL_CHAPTERS).map((t) => `<button type="button" class="chip ${quizTrack === t.id ? 'chip-active' : ''}" data-quiz-track="${t.id}">${esc(t.label)}</button>`).join('');
   const chaptersOfTrack = ALL_CHAPTERS.filter((c) => quizTrack !== 'all' ? trackOf(c) === quizTrack : true);
   const countFor = (c) => questionsForChapter(c.id, ALL_QUESTIONS).length;
   const withQuestions = chaptersOfTrack.filter((c) => countFor(c) > 0);
@@ -819,7 +880,7 @@ function startCourtTimer() {
 function renderCourtSetup() {
   $('#court-run').hidden = true;
   $('#court-setup').hidden = false;
-  const tracks = TRACKS.map((t) => `<button type="button" class="chip ${courtTrack === t.id ? 'chip-active' : ''}" data-court-track="${t.id}">${esc(t.label)}</button>`).join('');
+  const tracks = tracksForLevel(me?.level, ALL_CHAPTERS).map((t) => `<button type="button" class="chip ${courtTrack === t.id ? 'chip-active' : ''}" data-court-track="${t.id}">${esc(t.label)}</button>`).join('');
   $('#court-setup').innerHTML = `
     <h2>Ouvrir une audience</h2>
     <p class="muted">À chaque dossier, l’accusation avance une affirmation. Vérifiez-la contre la pièce à conviction (extrait sourcé du programme), puis confirmez ou formulez une objection avec le motif exact.</p>
@@ -1297,6 +1358,7 @@ $('#profile-form').addEventListener('submit', (e) => {
     $('#profile-form').reset();
     $('#profile-form-title').textContent = 'Ajouter un élève';
     $('#profile-submit').textContent = 'Enregistrer';
+    composeCatalog(); syncLevelFilters();
     renderProfileDialog(); renderProfileBar(); render();
     $('#profile-dialog').close();
     toast('Profil enregistré.');

@@ -53,6 +53,12 @@ function chapTitle(ch) {
     || String(ch.id || 'Module').replace(/^(web|pdf)-/i, '').replace(/[-_]+/g, ' ').trim();
 }
 
+function levelLabel(ch) {
+  const lv = ch?.level || (String(ch?.id || '').startsWith('6e-') ? '6e'
+    : String(ch?.id || '').startsWith('2nde-') ? '2nde' : 'terminale-stl');
+  return lv === '6e' ? '6e' : lv === '2nde' ? '2nde' : 'Terminale STL';
+}
+
 function extractNotions(ch, fiches) {
   const out = [];
   const seen = new Set();
@@ -160,6 +166,8 @@ export function generateAutoQuestions(kb, rawConfig = {}) {
       if (out.length >= cfg.maxTotal) break;
       const { notions, definitions } = extracted.get(ch.id) || { notions: [], definitions: [] };
       const title = chapTitle(ch);
+      const level = levelLabel(ch);
+      const unit = level === 'Terminale STL' ? 'module' : 'chapitre';
       const src = sourceOf(ch, notions[0]?.ficheId);
       const start = (r + (parseInt(hash(ch.id).slice(0, 2), 16) % 5)) % 5;
       const tried = new Set();
@@ -176,31 +184,35 @@ export function generateAutoQuestions(kb, rawConfig = {}) {
           // Notion → module officiel
           const opts = pickDistractors(sameTrackTitles(ch), title, 3, `${seed}|mod`);
           if (opts) add(`auto-mod-${hash(seed)}`, ch.id, n.ficheId,
-            `À quel module du programme Terminale STL appartient la notion « ${n.text} » ?`,
+            level === 'Terminale STL'
+              ? `À quel module du programme Terminale STL appartient la notion « ${n.text} » ?`
+              : `À quel chapitre du programme ${level} appartient la notion « ${n.text} » ?`,
             opts, opts.indexOf(title),
-            `« ${n.text} » relève du module ${title} — Source : ${src}`, 'facile');
+            level === 'Terminale STL'
+              ? `« ${n.text} » relève du module ${title} — Source : ${src}`
+              : `« ${n.text} » relève du chapitre ${title} — Source : ${src}`, 'facile');
         } else if (kind === 1 && n) {
           // Module → notion (les distractions viennent d'autres modules)
           const opts = pickDistractors(sameTrackNotions(ch), n.text, 3, `${seed}|rev`);
           if (opts) add(`auto-rev-${hash(seed)}`, ch.id, n.ficheId,
-            `Quelle notion relève du module « ${title} » ?`,
+            `Quelle notion relève du ${unit} « ${title} » ?`,
             opts, opts.indexOf(n.text),
-            `Le module ${title} couvre notamment « ${n.text} » — Source : ${src}`, 'facile');
-        } else if (kind === 2 && definitions.length >= 4) {
+            `Le ${unit} ${title} couvre notamment « ${n.text} » — Source : ${src}`, 'facile');
+        } else if (kind === 2 && definitions.length >= 1) {
           // Définition → terme
           const d = definitions[r % definitions.length];
           const opts = pickDistractors(allTerms, d.term, 3, `${seed}|def`);
           if (opts) add(`auto-def-${hash(seed)}`, ch.id, d.ficheId,
             `Quel terme correspond à la définition : « ${d.def} » ?`,
             opts, opts.indexOf(d.term),
-            `« ${d.def} » définit ${d.term} dans le module ${title} — Source : ${src}`, 'moyen');
+            `« ${d.def} » définit ${d.term} dans le ${unit} ${title} — Source : ${src}`, 'moyen');
         } else if (kind === 3 && n) {
           // Association module ↔ notion (autre formulation)
           const opts = pickDistractors(sameTrackNotions(ch), n.text, 3, `${seed}|aff`);
           if (opts) add(`auto-aff-${hash(seed)}`, ch.id, n.ficheId,
-            `Parmi ces affirmations, laquelle est associée au module « ${title} » ?`,
+            `Parmi ces affirmations, laquelle est associée au ${unit} « ${title} » ?`,
             opts, opts.indexOf(n.text),
-            `« ${n.text} » est une notion du module ${title} — Source : ${src}`, 'moyen');
+            `« ${n.text} » est une notion du ${unit} ${title} — Source : ${src}`, 'moyen');
         } else if (kind === 4) {
           // Notes personnelles → QCM ; repli sur une question de rappel de notion
           const pts = (ch.track === 'personnel'

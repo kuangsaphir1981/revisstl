@@ -19,7 +19,11 @@ check('sources: allowlisted domains only and local files exist', () => {
   assert.ok(KB.sources.length >= 20, 'too few indexed sources');
   for (const s of KB.sources) {
     const host = new URL(s.url).hostname;
-    assert.ok(host === 'eduscol.education.gouv.fr' || host === 'www.vivelessvt.com', `unexpected source host ${host}`);
+    assert.ok([
+      'eduscol.education.gouv.fr', 'eduscol.education.fr',
+      'www.education.gouv.fr', 'education.gouv.fr',
+      'www.vivelessvt.com', 'vivelessvt.com',
+    ].includes(host), `unexpected source host ${host}`);
     assert.ok(s.title && s.title.length > 4, 'missing source title');
   }
   assert.ok(KB.stats.downloadedFiles >= 10, 'official PDFs were not downloaded');

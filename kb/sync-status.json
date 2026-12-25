@@ -3,16 +3,16 @@
   "step": "Knowledge base à jour",
   "progress": 100,
   "stats": {
-    "sources": 41,
-    "chapters": 103,
-    "fiches": 315,
-    "cards": 61,
-    "downloadedFiles": 15,
-    "autoQuestions": 309,
-    "videoChapters": 103
+    "sources": 49,
+    "chapters": 246,
+    "fiches": 458,
+    "cards": 197,
+    "downloadedFiles": 21,
+    "autoQuestions": 738,
+    "videoChapters": 127
   },
   "startedAt": "",
   "finishedAt": "",
   "error": "",
-  "updatedAt": "2026-12-24T17:29:48+00:00"
+  "updatedAt": "2026-12-25T12:29:22+00:00"
 }

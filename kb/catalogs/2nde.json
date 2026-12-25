@@ -1,0 +1,167 @@
+{
+  "level": "2nde",
+  "label": "2nde · Lycée GT",
+  "cycle": "Lycée",
+  "officialUrl": "https://eduscol.education.fr/4368/enseigner-au-lycee-generaltechnologique",
+  "subjects": {
+    "francais": {
+      "label": "Français",
+      "source": "https://eduscol.education.gouv.fr/5793/programmes-et-ressources-en-francais-voie-gt",
+      "reference": "Programme de français de la classe de seconde générale et technologique",
+      "chapters": [
+        ["La poésie du XIXe au XXe siècle", "Identifier les figures de style essentielles", "Analyser le rythme et les images poétiques", "Métaphore : image qui transfère un sens sur un autre mot", "Commenter un poème en quelques paragraphes"],
+        ["Le roman et le récit", "Distinguer narrateur et personnage", "Repérer les temps du récit", "Narrateur : voix qui raconte les événements", "Analyser l'évolution d'un personnage"],
+        ["Le théâtre", "Identifier les didascalies et les répliques", "Comprendre un conflit dramatique", "Didascalie : indication de mise en scène dans le texte", "Lire un extrait à plusieurs voix"],
+        ["Littérature et engagements", "Relier une œuvre à son contexte historique", "Décrire les idéaux du XIXe siècle", "Engagement : prise de position d'un auteur dans sa période", "Comparer deux textes sur un même thème"],
+        ["Étude de la langue", "Reconnaître les classes grammaticales", "Analyser la phrase simple et complexe", "Subordonnée : proposition dépendant d'une principale", "Maîtriser les accords du participe passé"],
+        ["Expression écrite et orale", "Rédiger un commentaire composé", "Présenter une analyse à l'oral", "Commentaire : analyse argumentée d'un texte", "Construire un plan clair en deux ou trois parties"]
+      ]
+    },
+    "maths": {
+      "label": "Mathématiques",
+      "source": "https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%93%20Programme%20d%26%23039%3Benseignement%20de%20math%C3%A9matiques%20de%20la%20classe%20de%20seconde%20g%C3%A9n%C3%A9rale%20et%20technologique-515402.pdf",
+      "reference": "Programme de mathématiques de la classe de seconde GT",
+      "chapters": [
+        ["Nombres et calculs", "Manipuler les nombres réels et les radicaux", "Développer et factoriser une expression", "Factorisation : écriture d'une somme sous forme de produit", "Simplifier un quotient d'expressions"],
+        ["Équations et inéquations", "Résoudre une équation du premier degré", "Résoudre une équation produit nul", "Équation produit nul : un facteur au moins est nul", "Traduire un énoncé en inéquation"],
+        ["Fonctions et représentations", "Lire une image et un antécédent", "Reconnaître une fonction affine", "Fonction affine : fonction de la forme ax plus b", "Tracer une droite à partir de deux points"],
+        ["Géométrie et vecteurs", "Calculer un vecteur entre deux points", "Utiliser le produit scalaire", "Vecteur : grandeur caractérisée par une direction et une norme", "Démontrer la perpendicularité de deux droites"],
+        ["Statistiques et probabilités", "Calculer une moyenne et un écart-type", "Comprendre la loi binomiale", "Écart-type : mesure de la dispersion des valeurs", "Interpréter un histogramme"],
+        ["Algorithmique et programmation", "Écrire un algorithme avec une boucle", "Tester une condition logique", "Boucle : répétition d'instructions tant qu'une condition est vraie", "Déboguer un script simple"]
+      ]
+    },
+    "svt": {
+      "label": "SVT",
+      "source": "https://eduscol.education.fr/5835/programmes-et-ressources-en-sciences-de-la-vie-et-de-la-terre-voie-gt",
+      "reference": "Programme de SVT de la classe de seconde générale et technologique",
+      "chapters": [
+        ["La vie et l'organisation du vivant", "Décrire l'organisation cellulaire", "Distinguer cellule procureuse et eucaryote", "Cellule : unité structurale et fonctionnelle du vivant", "Observer une cellule au microscope"],
+        ["La génétique et l'hérédité", "Interpréter un croisement de Mendel", "Distinguer génotype et phénotype", "Allèle : version différente d'un même gène", "Construire un arbre de transmission"],
+        ["Le corps humain et la santé", "Expliquer la régulation de la glycémie", "Décrire la réponse immunitaire", "Glycémie : concentration de glucose dans le sang", "Comprendre le rôle des vaccins"],
+        ["Enjeux contemporains de la Planète", "Analyser le bilan énergétique terrestre", "Expliquer l'effet de serre", "Effet de serre : rétention d'une partie du rayonnement infrarouge", "Évaluer l'empreinte écologique"],
+        ["Évolution et biodiversité", "Décrire les mécanismes de l'évolution", "Expliquer la sélection naturelle", "Sélection naturelle : survie préférentielle des individus adaptés", "Comparer la diversité des espèces"],
+        ["Démarche scientifique", "Formuler une hypothèse vérifiable", "Analyser des résultats expérimentaux", "Hypothèse : proposition explicative à tester", "Argumenter à partir de données"]
+      ]
+    },
+    "physique-chimie": {
+      "label": "Physique-Chimie",
+      "source": "https://eduscol.education.fr/5829/programmes-et-ressources-en-physique-chimie-voie-gt",
+      "reference": "Programme de physique-chimie de la classe de seconde GT",
+      "chapters": [
+        ["Transformations de la matière", "Écrire une équation bilan", "Respecter la conservation des atomes", "Réaction chimique : transformation qui réorganise les atomes", "Identifier réactifs et produits"],
+        ["Mouvement et interactions", "Déterminer une vitesse moyenne", "Relier force et accélération", "Accélération : variation de la vitesse par unité de temps", "Analyser un mouvement rectiligne"],
+        ["Ondes et signaux", "Distinguer onde mécanique et onde électromagnétique", "Calculer une longueur d'onde", "Longueur d'onde : distance entre deux crêtes successives", "Expliquer la diffraction et la réfraction"],
+        ["Électricité et circuits", "Appliquer la loi d'Ohm", "Distinguer montage en série et en dérivation", "Loi d'Ohm : tension égale à l'intensité multipliée par la résistance", "Mesurer une intensité et une tension"],
+        ["Énergie et conversions", "Décrire une chaîne énergétique", "Calculer une puissance électrique", "Puissance : énergie transférée par unité de temps", "Comparer rendements et pertes"],
+        ["Chimie et développement durable", "Expliquer une réaction acido-basique", "Décrire une électrolyse", "pH : mesure de l'acidité d'une solution", "Évaluer l'impact environnemental d'un procédé"]
+      ]
+    },
+    "histoire-geo": {
+      "label": "Histoire-Géographie",
+      "source": "https://eduscol.education.fr/5799/programmes-et-ressources-en-histoire-geographie-voie-gt",
+      "reference": "Programme d'histoire-géographie de la classe de seconde GT",
+      "chapters": [
+        ["L'Europe et le monde au XIXe siècle", "Décrire la révolution industrielle", "Analyser l'expansion européenne", "Impérialisme : politique d'extension d'un État hors de ses frontières", "Situer les grands événements du XIXe siècle"],
+        ["Conquêtes et sociétés coloniales", "Expliquer les causes de la colonisation", "Décrire les résistances locales", "Colonisation : domination politique et économique d'un territoire", "Étudier des sources d'époque"],
+        ["La Première Guerre mondiale", "Identifier les causes du conflit", "Décrire la vie des soldats au front", "Guerre totale : mobilisation de toute la société", "Analyser les conséquences de 1918"],
+        ["Les totalitarismes", "Comparer les régimes de l'entre-deux-guerres", "Définir le totalitarisme", "Totalitarisme : régime qui contrôle tous les aspects de la société", "Comprendre la montée des extrémismes"],
+        ["La Seconde Guerre mondiale", "Situer les grandes phases du conflit", "Expliquer la Shoah et la Résistance", "Shoah : génocide systématique des Juifs d'Europe", "Décrire la reconstruction d'après 1945"],
+        ["La guerre froide et le monde depuis 1945", "Décrire la bipolarisation", "Analyser la décolonisation", "Bipolarisation : monde divisé en deux blocs rivaux", "Comprendre la construction européenne"],
+        ["Sociétés et territoires", "Analyser l'occupation des espaces", "Lire une carte de densité", "Densité : nombre d'habitants par unité de surface", "Distinguer espace rural et espace urbain"],
+        ["Mobilités et migrations", "Distinguer migration et mobilité quotidienne", "Expliquer les flux de population", "Migration : déplacement durable d'une population", "Étudier les causes des déplacements"],
+        ["L'Afrique australe", "Situer les États de la région", "Décrire les ressources et les inégalités", "Inégalité : répartition non équilibrée des richesses", "Analyser un cas d'aménagement"],
+        ["Métropoles et intégration", "Définir une métropole mondiale", "Expliquer le rôle des réseaux de transport", "Métropole : pôle urbain de rayonnement international", "Comprendre les enjeux de l'intégration régionale"]
+      ]
+    },
+    "ses": {
+      "label": "SES",
+      "source": "https://eduscol.education.fr/5838/programmes-et-ressources-en-sciences-economiques-et-sociales-voie-gt",
+      "reference": "Programme de SES de la classe de seconde générale et technologique",
+      "chapters": [
+        ["Comment fonctionne une économie", "Distinguer secteurs d'activité", "Décrire la chaîne de valeur", "Valeur ajoutée : différence entre production et consommations intermédiaires", "Lire un tableau de comptabilité nationale"],
+        ["Consommation et production", "Identifier les déterminants de la consommation", "Distinguer biens et services", "Consommation : utilisation d'un bien ou d'un service", "Calculer un taux d'épargne"],
+        ["Le marché et les prix", "Décrire la loi de l'offre et de la demande", "Expliquer la formation du prix d'équilibre", "Prix d'équilibre : prix qui concilie offre et demande", "Analyser une variation de prix"],
+        ["Monnaie, crédit et banque", "Expliquer le rôle de la monnaie", "Décrire la création de crédit", "Création monétaire : mise en circulation de monnaie par le crédit", "Comprendre le rôle de la Banque centrale"],
+        ["Socialisation et groupes sociaux", "Distinguer socialisation primaire et secondaire", "Analyser les normes sociales", "Socialisation : apprentissage des normes et des rôles sociaux", "Observer les interactions dans un groupe"],
+        ["Démocratie et action publique", "Décrire le rôle de l'État", "Distinguer droits civils et droits sociaux", "Action publique : intervention des pouvoirs publics", "Étudier une politique publique"]
+      ]
+    },
+    "snt": {
+      "label": "SNT",
+      "source": "https://eduscol.education.fr/sti/formations/2nde-generale-et-technologique",
+      "reference": "Programme de sciences numériques et technologie de la classe de seconde GT",
+      "chapters": [
+        ["Objets et systèmes numériques", "Décrire les composants d'un ordinateur", "Distinguer matériel et logiciel", "Système numérique : ensemble matériel et logiciel qui traite l'information", "Comprendre le fonctionnement d'un réseau local"],
+        ["Données et representation", "Distinguer donnée et information", "Encoder une information en binaire", "Donnée : élément brut susceptible d'être traité", "Comparer formats texte, image et son"],
+        ["Algorithmes et programmation", "Construire un algorithme structuré", "Tester une condition et une boucle", "Algorithme : suite finie et ordonnée d'instructions", "Exécuter un programme pas à pas"],
+        ["Réseaux et Internet", "Expliquer le rôle d'une adresse IP", "Décrire le fonctionnement du Web", "Protocole : ensemble de règles de communication", "Comprendre le parcours d'une requête"],
+        ["Sécurité et vie privée", "Créer un mot de passe robuste", "Reconnaître un phishing", "Phishing : tentative d'hameçonnage pour voler des données", "Protéger ses données personnelles"],
+        ["Numérique et environnement", "Mesurer la consommation énergétique du numérique", "Prolonger la durée de vie d'un appareil", "Empreinte numérique : impact environnemental des usages numériques", "Adopter des pratiques responsables"]
+      ]
+    },
+    "lva": {
+      "label": "Langue vivante A (anglais)",
+      "source": "https://www.education.gouv.fr/sites/default/files/annexe-4-programme-d-anglais-pour-les-classes-de-lyc-e-g-n-ral-et-technologique-440361.pdf",
+      "reference": "BO n°22 du 29 mai 2025 · Programme d'anglais, lycée GT (2nde)",
+      "chapters": [
+        ["Axe 1 · Identités et échanges", "Parler de son identité et de ses origines", "Décrire une relation sociale", "Identity : ensemble des traits qui caractérisent une personne", "Employer le présent simple et le présent continu"],
+        ["Axe 2 · Le quotidien et la vie sociale", "Décrire un mode de vie", "Parler de l'éducation et du travail", "Lifestyle : manière de vivre et habitudes", "Utiliser le prétérit pour raconter"],
+        ["Axe 3 · Pays et paysages", "Décrire un pays du Commonwealth", "Comparer deux environnements", "Landscape : étendue de territoire observée", "Employer les comparatifs"],
+        ["Axe 4 · Imaginaire et création", "Lire un extrait de littérature fantastique", "Analyser un personnage fictif", "Fiction : récit inventé", "Exprimer une hypothèse avec would"],
+        ["Axe 5 · Arts et expression", "Commenter une œuvre ou un film", "Exprimer une opinion argumentée", "Viewpoint : point de vue personnel argumenté", "Utiliser I think et in my view"],
+        ["Axe 6 · Aire culturelle", "Découvrir la culture du monde anglophone", "Relier une œuvre à son contexte", "Cultural area : espace partageant une langue et des références", "Présenter un objet culturel en anglais"]
+      ]
+    },
+    "lvb": {
+      "label": "Langue vivante B (espagnol / allemand)",
+      "source": "https://www.education.gouv.fr/sites/default/files/annexe-10-programme-d-espagnol-pour-les-classes-de-lyc-e-g-n-ral-et-technologique-440376.pdf",
+      "reference": "BO n°22 du 29 mai 2025 · Programme de LV2, lycée GT (2nde)",
+      "chapters": [
+        ["Axe 1 · Identités et échanges", "Parler de soi et de sa famille", "Décrire une amitié", "Identidad : ensemble des traits personnels et sociaux", "Conjuguer au présent de l'indicatif"],
+        ["Axe 2 · Le quotidien et la vie sociale", "Décrire une journée type", "Parler des études et des loisirs", "Rutina : habitudes répétées", "Employer les verbes réfléchis"],
+        ["Axe 3 · Pays et paysages", "Situer un pays hispanophone ou germanophone", "Décrire une région et son climat", "Paisaje : ensemble des éléments d'un territoire", "Utiliser les prépositions de lieu"],
+        ["Axe 4 · Imaginaire et création", "Lire un conte ou un extrait de roman", "Identifier l'intrigue et les personnages", "Relato : récit narratif court", "Raconter au passé"],
+        ["Axe 5 · Arts et expression", "Parler d'une chanson ou d'une œuvre", "Exprimer son goût et son opinion", "Opinión : jugement personnel argumenté", "Utiliser me gusta et creo que"],
+        ["Axe 6 · Aire culturelle", "Découvrir les cultures hispanophones ou germanophones", "Comparer deux traditions", "Área cultural : espace de références partagées", "Présenter une coutume en langue étrangère"]
+      ]
+    },
+    "emc": {
+      "label": "EMC",
+      "source": "https://eduscol.education.fr/5787/programmes-et-ressources-en-enseignement-moral-et-civique-voie-gt",
+      "reference": "Programme d'enseignement moral et civique · Classe de seconde GT",
+      "chapters": [
+        ["Liberté et autorité", "Distinguer liberté individuelle et respect d'autrui", "Comprendre la légitimité de l'autorité", "Liberté : possibilité d'agir sans contrainte illégitime", "Débattre d'une règle de vie scolaire"],
+        ["Droits et devoirs", "Nommer les droits fondamentaux", "Explorer la Déclaration des droits de l'homme", "Droit : prérogative reconnue par la loi", "Confronter droits et responsabilités"],
+        ["Démocratie et État de droit", "Décrire le vote et les élections", "Expliquer la séparation des pouvoirs", "État de droit : pouvoir soumis au droit", "Analyser une décision de justice"],
+        ["Laïcité et liberté de conscience", "Expliquer le principe de laïcité", "Distinguer liberté de culte et neutralité scolaire", "Neutralité : absence de prise de position dans l'espace public", "Résoudre une situation concrète de vie scolaire"],
+        ["Engagement et citoyenneté", "Identifier les formes d'engagement", "Comprendre le rôle des associations", "Engagement : participation active à la vie collective", "Concevoir un projet citoyen"],
+        ["Vie affective et relationnelle (EVAR)", "Respecter le consentement et l'intimité", "Reconnaître les comportements violents", "Consentement : accord libre et éclairé", "Savoir où trouver de l'aide et de l'information"]
+      ]
+    },
+    "eps": {
+      "label": "EPS",
+      "source": "https://eduscol.education.fr/5784/programmes-et-ressources-en-education-physique-et-sportive-eps-voie-gt",
+      "reference": "Programme d'EPS de la classe de seconde GT (méthode, sécurité, santé)",
+      "chapters": [
+        ["Performance et santé", "Fixer un objectif personnel réaliste", "Adapter son effort à ses capacités", "Objectif : résultat que l'on cherche à atteindre", "Reconnaître les signes de surcharge"],
+        ["Arts du cirque et acrobatie", "Réaliser un équilibre en groupe", "Sécuriser une réception acrobatique", "Équilibre : capacité à maintenir une posture stable", "Coopérer pour réussir un numéro"],
+        ["Jeux collectifs et stratégie", "Construire une tactique d'équipe", "Occuper les espaces de jeu", "Tactique : choix collectifs pour atteindre un but", "Respecter les règles et l'arbitrage"],
+        ["Activités physiques et prévention", "Préparer une séance d'entraînement", "Comprendre l'échauffement et le retour au calme", "Retour au calme : ralentissement progressif après l'effort", "Hydratation : apport en eau pendant l'activité"],
+        ["Arbitrage et fair-play", "Appliquer les règles d'un sport", "Gérer un désaccord sans violence", "Fair-play : respect des règles, des juges et des adversaires", "Commenter une décision avec calme"],
+        ["Sécurité en pratique sportive", "Vérifier le matériel et le terrain", "Connaître les gestes de premiers secours", "Prévention : ensemble d'actions pour éviter un accident", "Alerter les secours en cas de blessure"]
+      ]
+    },
+    "options": {
+      "label": "Enseignements optionnels",
+      "source": "https://eduscol.education.fr/sti/formations/2nde-generale-et-technologique",
+      "reference": "Programmes des enseignements optionnels de seconde GT (SI, LCA, arts)",
+      "chapters": [
+        ["Sciences de l'ingénieur · Objets techniques", "Analyser une fonction technique", "Décrire une chaîne d'information et d'énergie", "Fonction technique : effet attendu d'un système", "Lire un schéma fonctionnel"],
+        ["Sciences de l'ingénieur · Matériaux et énergie", "Choisir un matériau selon des critères", "Comparer deux sources d'énergie", "Critère : propriété utilisée pour choisir une solution", "Identifier les pertes d'un système"],
+        ["Sciences de l'ingénieur · Systèmes automatisés", "Décrire capteur, automate et actionneur", "Distinguer commande et retour d'information", "Capteur : composant qui mesure une grandeur", "Analyser un système de régulation"],
+        ["Langues et cultures de l'Antiquité", "Situer la Grèce et la Rome antiques", "Lire une mythologie ou un texte antique", "Antiquité : période historique grecque et romaine", "Relier un mythe à une œuvre moderne"],
+        ["Arts plastiques et musique option", "Observer et analyser une production artistique", "Réaliser une création personnelle", "Composition : organisation des éléments d'une œuvre", "Présenter et justifier son travail"]
+      ]
+    }
+  }
+}

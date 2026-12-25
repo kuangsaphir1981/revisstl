@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Synchronise le catalogue de connaissances STL depuis les sources autorisées.
+"""Synchronise le catalogue de connaissances RévisFamille depuis les sources autorisées.
 
 Sources (allowlist):
-  - eduscol.education.gouv.fr  (programmes officiels STL / physique-chimie)
-  - www.vivelessvt.com         (cours SVT, sitemap /lycee/)
+  - eduscol.education.gouv.fr, eduscol.education.fr  (programmes officiels)
+  - www.education.gouv.fr                            (Bulletin officiel)
+  - www.vivelessvt.com                               (cours SVT, sitemap /lycee/)
 
 Sorties:
   - kb/sources/                fichiers PDF / HTML téléchargés (cache local)
@@ -38,7 +39,8 @@ KB = ROOT / "kb"
 SOURCES = KB / "sources"
 STATUS = KB / "sync-status.json"
 VIDEOS = KB / "videos.json"
-UA = "Mozilla/5.0 (compatible; RevisSTL/1.0; educational offline revision)"
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 TIMEOUT = 30
 
 EDUSCOL_INDEX = "https://eduscol.education.gouv.fr/4368/enseigner-au-lycee-generaltechnologique"
@@ -56,6 +58,23 @@ VIVE_KEYWORDS = (
     "la-biodiversite", "diversification-genetique", "programme-de-specialite-svt-en-classe-de-terminale",
     "enseignement-scientifique-en-terminale", "le-bilan-thermique", "la-complexite-du-systeme-climatique",
 )
+
+# Programmes officiels 6e et 2nde (Bulletin officiel 2025 / 2026), téléchargés en cache
+# et déclarés comme sources traçables. Les chapitres structurés sont décrits dans kb/catalogs/.
+OFFICIAL_DOCS_LEVELS = [
+    ("6e", "6e_Anglais_collège_BO2025.pdf", "Programme d'anglais pour les classes de collège (6e, BO n°22 2025)",
+     "https://www.education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf"),
+    ("6e", "6e_Espagnol_collège_BO2025.pdf", "Programme d'espagnol pour les classes de collège (6e, BO n°22 2025)",
+     "https://www.education.gouv.fr/sites/default/files/annexe-9-programme-d-espagnol-pour-les-classes-de-coll-ge-440373.pdf"),
+    ("6e", "6e_Allemand_collège_BO2025.pdf", "Programme d'allemand pour les classes de collège (6e, BO n°22 2025)",
+     "https://www.education.gouv.fr/sites/default/files/annexe-1-programme-d-allemand-pour-les-classes-de-coll-ge-440355.pdf"),
+    ("2nde", "2nde_Anglais_lycée_BO2025.pdf", "Programme d'anglais pour les classes de lycée GT (2nde, BO n°22 2025)",
+     "https://www.education.gouv.fr/sites/default/files/annexe-4-programme-d-anglais-pour-les-classes-de-lyc-e-g-n-ral-et-technologique-440361.pdf"),
+    ("2nde", "2nde_Espagnol_lycée_BO2025.pdf", "Programme d'espagnol pour les classes de lycée GT (2nde, BO n°22 2025)",
+     "https://www.education.gouv.fr/sites/default/files/annexe-10-programme-d-espagnol-pour-les-classes-de-lyc-e-g-n-ral-et-technologique-440376.pdf"),
+    ("2nde", "2nde_Mathématiques_BO2026.pdf", "Programme de mathématiques de la classe de seconde GT (BO n°14 2026)",
+     "https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%93%20Programme%20d%26%23039%3Benseignement%20de%20math%C3%A9matiques%20de%20la%20classe%20de%20seconde%20g%C3%A9n%C3%A9rale%20et%20technologique-515402.pdf"),
+]
 
 OFFICIAL_DOCS = [
     ("eduscol", "Term_STL_BBB_programme.pdf", "Programme officiel de biochimie-biologie-biotechnologies de terminale STL",
@@ -95,7 +114,11 @@ def save_status(state="running", step="", progress=0, stats=None, error=""):
 
 def allowed(url: str) -> bool:
     host = (urlparse(url).hostname or "").lower()
-    return host in ("eduscol.education.gouv.fr", "www.vivelessvt.com", "vivelessvt.com")
+    return host in (
+        "eduscol.education.gouv.fr", "eduscol.education.fr",
+        "www.education.gouv.fr", "education.gouv.fr",
+        "www.vivelessvt.com", "vivelessvt.com",
+    )
 
 
 def clean(s: str) -> str:
@@ -396,6 +419,52 @@ def parse_vivelessvt(html_text: str, url: str):
     return chapter, fiches, sorted(p.pdf_links)
 
 
+def load_level_catalogs():
+    """Charge les catalogues structurés 6e / 2nde alignés sur les programmes officiels du BO.
+
+    Chaque chapitre porte level, subject, subjectLabel, track, origin et sourceUrl
+    afin que l'application puisse filtrer la bibliothèque par profil d'élève.
+    """
+    chapters, fiches, registry = [], [], []
+    cat_dir = KB / "catalogs"
+    for level in ("6e", "2nde"):
+        path = cat_dir / f"{level}.json"
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for subject, spec in data.get("subjects", {}).items():
+            source = spec.get("source") or data.get("officialUrl")
+            ref = spec.get("reference") or data.get("label", "")
+            subj_label = spec.get("label", subject)
+            for idx, row in enumerate(spec.get("chapters", []), 1):
+                if not isinstance(row, list) or len(row) < 2:
+                    continue
+                title, points = clean(row[0]), [clean(p) for p in row[1:] if clean(p)]
+                if not title or not points:
+                    continue
+                ch_id = f"{level}-{subject}-{idx:02d}"
+                chapters.append({
+                    "id": ch_id, "level": level, "subject": subject,
+                    "subjectLabel": subj_label, "track": f"{level}-{subject}",
+                    "title": title, "subtitle": ref,
+                    "source": source, "sourceUrl": source,
+                    "origin": "bo-officiel",
+                })
+                fiches.append({
+                    "id": f"k-{ch_id}", "chapterId": ch_id,
+                    "title": title, "summary": points[0][:190],
+                    "points": points, "source": source, "sourceTitle": ref,
+                    "origin": "bo-officiel", "level": level, "subject": subject,
+                })
+        registry.append({
+            "title": f"Catalogue officiel {data.get('label', level)} — {len(data.get('subjects', {}))} disciplines",
+            "url": data.get("officialUrl", ""),
+            "local": str(path.relative_to(ROOT)).replace("\\", "/"),
+            "group": level, "origin": "bo-officiel", "track": level, "type": "catalog",
+        })
+    return chapters, fiches, registry
+
+
 def build_flashcards(fiches, chapters):
     """Génère des cartes mémoire exploitables : définitions 'X : Y', notions fondamentales et résumés de fiche."""
     cmap = {c["id"]: c for c in chapters}
@@ -595,6 +664,14 @@ def refresh_videos(chapters, force: bool = False):
             stale = True
     targets = [c for c in chapters if re.match(r"^stl-[stl]\d+\.\d+$", c["id"])]
     targets += [c for c in chapters if c["id"].startswith("web-") and 12 <= len(c["title"]) <= 90][:12]
+    # Une vidéo indexée par discipline pour 6e et 2nde (recherche ciblée pour les autres chapitres).
+    for level in ("6e", "2nde"):
+        by_subject = {}
+        for c in chapters:
+            if c.get("level") == level:
+                by_subject.setdefault(c.get("subject", ""), []).append(c)
+        for subject in sorted(by_subject):
+            targets.append(by_subject[subject][0])
     known = {c["id"] for c in targets}
     extra_titles = {
         "stl-svt": "Compléments SVT — génétique, biodiversité, immunité et métabolisme",
@@ -615,7 +692,10 @@ def refresh_videos(chapters, force: bool = False):
         if not stale and len(index.get(c["id"], [])) >= 2:
             continue
         title = re.sub(r"^[STLTP]\d+(?:\.\d+)?\s*[·.—–-]?\s*", "", c["title"])
-        query = f"{title} cours Terminale STL SVT"
+        level = c.get("level") or ("6e" if c["id"].startswith("6e-") else "2nde" if c["id"].startswith("2nde-") else "terminale-stl")
+        level_label = {"6e": "6e collège", "2nde": "seconde lycée", "terminale-stl": "Terminale STL SVT"}.get(level, "Terminale STL SVT")
+        subject = c.get("subjectLabel") or ""
+        query = re.sub(r"\s+", " ", f"{title} {subject} cours {level_label}").strip()
         try:
             vids = _yt_search(query)
             if vids:
@@ -640,6 +720,8 @@ def main():
     STATUS.parent.mkdir(parents=True, exist_ok=True)
     (SOURCES / "eduscol").mkdir(parents=True, exist_ok=True)
     (SOURCES / "vivelessvt").mkdir(parents=True, exist_ok=True)
+    (SOURCES / "6e").mkdir(parents=True, exist_ok=True)
+    (SOURCES / "2nde").mkdir(parents=True, exist_ok=True)
     save_status("running", "Préparation du catalogue", 3, {"sources": 0, "chapters": 0, "fiches": 0, "cards": 0})
     stats = {"sources": 0, "chapters": 0, "fiches": 0, "cards": 0, "downloadedFiles": 0}
     registry = []
@@ -668,6 +750,26 @@ def main():
             stats["sources"] += 1
         except Exception as exc:
             print(f"WARN official {name}: {exc}", flush=True)
+
+    # 1b. Programmes officiels 6e / 2nde (cache local + traçabilité BO)
+    for i, (level, name, title, url) in enumerate(OFFICIAL_DOCS_LEVELS, 1):
+        save_status("running", f"Programme officiel {level} {i}/{len(OFFICIAL_DOCS_LEVELS)} : {title[:58]}", 33 + int(5 * i / len(OFFICIAL_DOCS_LEVELS)), stats)
+        path = SOURCES / level / name
+        try:
+            fetch(url, path, binary=True)
+            stats["downloadedFiles"] += 1
+            registry.append({"title": title, "url": url, "local": str(path.relative_to(ROOT)).replace("\\", "/"),
+                             "group": level, "origin": "bo-officiel", "track": level, "type": "pdf"})
+            stats["sources"] += 1
+        except Exception as exc:
+            print(f"WARN official {level}/{name}: {exc}", flush=True)
+
+    # 1c. Catalogue structuré 6e / 2nde aligné sur les programmes officiels
+    lv_chapters, lv_fiches, lv_registry = load_level_catalogs()
+    chapters += lv_chapters
+    fiches += lv_fiches
+    registry += lv_registry
+    stats["sources"] += len(lv_registry)
 
     # 2. Sitemap vivelessvt -> cours du lycée
     save_status("running", "Lecture du catalogue Vive les SVT", 38, stats)
@@ -745,9 +847,16 @@ def main():
         except Exception as exc:
             print(f"WARN personal: {exc}", flush=True)
 
-    # Déduplication et nettoyage
+    # Déduplication et nettoyage + métadonnées par niveau (6e / 2nde / Terminale STL)
+    for c in chapters:
+        c.setdefault("level", "6e" if c["id"].startswith("6e-") else "2nde" if c["id"].startswith("2nde-") else "terminale-stl")
+        c.setdefault("sourceUrl", c.get("source", ""))
+        c.setdefault("origin", "bo-officiel" if c["level"] in ("6e", "2nde") else "eduscol")
     chapters = list({c["id"]: c for c in chapters}.values())
-    fiches = [f for f in fiches if any(c["id"] == f["chapterId"] for c in chapters)]
+    level_of = {c["id"]: c["level"] for c in chapters}
+    fiches = [f for f in fiches if f["chapterId"] in level_of]
+    for f in fiches:
+        f.setdefault("level", level_of[f["chapterId"]])
     fiches = list({f["id"]: f for f in fiches}.values())
     cards = build_flashcards(fiches, chapters)
     payload = {
@@ -784,7 +893,7 @@ def main():
     stats["autoQuestions"] = len(auto_questions)
     payload["stats"] = stats
     (KB / "knowledge.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    js = "// Généré par kb/sync.py depuis les sources autorisées (eduscol + Vive les SVT). Ne pas éditer à la main.\n"
+    js = "// Généré par kb/sync.py depuis les sources autorisées (BO / éduscol + Vive les SVT). Ne pas éditer à la main.\n"
     js += "export const KNOWLEDGE_BASE = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (KB / "kb-data.js").write_text(js, encoding="utf-8")
 

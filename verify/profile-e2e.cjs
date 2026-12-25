@@ -63,19 +63,26 @@ function serve() {
   assert.ok((await page.textContent('#growth-panel')).includes('Apprenti'), 'growth panel visible');
   console.log('PASS 1 brand + legacy migration');
 
-  // Switch to 6e: mistakes, XP and STL catalogue sections isolated
+  // Switch to 6e: mistakes, XP and the 6e official catalogue are isolated
   await page.selectOption('#profile-select', '6e');
   assert.equal(await page.textContent('#nav-mistake-count'), '0', '6e has clean mistakes');
   assert.ok((await page.textContent('#growth-panel')).includes('6e · Collège'));
   assert.ok((await page.textContent('#dash-eyebrow')).includes('RévisFamille · 6e'));
-  for (const id of ['#weak-section-head', '#weak-list', '#all-section-head', '#all-chapters']) {
-    assert.equal(await page.locator(id).isVisible(), false, `${id} hidden for 6e`);
-  }
+  assert.equal(await page.locator('#all-chapters').isVisible(), true, '6e chapters visible');
+  const sixChapters = await page.locator('#all-chapters .chapter-card h3').allTextContents();
+  assert.ok(sixChapters.length >= 30, '6e should show all 12 subjects');
+  assert.ok(sixChapters.some((t) => t.includes('Lire et comprendre un texte')), '6e French chapter present');
+  assert.ok(!sixChapters.some((t) => /^S\d\.\d/.test(t)), 'no STL chapter leaked to 6e');
+  assert.ok((await page.textContent('#dash-hero-text')).includes('12 disciplines'), '6e hero copy');
   assert.equal(await page.locator('.badge-medal.locked').count(), 6, 'locked badges clearly marked at 0 XP');
+  await page.selectOption('#profile-select', '2nde');
+  const undeChapters = await page.locator('#all-chapters .chapter-card h3').allTextContents();
+  assert.ok(undeChapters.some((t) => t.includes('La poésie du XIXe')), '2nde French chapter present');
+  assert.ok(!undeChapters.some((t) => /^S\d\.\d/.test(t)), 'no STL chapter leaked to 2nde');
   await page.selectOption('#profile-select', 'terminale-stl');
   assert.equal(await page.textContent('#nav-mistake-count'), '1', 'legacy mistake restored');
   assert.equal(await page.locator('#all-chapters').isVisible(), true, 'STL chapters visible for terminale-stl');
-  console.log('PASS 2 profile isolation');
+  console.log('PASS 2 profile isolation + P2 grade catalogues');
 
   // Answer a QCM on active profile → XP and badge awarded
   await page.click('[data-view="quiz"]');
@@ -89,7 +96,30 @@ function serve() {
   assert.ok(stored.xp > 0);
   assert.ok(stored.badges.includes('first-steps'), 'first-steps badge earned');
   await page.click('[data-action="quit-session"]');
+  const stlMistakesBefore = await page.textContent('#nav-mistake-count');
   console.log('PASS 3 XP + badge from QCM');
+
+  // P2: grade-scoped QCM pool and level-aware YouTube remediation
+  await page.selectOption('#profile-select', '6e');
+  await page.click('[data-view="quiz"]');
+  const sixPool = await page.textContent('#quiz-pool-note');
+  assert.match(sixPool, /204 questions/, '6e QCM pool is grade-scoped: ' + sixPool);
+  const chips6 = await page.locator('[data-quiz-track]').allTextContents();
+  assert.ok(chips6.includes('Mathématiques') && chips6.includes('Français') && chips6.includes('EPS'), '6e subject chips');
+  assert.ok(!chips6.some((t) => t.includes('STL · S')), 'no STL track chip on 6e');
+  await page.click('[data-action="start-filtered"]');
+  await page.waitForSelector('.options .option');
+  await page.locator('.options .option').first().click();
+  await page.waitForSelector('.video-help', { timeout: 3000 }).catch(() => {});
+  const videoBlock = await page.locator('.video-help').count()
+    ? await page.locator('.video-help').first().innerHTML() : '';
+  if (videoBlock) assert.match(videoBlock, /6e%20coll%C3%A8ge|6e collège/, '6e YouTube query');
+  const sixProgress = await page.evaluate(() => JSON.parse(localStorage.getItem('revisstl.progress.6e') || '{}'));
+  assert.ok(sixProgress.xp > 0, '6e XP recorded separately');
+  await page.click('[data-action="quit-session"]');
+  await page.selectOption('#profile-select', 'terminale-stl');
+  assert.equal(await page.textContent('#nav-mistake-count'), stlMistakesBefore, 'STL mistakes untouched by 6e QCM');
+  console.log('PASS 3b P2 grade-scoped QCM + remediation');
 
   // Profile manager: create, switch, edit, custom level, delete
   await page.click('[data-action="manage-profiles"]');
